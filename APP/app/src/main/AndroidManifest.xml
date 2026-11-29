@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- P4: 生成期间挂前台服务（保住进程 + 通知栏进度/取消）; 通知权限在 13+ 需要运行时申请 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- V4.11.0: 被控端 AgentService 靠 BLE 维持设备连接并执行远程指令 ⇒ connectedDevice 类型 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- V4.9.17: 生成是几十秒到几分钟的长任务。
+         · WAKE_LOCK: 屏幕熄灭后 CPU 会被停 ⇒ 生成"跑一半就不动了"（用户报障）。
+           生成期间持 PARTIAL_WAKE_LOCK（见 service/GenerationService），结束即释放。
+         · REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: 让用户在生成前能一键关掉电池优化
+           （部分 ROM 的省电策略会冻结/杀掉后台任务, 前台服务也保不住） -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- 眼镜扩展增量包（E1b）：ext 用它绑定宿主导出的 ExtHostService；
+         E1b-1 只先声明（安装/启用不依赖它），握手在 E1b-2 接线。 -->
+    <uses-permission android:name="com.fllab.cuso4_linker.permission.BIND_EXT_HOST" />
+
+    <!-- E1b-2：宿主自定义 normal 权限（ext 绑定 ExtHostService 用）；Binder 侧仍做 uid/包/证书二次校验 -->
+    <permission
+        android:name="com.fllab.cuso4_linker.permission.BIND_EXT_HOST"
+        android:protectionLevel="normal" />
+
+    <uses-feature
+        android:name="android.hardware.bluetooth_le"
+        android:required="true" />
+    <uses-feature
+        android:name="android.hardware.location"
+        android:required="false" />
+
+    <!-- 眼镜 P0（DESIGN_眼镜集成_V2 §9.1）：
+         CXR-L 的 isRokidAppInstalled/checkRokidAppCompatibility 需要查询 Rokid AI App 的安装状态；
+         Android 11+ 没有 <queries> 时查询恒 false。只做“可见性”声明，不新增权限/组件。
+         眼镜相机/麦克风走 SDK 的 GlassPermission，**不声明** Android CAMERA/RECORD_AUDIO。 -->
+    <queries>
+        <package android:name="com.rokid.sprite.aiapp" />
+        <package android:name="com.rokid.sprite.global.aiapp" />
+        <package android:name="com.rokid.uxr" />
+        <!-- E1b：宿主需要查询眼镜扩展增量包是否安装/版本（Android 11+ 包可见性） -->
+        <package android:name="com.fllab.cuso4_ext" />
+    </queries>
+
+    <application
+        android:name=".CUSO4Application"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CUSO4__v1"
+        tools:targetApi="36">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.CUSO4__v1"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- P1 账号界面（`DESIGN_账号与组管理_V1.md` §4 / §8）：
+             两个子页面都只由本 APP 自己打开（控制页 → 个人中心 → 登录页），
+             因此 exported=false；windowSoftInputMode=adjustResize 让表单不被键盘挡住。
+             返回手势口径：enableOnBackInvokedCallback 在 onBackPressedDispatcher 上自动生效，
+             两个 Activity 都用 OnBackPressedCallback 接管返回（与返回箭头同一行为）。 -->
+        <activity
+            android:name=".ui.activity.LoginActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CUSO4__v1"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.activity.ProfileActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CUSO4__v1"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- P5 帮助与反馈（`DESIGN_服务器端需求_V1.md` §10）：只从个人中心进入 ⇒ exported=false。
+             adjustResize 让"正文"多行输入框不被键盘挡住；返回手势与返回箭头同一行为
+             （FeedbackActivity 用 OnBackPressedCallback 接管）。 -->
+        <activity
+            android:name=".ui.activity.FeedbackActivity"
+            android:exported="false"
+            android:theme="@style/Theme.CUSO4__v1"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- B1b 起组管理内容内嵌在设备页「组管理」栏，不再有独立 Activity。
+             原组管理 Activity 与其布局已删除（入口/内容都在 DeviceGroupFragment）。 -->
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- E1b-2：眼镜扩展接入服务（ext 增量包绑定；exported + 自定义 normal 权限，
+             Binder 入口再做 uid/包/签名证书二次校验，见 extension/ExtHostService） -->
+        <service
+            android:name=".extension.ExtHostService"
+            android:exported="true"
+            android:permission="com.fllab.cuso4_linker.permission.BIND_EXT_HOST">
+            <intent-filter>
+                <action android:name="com.fllab.cuso4_linker.action.EXT_HOST" />
+            </intent-filter>
+        </service>
+
+        <!-- P4: 生成用的前台服务（dataSync: 本地文件生成/落盘） -->
+        <service
+            android:name=".service.GenerationService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- P3: 被控端前台服务（"允许被远程控制"开启期间常驻）。
+             foregroundServiceType 用 connectedDevice 而不是 dataSync：
+             它靠 BLE 维持与设备的连接并接收/执行远程指令（Android 14+ 的语义分类），
+             对应权限 FOREGROUND_SERVICE_CONNECTED_DEVICE（见文件头）。 -->
+        <service
+            android:name=".service.AgentService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <!-- 语音 P5b：常听前台服务（APP 后台/锁屏仍听；用户要求“后台也听”，附录 E）。
+             foregroundServiceType = connectedDevice（**不是 microphone**）：
+               · 音频来自 CXR-L 会话（手机 ↔ 眼镜，经蓝牙链路），**不使用手机麦克风**；
+               · 因此不需要 RECORD_AUDIO / FOREGROUND_SERVICE_MICROPHONE，也不该向用户
+                 索取一个不用的录音权限（用了反而误导）；
+               · 前置权限由已声明的 FOREGROUND_SERVICE_CONNECTED_DEVICE + BLUETOOTH_CONNECT 满足。
+             stopWithTask=false：从最近任务划掉 APP 不杀服务（这正是“后台常听”的落点）。 -->
+        <service
+            android:name=".service.GlassesVoiceService"
+            android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="connectedDevice" />
+    </application>
+
+</manifest>

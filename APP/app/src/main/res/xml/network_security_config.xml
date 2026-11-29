@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  网络安全配置（V4.11.0 起；V4.11.10 收敛为"只信任域名"）
+
+  当前口径（用户 2026-10-05 决定）：
+    · **只走 https://formlesslab.cn/api/app/v1/**（`net/ServerClient.kt` 的 BASE_URL 是唯一基址）；
+    · **全站禁止明文 HTTP**（base-config 与域名级都写着 cleartextTrafficPermitted="false"）；
+    · 域名证书由**公共 CA** 签发 ⇒ 用 Android 系统信任库即可，**不引入任何自有 CA**。
+
+  ★ 为什么不再保留"那台服务器的 IP"入口（刻意的，不是漏配）
+    · 用 IP 登录只能靠"往客户端塞一张自有 CA"来通过证书校验 —— 那等于让每一台装了 APP 的手机
+      都信任一把我们自己签发的根；那张根一旦出事或被滥用，受影响的是所有手机。**不安全**；
+    · 所以 IP 那一节连同自有 CA 信任锚、以及固定用的 pin 集合**已全部删除**，
+      CA 证书文件本身也已从资源目录删掉；
+    · 后果：**客户端连 IP 会直接 TLS 校验失败**。也就是说"不能用 IP 登录"由信任配置保证，
+      不依赖"我们不去用它"的自觉。
+
+  ★ 为什么也不做证书固定（pinning）
+    · 固定的是公钥；公共 CA 的根/中间证书轮换不归我们控制。pin 一旦对不上，
+      "检查更新"这条**唯一的升级通路**会被一起锁死（既进不去也升不了级），风险远大于收益；
+    · 要固定也只该固定我们自己签发的东西，而我们已经不走那条路了。
+
+  ★ 换证书 / 换域名怎么办
+    · 域名换证书（公共 CA 续签或换签发机构）**不需要发新版 APP**；
+    · 真要换域名：改 `ServerClient.BASE_URL` 一处 + 在本文件加一节 domain，然后发版；
+      旧版 APP 仍指向旧域名，服务器让旧域名可达一段时间即可平滑过渡。
+-->
+<network-security-config>
+
+    <!-- 全站：只信系统 CA，禁止明文 -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- 本 APP 唯一的服务器（含子域：将来加 api. / static. 之类不用改 APP） -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">formlesslab.cn</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+</network-security-config>

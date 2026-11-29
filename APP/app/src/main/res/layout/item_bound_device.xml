@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  个人中心「我的设备」的一行（`DESIGN_账号与组管理_V1.md` §7 / §8）。
+
+  为什么单独一个布局而不是复用 `item_device.xml`：那份是**扫描列表**的一行
+  （广播名 + RSSI + 连接按钮 + 四重校验状态），字段与这里的"已归属设备"
+  （SN / 容量 / 固件版本 / 绑定时间 / 证明强度 / 解绑）只重合 SN 一项；
+  硬塞进同一份布局必然出现"扫描项用不到的空控件"与两套点击语义。
+
+  文案一律在 `BoundDeviceAdapter` 里按 strings.xml 填（订阅同一套口径：
+  SN 用 `device_sn_fmt`、容量用 `device_flash_fmt`、固件用 `fw_version_format`、
+  绑定时间用 `devices_bound_at_fmt`、弱证明用 `devices_proof_weak`），
+  因此这里**不写死任何界面文案**（设计期文案会漏掉中英同步）。
+-->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="4dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- SN：与扫描列表同一格式（`device_sn_fmt`），等宽字体便于逐位核对 -->
+            <TextView
+                android:id="@+id/tvBoundSn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- 容量 + 固件版本（两者都缺时整行隐藏，不显示空分隔符） -->
+            <TextView
+                android:id="@+id/tvBoundMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="12sp" />
+
+            <!-- 绑定时间（devices_bound_at_fmt）；服务器没给时间（0）时整行隐藏 -->
+            <TextView
+                android:id="@+id/tvBoundAt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="11sp" />
+
+            <!--
+              证明强度：`proof_level<=1` 时显示 `devices_proof_weak`
+              （"当次连接 + 出厂记录一致"这一档，**不是**"已确权"）。
+              更高级别现在还不存在（固件 0x34/0x35 未实现），没有对应文案 ⇒ 留空，
+              绝不拿"已确权"这类更强的说法去填。
+            -->
+            <TextView
+                android:id="@+id/tvBoundProof"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnUnbind"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="72dp"
+            android:layout_height="36dp"
+            android:text="@string/devices_unbind_btn"
+            android:textSize="12sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

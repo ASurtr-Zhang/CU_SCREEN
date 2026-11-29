@@ -1,0 +1,13 @@
+obj/*
+!obj/.gitkeep
+obj_boot/*
+!obj_boot/.gitkeep
+!obj_boot/makefile
+*.log
+*.map
+*.lst
+*.elf
+*.bin
+*.siz
+.idea/
+.vscode/

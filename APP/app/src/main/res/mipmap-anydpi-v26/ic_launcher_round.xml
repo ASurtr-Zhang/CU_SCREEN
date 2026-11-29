@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CUSO4_LINKER 自适应图标：前景=黑稿（抠白），背景=纯白。
+     前景内容限制在 66/108 安全区内 ⇒ 圆/方/圆角方遮罩下都不会裁到图形或字样。 -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+</adaptive-icon>

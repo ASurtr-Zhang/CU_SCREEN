@@ -1,0 +1,1077 @@
+<resources>
+    <string name="app_name">CUSO4_LINKER</string>
+    <string name="brightness">亮度调节</string>
+    <string name="backlight_switch">背光开关</string>
+    <string name="rotation_control">屏幕旋转</string>
+    <string name="play_control">播放控制</string>
+    <string name="pause">暂停</string>
+    <string name="resume">继续</string>
+    <string name="device_info">设备信息</string>
+    <string name="device_status">设备状态</string>
+    <string name="get_battery">获取电量</string>
+    <string name="battery_label">电量: --</string>
+    <string name="refresh_status">刷新状态</string>
+    <string name="fw_version_label">固件: --</string>
+    <string name="log_label">日志</string>
+    <string name="not_connected">未连接</string>
+    <string name="connected">已连接</string>
+    <string name="connecting">连接中…</string>
+    <!-- REQ §15: 控制页只操作当前生效设备；设备选择只归设备页 -->
+    <string name="control_current_device">当前设备</string>
+    <string name="control_no_device">未连接设备</string>
+    <string name="control_go_device">去设备页</string>
+    <string name="connect_failed_mtu">连接失败，请重启设备后重试。</string>
+    <string name="device_none">设备: 无</string>
+    <string name="scanned_count">已扫描: %d 台设备</string>
+    <string name="scan_device">扫描设备</string>
+    <string name="scanning">扫描中</string>
+    <string name="stop_scan">停止扫描</string>
+    <string name="queue_count">队列: %d 项</string>
+    <string name="add_image">添加图片</string>
+    <string name="add_gif">添加GIF</string>
+    <!-- MP4: 与 GIF 共用同一条"定时素材"通路（显示上限/丢帧/表示法阶梯/速率搜索全同） -->
+    <string name="add_video">添加视频</string>
+    <string name="clear_all">清空</string>
+    <string name="generate_cu">生成.cu</string>
+    <string name="send_cu">发送.cu</string>
+    <string name="import_cu">导入.cu</string>
+    <string name="export_cu">导出.cu</string>
+    <string name="ready">就绪</string>
+    <string name="cancel">取消</string>
+    <string name="erasing">正在擦除存储，请稍候…</string>
+    <string name="connect_btn">连接</string>
+    <string name="disconnect_btn">断开</string>
+    <string name="delay_label">停留:</string>
+    <string name="delete_btn">X</string>
+    <string name="not_connected_msg">设备未连接，请先连接。</string>
+    <string name="need_permissions">请允许蓝牙和定位权限。</string>
+    <string name="waiting_erase_ack">正在清除旧文件…</string>
+    <string name="transfer_complete">传输完成!</string>
+    <string name="transferring">传输中…</string>
+    <string name="transfer_progress">传输中: %d%%</string>
+    <!-- 生成进度: 口径见 CuFileGenerator.Progress（V4.9.16 起是"阶段 + 步"模型: 每段工作先声明
+         走到哪、大约几步, 每走一步就把剩余窗口按剩余步数均分 ⇒ 每一趟都在动; 单调不减、以 100 收尾） -->
+    <string name="generate_progress">生成中: %d%%</string>
+    <string name="erase_done_transferring">擦除完成，正在传输…</string>
+    <string name="imported_no_preview">.CU文件已导入，无法预览</string>
+    <string name="preview_failed">图片读取失败，请换一张。</string>
+    <string name="close">关闭</string>
+    <string name="battery_format">电量: %1$d%% (%2$dmV)</string>
+    <string name="battery_unknown">电量: --</string>
+    <string name="battery_querying">正在查询设备电量…</string>
+    <string name="device_name_format">设备: %s</string>
+    <string name="fw_version_format">固件: %s</string>
+    <string name="fw_version_unknown">请先刷新设备状态。</string>
+    <string name="preview_title">预览 #%1$d (%2$s)</string>
+    <string name="language_toggle">EN</string>
+    <string name="language_switched">语言已切换，重启生效</string>
+    <string name="export_filename">CUSO4_export_%d.cu</string>
+    <string name="error_stats">错误统计</string>
+    <string name="expand">展开</string>
+    <string name="collapse">折叠</string>
+    <string name="stats_title">播放统计</string>
+    <string name="stats_query">查询播放统计</string>
+    <string name="stats_placeholder">播放统计: -- (点上方按钮查询)</string>
+    <string name="stats_period_fmt">帧周期: 最近 %1$dms / 平均 %2$dms</string>
+    <string name="stats_records_fmt">已播记录: %1$d 条, 跳过行: %2$d</string>
+    <string name="stats_io_fmt">读写: 读 %1$dKB / 写 %2$dKB</string>
+    <string name="charging">⚡ 充电中</string>
+    <string name="charge_done">✅ 已充满</string>
+    <string name="no_battery">🔋 未充电</string>
+    <string name="temp_format">温度: %.1f°C</string>
+    <!-- R5-E17: 0x25 温度 0x8000 哨兵 / 传感器无效 ⇒ 不可用，不显示 -3276.8°C -->
+    <string name="temp_unavailable">温度: 不可用（传感器异常）</string>
+    <string name="err_crc16">CRC16: %d</string>
+    <string name="err_flash_write">Flash写: %d</string>
+    <string name="err_flash_verify">完整性校验失败: %d</string>
+    <string name="err_ble_notify">BLE通知: %d</string>
+    <string name="err_ota_crc32">OTA CRC32: %d</string>
+    <string name="err_anim_load">动画加载: %d</string>
+    <string name="err_file_size">文件大小: %d</string>
+    <string name="err_seq_gaps">SEQ跳号: %d</string>
+    <string name="err_hard_faults">HardFault: %d</string>
+    <string name="theme_label">主题: %s</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">暗色</string>
+    <string name="theme_changed">主题已切换为: %s</string>
+    <string name="update_check">更新检查</string>
+    <string name="check_software_update">检查软件更新</string>
+    <string name="check_firmware_update">检查固件更新</string>
+    <string name="already_latest">已是最新版本</string>
+    <string name="update_check_failed">检查失败，请稍后重试。</string>
+    <string name="ota_hex_parse_failed">固件包无效，请重新下载。</string>
+    <string name="update_available">发现新版本</string>
+    <string name="update_downloading">下载中 %d%%</string>
+    <string name="update_confirm">%1$s（当前 %2$s）\n下载并安装？</string>
+    <string name="update_fw_confirm">固件 %1$s（当前 %2$s）\n请连接并充电后升级。</string>
+    <string name="update_need_connect_fw">升级前请先连接设备。</string>
+    <string name="update_need_battery_fw">升级需要充电且电量 ≥ %1$d%%。</string>
+    <string name="update_download_btn">下载</string>
+    <string name="update_upgrade_btn">升级</string>
+    <string name="check_failed">检查失败</string>
+    <string name="fw_update_starting">开始固件升级…</string>
+    <string name="clear_cache">清理缓存</string>
+    <string name="cache_cleared_detail">已清理缓存 %1$s（清理前共 %2$s）</string>
+    <!-- 设备复位 (V4.29.0 固件 CMD=0x37/0x38): 语义同按设备复位键 -->
+    <string name="device_reset">设备复位</string>
+    <string name="device_reset_confirm_title">设备复位</string>
+    <string name="device_reset_confirm_message">确定要重启设备吗？\n设备会立即复位并重新开机。当前播放会从头开始。传输或擦除进行中会被拒绝。</string>
+    <string name="device_reset_confirm_ok">确认复位</string>
+    <string name="device_reset_sent">复位指令已发送</string>
+    <string name="device_reset_ack">设备正在重启。连接会断开，请稍候重连。</string>
+    <string name="export_cu_extension">文件名必须以 .cu 结尾</string>
+
+    <!-- 主界面标签页标题 (MainActivity) -->
+    <string name="tab_device">设备</string>
+    <string name="tab_queue">图片</string>
+    <string name="tab_control">控制</string>
+    <string name="tab_preview">预览</string>
+
+    <!-- v3.1: 生成档位 / 播放倍速 / 新格式 -->
+    <string name="gen_tier_label">生成目标:</string>
+    <string name="gen_tier_text_note">文字素材的档位由文字页决定。</string>
+    <string name="tier_8m">8M</string>
+    <string name="tier_32m">32M</string>
+    <string name="budget_placeholder">—</string>
+    <string name="gif_speed_label">播放倍速:</string>
+    <string name="item_speed_label">倍速:</string>
+    <!-- 视频项: 裁剪窗口（秒）；留空 = 整段。两个输入框之间的分隔与单位 -->
+    <string name="item_trim_label">裁剪:</string>
+    <string name="item_trim_dash">–</string>
+    <string name="item_trim_unit">秒</string>
+    <!-- 视频预估行（拼在倍速提示里）: 时长 · 分辨率@帧率 → 显示帧数（丢帧）· 表示法/每帧预算 · 预计解码量 -->
+    <string name="video_estimate">视频 %1$s · %2$d×%3$d@%4$dFPS → 显示 %5$d 帧（丢 %6$d）· %7$s · 预计解码 %8$d 帧次</string>
+    <string name="video_estimate_failed">无法读取视频，请换一个文件。</string>
+    <string name="video_estimate_reading">正在读取视频信息…</string>
+    <string name="video_preview_reading">正在准备画面…</string>
+    <!-- V4.9.19: 预览页解析 .cu（整文件级别, 大文件要几百毫秒~几秒）—— 必须让用户看到"在干活" -->
+    <string name="preview_loading">正在解析 .cu…</string>
+    <string name="video_codec_compressed">压缩档（每帧约 %1$sKB）</string>
+    <string name="video_codec_raw565">565 原样</string>
+    <string name="video_codec_delta">565 增量</string>
+    <string name="video_codec_raw420">4:2:0 原样</string>
+    <!-- 布局里 tvSpeedValue 的设计期占位文案, 运行时由代码按实际倍速覆盖 -->
+    <string name="speed_default">1.0X</string>
+    <string name="speed_value_format">%1$.1fX</string>
+    <string name="speed_gif_only">倍速仅对 GIF 生效，当前为图片模式</string>
+    <!-- 达到显示上限时不是把动画拉慢, 而是丢帧 —— 必须明确告知用户。
+      上限全天候统一为 20FPS（50ms/帧, GIF 与图片同口径; 参数集 2026-10-21）⇒ 文案里的 FPS 由调用方按实际上限算 -->
+    <string name="speed_note_dropping">已到显示上限（%1$dms/帧 ≈ %2$dFPS）：源 %3$d 帧 → 显示 %4$d 帧（丢 %5$d 帧）。降低倍速或慢放可一帧不丢</string>
+    <string name="speed_note_info">GIF 原始 %1$d 帧, 总时长 %2$.1fs; 当前按 %3$.2fX 播放（未丢帧）</string>
+    <!-- 生成结果里追加的丢帧说明 -->
+    <string name="gen_drop_note"> → 显示 %1$d 帧（丢 %2$d 帧，已到 %3$dms/帧 上限）</string>
+    <string name="gen_suffix_plain_565"> · GIF 565/增量</string>
+    <string name="gen_suffix_420_raw"> · 未压缩 4:2:0 原样</string>
+    <string name="gen_suffix_block_v3"> · V3 块压缩 (kind=4)</string>
+
+    <!-- V4.11.17 图片模式: 是否允许压缩档 (kind=4)。
+         ⚠ 下面这一行里的**每一个数字都由代码现算**（CuFileGenerator.imageCapacity → GenTier.maxRecordsOf /
+         capacitySlots）, 模板里**不许**出现写死的张数 —— 容量口径一改, 文案必须跟着变。
+         占位符: 关压缩 8M/32M、开压缩 8M/32M、565 全帧档 8M/32M。 -->
+    <string name="image_compress_label">允许压缩图片</string>
+    <!-- B2b：普通模式只给结论；完整阶梯/编码/张数明细（image_ladder_note）只在开发者模式显示 -->
+    <string name="image_capacity_short">不同档位可放张数不同。</string>
+    <string name="budget_normal_fmt">%1$s 档容量 %2$sMB</string>
+    <string name="image_ladder_note">图片走阶梯 kind=1→2→3（开关只决定是否允许落到 kind=4）。每张都不同时的张数上限：关压缩 8M %1$d 张 / 32M %2$d 张；开压缩 8M %3$d 张 / 32M %4$d 张（565 全帧档为 %5$d / %6$d 张，相同图片会并时长 ⇒ 可更多）</string>
+
+    <string name="tier_auto_switched">已切换到 %1$s 档。</string>
+    <string name="need_regenerate_hint">参数已改变，请重新生成。</string>
+
+    <!-- 控制页状态文本；state_unknown 同时是布局里 tvPlayState 的设计期占位 -->
+    <string name="state_unknown">状态: --</string>
+    <string name="state_playing">播放中</string>
+    <string name="state_paused">已暂停</string>
+    <string name="state_charging">设备充电中</string>
+    <string name="state_charge_done">设备已充满</string>
+    <string name="state_low_battery">设备电量低，即将关机</string>
+    <!-- V4.1.0: CMD=0x31 事件提示 (caps bit4 置位时才生效) -->
+    <string name="event_paused">设备已暂停</string>
+    <string name="event_resumed">设备已继续</string>
+    <string name="device_charging">设备开始充电</string>
+    <string name="device_charge_done">设备已充满</string>
+    <string name="device_low_battery">设备电量低，即将关机</string>
+    <string name="device_stopped">设备已停止播放</string>
+    <string name="device_plug_out_with_pct">设备已拔出充电器，电量 %1$d%%</string>
+
+    <!-- SN + 存储 四重校验 (0x32/0x33)
+         提示类文案: 不匹配 / 联网失败都**只提示不阻塞**, 按钮与传输一律照常可用 -->
+    <string name="verify_pass">通过</string>
+    <string name="verify_attention">SN与存储不匹配，请留意</string>
+    <!-- B2b：普通模式不暴露"SN与存储不匹配"这种校验机制，只给一句待确认结论 -->
+    <string name="device_info_unverified">设备信息待确认。</string>
+    <string name="verify_offline">联网校验失败</string>
+    <!-- 服务器未接入（客户端基址为空, 见 WarrantyApi.verify）时的"未校验"文案, 与下面的网络故障区分:
+         没服务器 ≠ 用户网络故障, 因此这一种**不弹提示**, 只在状态行显示 -->
+    <string name="verify_skipped">未校验（服务器未接入）</string>
+    <string name="verify_pending">未校验</string>
+    <!-- 状态行专用: 服务器已接入但请求失败 (真正的网络问题), 提示文案另见 verify_offline -->
+    <string name="verify_net_failed">未校验（联网失败）</string>
+    <!-- 状态行格式: 校验不通过时中间的 SN 显示 0, 存储一律按实测值显示 -->
+    <string name="device_sn_fmt">SN: %1$d</string>
+    <string name="device_flash_fmt">存储: %1$.1fMB</string>
+    <string name="verify_state_fmt">校验: %1$s</string>
+
+    <!-- 预览页 (PreviewFragment): 载入/播放/信息/校验/帧列表
+         注意 preview_empty_hint 与 preview_no_generated 里的直引号必须写成 \" 转义 -->
+    <string name="preview_source_title">预览源</string>
+    <string name="preview_load_latest">载入最新生成</string>
+    <string name="preview_open_file">打开文件</string>
+    <string name="preview_no_source">未载入文件</string>
+    <string name="preview_empty_hint">先在图片页生成，或打开文件。</string>
+    <string name="preview_no_generated">还没有生成文件，请先生成。</string>
+    <string name="preview_load_failed">文件打不开，请换一个文件。</string>
+    <string name="preview_play">播放</string>
+    <string name="preview_pause">暂停</string>
+    <string name="preview_restart">重播</string>
+    <string name="preview_prev_frame">上一帧</string>
+    <string name="preview_next_frame">下一帧</string>
+    <string name="preview_speed_label">预览速度</string>
+    <!-- 预览页的显示上限提示（与生成端共用同一套 FramePacer 策略） -->
+    <string name="preview_speed_notice_dropping">已到显示上限（%1$dms/帧 ≈ %2$dFPS）：本文件 %3$d 条记录 → 显示 %4$d 条（丢 %5$d 条）</string>
+    <string name="preview_speed_notice_kept">未到显示上限（%1$dms/帧 ≈ %2$dFPS）：%3$d 条记录全部显示，不丢帧</string>
+    <string name="preview_loop">循环播放</string>
+    <string name="preview_rotation_label">屏幕旋转</string>
+    <string name="preview_brightness_label">亮度</string>
+    <string name="preview_frame_format">帧 %1$d/%2$d · 本帧 %3$dms</string>
+    <!-- 预览页"编码画像"行 (来自文件头 flags; **强制字段**, 缺失的文件打不开 ⇒ 恒有值) -->
+    <string name="preview_info_profile">编码画像: %1$s</string>
+    <string name="preview_time_format">%1$s / %2$s</string>
+    <string name="preview_info_title">文件信息</string>
+    <string name="preview_info_records">记录 %1$d 条（FULL %2$d / DELTA %3$d / 4:2:0 %4$d / V3 %5$d）</string>
+    <string name="preview_info_duration">总时长 %1$s（平均 %2$.1f FPS）</string>
+    <string name="preview_info_size">文件 %1$s</string>
+    <!-- 压缩率分母 = 未压缩 4:2:0 等价值 (CuDecoder.Info.rawFrameBytes), 与生成端的容量口径同源 -->
+    <string name="preview_info_ratio">压缩率 %1$.1f%%（%2$s / 未压缩 %3$s）</string>
+    <string name="preview_info_tier">档位占用 %1$s / %2$s</string>
+    <!-- 最坏块行操作数 (kind=4): 固件解一帧前按 mask+n_ac 就能算出的数, 与行预算 60,000 对照。
+         由解码器从位流本身算出 (CuDecoder.Info.maxRowOps) ⇒ 不是生成端的自报值 -->
+    <string name="preview_info_row_ops">最坏块行操作 %1$d / 行预算 %2$d</string>
+    <!-- kind=4 但位流解析不出来（maxRowOps = 0）: 显示"–"而不是一个会误导的 0;
+         该文件到底合不合法由下面的"结构校验"行给结论 -->
+    <string name="preview_info_row_ops_unavailable">最坏块行操作 –（位流无法解析）</string>
+    <string name="preview_validation_ok">结构校验通过</string>
+    <string name="preview_validation_fail">结构校验未通过: %1$s</string>
+    <string name="preview_validation_warn">提示: %1$s</string>
+    <!-- 文件头画像缺失/与记录不符 = **终局失败**: 重生成是唯一出路, 因此界面只显示这一句
+         (与 CuDecoder.MSG_VERIFY_FAILED 同文; 具体判据只进日志与 Fail.detail, 不展示) -->
+    <string name="verify_failed_regenerate">校验失败，请重新生成文件</string>
+    <string name="preview_frames_title">帧列表（点击跳转）</string>
+    <string name="preview_frame_row">#%1$d · %2$dms · %3$s</string>
+    <string name="preview_kind_full">FULL</string>
+    <string name="preview_kind_delta">DELTA</string>
+    <string name="preview_kind_420">4:2:0</string>
+    <string name="preview_kind_v3">V3 压缩</string>
+    <string name="preview_over_budget">超出档位容量</string>
+    <string name="gen_notification_channel">生成进度</string>
+    <string name="gen_notification_title">正在生成 .cu</string>
+    <string name="gen_notification_text">生成中…可离开本页面，完成后会提示</string>
+    <string name="gen_notification_video">正在生成视频 .cu</string>
+    <string name="gen_notification_gif">正在生成动画 .cu</string>
+    <string name="gen_notification_images">正在生成图片 .cu</string>
+    <string name="cancel_generation">取消生成</string>
+    <string name="gen_cancelled">已取消生成</string>
+    <string name="video_estimate_time">，预计约 %1$s</string>
+    <!-- V4.9.18: 设备上的播放时长（各槽 delay 之和, 完全可预测） -->
+    <string name="video_estimate_playback">，播放约 %1$s</string>
+    <string name="video_suggest_apply">一键调整</string>
+    <string name="video_suggest_generated">已按建议调整：%1$s</string>
+    <!-- V4.9.17: 后台生成的省电门禁（生成前问一次） -->
+    <string name="battery_title">允许后台生成</string>
+    <string name="battery_message">锁屏时生成可能中断。\n\n请允许本应用后台运行。</string>
+    <string name="battery_open">去设置并生成</string>
+    <string name="battery_later">直接生成</string>
+    <string name="battery_open_failed">无法打开设置，请手动允许后台运行。</string>
+    <!-- ═══════════ 文字发送（V4.10.0）═══════════ -->
+    <string name="tab_text">文字</string>
+    <string name="gen_notification_text_cu">正在生成文字 .cu</string>
+    <string name="text_hint_input">输入要显示的文字（回车内换行）</string>
+    <string name="text_label_mode">模式</string>
+    <string name="text_label_tier">生成目标</string>
+    <string name="text_mode_page">单页</string>
+    <string name="text_mode_scroll">滚动</string>
+    <string name="text_label_direction">方向</string>
+    <string name="text_dir_left">向左</string>
+    <string name="text_dir_right">向右</string>
+    <string name="text_dir_up">向上</string>
+    <string name="text_dir_down">向下</string>
+    <string name="text_font_size_fmt">字号 %1$d</string>
+    <string name="text_auto_fit">自动缩放</string>
+    <string name="text_speed_fmt">速度 %1$d px/s（每帧 %2$d px · 文字模式最快 %3$d FPS；设备硬上限 20FPS）</string>
+    <string name="text_seamless">无缝循环</string>
+    <string name="text_typing">逐字出现</string>
+    <string name="text_typing_delay_hint">每字延迟（秒）</string>
+    <string name="text_typing_delay_unit">秒</string>
+    <string name="text_typing_delay_info">每字 %1$d ms（共 %2$d 字 ≈ %3$s）；逐字模式与图片项同一套 .cu 行为：一张停这么久</string>
+    <string name="text_typing_delay_bad">请输入 %1$s~%2$s 秒（可小数）</string>
+    <string name="text_label_color">文字色</string>
+    <string name="text_label_bg">背景色</string>
+    <string name="text_label_font">字体</string>
+    <string name="text_font_sans">黑体</string>
+    <string name="text_font_serif">衬线</string>
+    <string name="text_font_mono">等宽</string>
+    <string name="text_preview_desc">文字效果预览</string>
+    <string name="text_preview_play">继续预览</string>
+    <string name="text_preview_pause">暂停预览</string>
+    <string name="text_preview_hint_fmt">预览第 %1$d/%2$d 帧 · 每帧 %3$dms（%4$s FPS）</string>
+    <string name="text_preview_capped">（只播前 %1$d 帧）</string>
+    <string name="text_preview_updating">正在更新预览…</string>
+    <string name="text_estimate_page_fmt">单页：%1$d 帧 · 停留 %2$s · 本字号约可容纳 %3$d 字</string>
+    <string name="text_estimate_scroll_fmt">滚动：%1$d 帧 · 每帧 %2$d px · %3$s FPS（每帧 %4$dms）· 一趟 %5$s · 约 %6$s</string>
+    <string name="text_note_fps_lowered">本档最多 %1$d 帧 ⇒ 帧率降到 %2$s FPS（每帧 %3$d ms）以保持所选速度%4$s</string>
+    <string name="text_note_byte_limited">本档最多 %1$d 帧（原样 4:2:0，每帧 86KB 把容量吃满了）⇒ 帧率降到 %2$s FPS（每帧 %3$d ms）以保持所选速度；档位的 %4$d 帧记录上限是按 4KB/帧的压缩假设，文字实测到不了</string>
+    <string name="text_note_v3_limited">本档实测最多 %1$d 帧（V3 最粗档每帧仍要约 %2$sKB）⇒ 帧率降到 %3$s FPS（每帧 %4$d ms）以保持所选速度%5$s</string>
+    <string name="text_note_typing_limited">逐字模式放不下：本档实测最多 %2$d 帧（每帧约 %3$sKB），当前需要 %1$d 帧（= 字数）⇒ %4$s</string>
+    <string name="text_note_single_pass">未开无缝循环：循环点会有一段空屏</string>
+    <string name="text_note_overflow">放不下：%1$d 行共 %2$d px，屏幕只有 %3$dpx</string>
+    <string name="text_note_empty">请先输入文字</string>
+    <string name="text_note_too_long">滚动最多 %1$d 字，已截断。</string>
+    <string name="text_added">已加入队列，请到图片页生成。</string>
+    <string name="budget_text_fmt">文字：%1$s 档最多约 %2$d 帧（V3 压缩，按实测地板 %3$sKB/帧 + 5%% 余量估；准确值在文字页按内容实测）</string>
+    <string name="text_add_to_queue">加入队列</string>
+    <string name="text_bold_short">B</string>
+    <string name="text_italic_short">I</string>
+    <string name="text_preset_save">存为预设</string>
+    <string name="text_preset_hint">输入后点「存为预设」，长按可删。</string>
+    <string name="text_preset_count">已存 %1$d 条预设，点按填入。</string>
+    <string name="text_preset_saved">已存为预设</string>
+    <string name="text_preset_deleted">已删除该预设</string>
+    <string name="text_preset_need_text">输入框是空的，先写点字。</string>
+    <string name="text_note_auto_v3">格式由系统自动选择：V3 压缩（kind=4，帧数最多）</string>
+    <string name="text_note_auto_420">格式由系统自动选择：原样 4:2:0（kind=3，当前固件可直接显示）</string>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         服务器接入 / 账号（V4.11.0）
+         文案口径（DESIGN_账号与组管理_V1.md §12）必须严格区分：
+         "服务器未接入 / 网络不可用 / 服务器返回错误(code) / 登录已过期"
+         ══════════════════════════════════════════════════════════════════ -->
+    <string name="net_not_configured">服务器未接入</string>
+    <string name="net_network_unavailable">网络不可用，请检查后重试。</string>
+    <string name="net_timeout">连接超时，请稍后重试。</string>
+    <string name="net_server_error">服务器异常，请稍后重试。</string>
+    <string name="net_maintenance">服务器维护中，请稍后再试。</string>
+    <string name="net_rate_limited">操作过于频繁，请稍后重试。</string>
+    <string name="net_rate_limited_fmt">操作过于频繁，请 %1$d 秒后重试。</string>
+    <string name="net_login_expired">登录已过期，请重新登录。</string>
+    <string name="net_data_unreadable">服务器响应异常，请稍后重试。</string>
+    <string name="net_client_too_old">版本过低，请升级后使用。</string>
+    <string name="account_title_login">登录 / 注册</string>
+    <string name="account_title_profile">个人中心</string>
+    <string name="account_tab_register">注册</string>
+    <string name="account_field_id">用户名或邮箱</string>
+    <string name="account_field_password">密码</string>
+    <string name="account_field_password2">再输一次密码</string>
+    <string name="account_field_username">用户名</string>
+    <string name="account_field_email">邮箱</string>
+    <string name="account_field_code">邮箱验证码（6 位）</string>
+    <string name="account_field_new_password">新密码</string>
+    <string name="account_field_new_email">新邮箱</string>
+    <string name="account_field_nickname">昵称（可留空）</string>
+    <string name="account_btn_login">登录</string>
+    <string name="account_btn_register">注册并登录</string>
+    <string name="account_btn_send_code">获取验证码</string>
+    <string name="account_btn_resend_fmt">%1$d 秒后可重发</string>
+    <string name="account_btn_forgot">忘记密码</string>
+    <string name="account_btn_save">保存</string>
+    <string name="account_btn_logout">退出登录</string>
+    <string name="account_btn_later">以后再说</string>
+    <string name="account_link_to_register">去注册</string>
+    <string name="account_link_to_login">去登录</string>
+    <string name="account_link_to_reset">邮箱重设密码</string>
+    <string name="account_busy">处理中…</string>
+    <string name="account_err_username">用户名 3~20 位，字母数字等。</string>
+    <string name="account_err_password">密码 8~64 位，须含字母和数字。</string>
+    <string name="account_err_password2">两次输入的密码不一致</string>
+    <string name="account_err_email">邮箱格式不正确</string>
+    <string name="account_err_code">验证码是 6 位数字</string>
+    <string name="account_err_nickname">昵称最多 20 个字</string>
+    <string name="account_err_login_id">请填写用户名或邮箱</string>
+    <string name="account_login_ok">登录成功</string>
+    <string name="account_register_ok">注册成功，已自动登录</string>
+    <string name="account_logout_ok">已退出登录</string>
+    <string name="account_code_sent">验证码已发送，请查收邮箱</string>
+    <string name="account_nickname_saved">昵称已保存</string>
+    <string name="account_password_changed">密码已修改，其它手机需重新登录。</string>
+    <string name="account_email_changed">邮箱已修改</string>
+    <string name="account_reset_done">密码已重设，请用新密码登录。</string>
+    <string name="profile_section_account">账号资料</string>
+    <string name="profile_section_security">安全</string>
+    <string name="profile_section_devices">我的设备</string>
+    <string name="profile_section_help">帮助与反馈</string>
+    <string name="profile_notice_title">服务器公告</string>
+    <string name="profile_username_immutable">用户名不能修改。</string>
+    <string name="profile_logout_confirm">退出登录？本地数据会保留。</string>
+    <string name="profile_feedback">帮助与反馈</string>
+    <string name="profile_expires_fmt">登录有效期至 %1$s</string>
+    <string name="profile_created_fmt">注册于 %1$s</string>
+    <string name="feedback_title">帮助与反馈</string>
+    <string name="feedback_section_category">分类</string>
+    <string name="feedback_cat_bug">问题反馈</string>
+    <string name="feedback_cat_suggestion">功能建议</string>
+    <string name="feedback_cat_other">其它</string>
+    <string name="feedback_section_text">详细描述</string>
+    <string name="feedback_text_hint">请描述你遇到的问题或想要的功能</string>
+    <string name="feedback_text_counter_fmt">已输入 %1$d/%2$d</string>
+    <string name="feedback_section_contact">联系方式（可选）</string>
+    <string name="feedback_contact_hint">邮箱或其它联系方式，便于我们回复</string>
+    <string name="feedback_section_attach">附带内容（默认全部不附带）</string>
+    <string name="feedback_attach_log">最近的运行日志</string>
+    <string name="feedback_attach_diag">诊断信息（版本 / 系统 / 网络）</string>
+    <string name="feedback_attach_device">设备信息（编号 / 固件 / 档位）</string>
+    <string name="feedback_attach_hint">只发送勾选的内容。发送前可预览。</string>
+    <string name="feedback_btn_preview">预览内容</string>
+    <string name="feedback_btn_send">发送</string>
+    <string name="feedback_preview_title">将要发送的内容</string>
+    <string name="feedback_preview_hint">点「发送」才会发出。点「取消」不会发送任何内容。</string>
+    <string name="feedback_sent_fmt">已提交，工单号 %1$s</string>
+    <string name="feedback_retain_fmt">服务器将保留 %1$d 天</string>
+    <string name="feedback_err_text_empty">请先填写描述</string>
+    <string name="feedback_err_text_long">描述最多 8000 字</string>
+    <string name="feedback_busy">正在提交…</string>
+    <string name="feedback_preparing">正在准备预览…</string>
+    <string name="agent_notification_channel">远程控制</string>
+    <string name="agent_notification_title">允许被远程控制</string>
+    <string name="agent_notification_text_fmt">正在允许「%1$s」控制我的设备</string>
+    <string name="agent_notification_text_idle">已开启，等待组内控制者</string>
+    <string name="agent_notification_pause">暂停接收</string>
+    <string name="group_title">组管理</string>
+    <string name="group_role_controller">我是控制者</string>
+    <string name="group_role_member">我的设备在别人的组里</string>
+    <string name="group_role_none">还没有加入任何组</string>
+    <string name="group_search_hint">输入对方设备编号（8 位数字）</string>
+    <string name="group_search_btn">搜索</string>
+    <string name="group_request_btn">请求加入</string>
+    <string name="group_leave_btn">退出组</string>
+    <string name="group_leave_confirm">退出组？对方将无法控制本机。</string>
+    <string name="group_delete_confirm">删除后组内设备将全部退出。</string>
+    <string name="group_deleted">组已删除</string>
+    <string name="group_member_online">在线</string>
+    <string name="group_member_offline">离线</string>
+    <string name="group_member_paused">已暂停</string>
+    <string name="group_member_playing">播放中</string>
+    <string name="group_perm_prefix">对方可以：</string>
+    <string name="group_approve_title">入组请求</string>
+    <string name="group_approve_allow">允许</string>
+    <string name="group_approve_deny">拒绝</string>
+    <string name="group_selected_fmt">已选 %1$d 台</string>
+    <string name="group_brightness">亮度</string>
+    <string name="group_rotation_fmt">旋转 %1$d°</string>
+    <string name="group_pause">暂停</string>
+    <string name="group_resume">继续</string>
+    <string name="group_send_cu_local">发本地文件</string>
+    <string name="group_send_cu_generated">发已生成</string>
+    <string name="group_progress_fmt">%1$d/%2$d 台已执行</string>
+    <string name="group_result_ok">成功</string>
+    <string name="group_result_fail_fmt">%1$s</string>
+    <string name="group_no_group">还没有组，加入时会自动创建。</string>
+    <string name="group_search_result_fmt">归属者：%1$s</string>
+    <string name="group_join_sent">请求已发送，等待对方批准。</string>
+    <string name="group_joined">已加入组</string>
+    <string name="group_left">已退出组</string>
+    <string name="group_agent_switch">允许被远程控制</string>
+    <string name="group_agent_hint">开启后组内成员可控制本机。</string>
+    <string name="group_need_login">登录后才能使用组管理</string>
+    <string name="devices_claim_btn">绑定当前设备</string>
+    <string name="devices_claim_ok">已绑定到你的账号</string>
+    <string name="devices_unbind_btn">解绑</string>
+    <string name="devices_unbind_confirm">解绑后本机将不再属于你。组内使用会停止。</string>
+    <string name="devices_empty">还没有绑定设备，请先连接。</string>
+    <string name="devices_bound_at_fmt">绑定于 %1$s</string>
+    <string name="devices_proof_weak">已确认是你的设备。</string>
+    <string name="devices_need_connect">请先连上这台设备再绑定。</string>
+    <string name="devices_claimed_elsewhere">设备已被其它账号绑定。请联系原账号解绑。</string>
+    <string name="devices_owner_bound_fmt">设备 %1$d 已绑定到你的账号</string>
+    <string name="devices_owner_released_fmt">设备 %1$d 已解绑</string>
+    <string name="devices_owner_moved_fmt">设备 %1$d 的归属已变更</string>
+    <string name="devices_owner_member_joined_fmt">设备 %1$d 已加入一个组</string>
+    <string name="devices_owner_member_left_fmt">设备 %1$d 已退出所在的组</string>
+    <string name="devices_owner_group_dissolved_fmt">设备 %1$d 所在的组已解散</string>
+    <string name="devices_owner_changed_title">设备归属变动</string>
+    <string name="req_fw_update_title">固件升级</string>
+    <string name="req_app_update_title">软件升级</string>
+    <string name="req_update_later">以后再说</string>
+    <string name="blob_uploading_fmt">正在上传 %1$d%%（%2$s）</string>
+    <string name="blob_upload_done">上传完成，正在下发</string>
+    <string name="blob_download_expired">文件已过期，请让控制者重发。</string>
+    <string name="blob_too_big_fmt">文件太大，设备存不下。</string>
+    <string name="blob_need_login">发送 .CU 需要先登录</string>
+    <string name="blob_local_space">手机空间不足，无法接收文件。</string>
+    <string name="common_confirm">确定</string>
+    <string name="common_cancel">取消</string>
+    <string name="blob_upload_cancelled">已取消上传</string>
+    <string name="update_hash_failed">更新包已失效，请重新下载。</string>
+    <string name="update_notes_fmt">%1$s\n\n更新说明：\n%2$s</string>
+    <string name="text_advice_upgrade_32m">；换 32M 档最多 %1$d 帧</string>
+    <string name="text_advice_typing_top">请删减文字（本档已是最大档）</string>
+    <string name="text_advice_typing_switch">请删减文字，或换 32M 档。</string>
+    <string name="feedback_err_collect_failed">采集失败，请重试。</string>
+    <string name="feedback_err_send_failed">提交失败，请稍后重试。</string>
+    <string name="session_verifying">正在校验登录状态…</string>
+    <string name="session_verify_offline">无法校验登录，请联网后重试。</string>
+    <string name="net_account_disabled">账号已停用，请联系管理员。</string>
+    <string name="update_hash_failed_fw">固件包已失效，请重新下载。</string>
+    <string name="req_group_join_title">有人请求加入你的组</string>
+    <string name="req_approve">批准</string>
+    <string name="req_deny">拒绝</string>
+    <string name="req_answer_ok">已答复</string>
+    <string name="req_update_msg_fmt">服务器提示有新版本 %1$s 可用。</string>
+    <string name="req_update_go">去升级</string>
+    <string name="agent_auto_started">已入组，已自动开启远控。</string>
+    <string name="blob_send_title">发送 .CU 文件</string>
+    <string name="blob_send_confirm_fmt">把 %1$s 发给 %2$d 台设备？</string>
+    <string name="blob_send_go">上传并发送</string>
+    <string name="blob_no_generated">还没有生成文件，请先生成。</string>
+    <string name="blob_no_source">没有可发送的 .CU 文件</string>
+    <string name="blob_upload_failed">上传失败，请重试。</string>
+    <string name="group_pick_device_first">请先勾选要发送到的设备</string>
+    <string name="net_account_locked">失败次数过多，请 10 分钟后再试。</string>
+    <string name="net_email_unverified">邮箱未验证，请联系管理员。</string>
+    <string name="group_perm_saved">权限已更新</string>
+    <string name="req_update_never">不再提示</string>
+    <string name="blob_over_cap_fmt">文件超过 .CU 上限 %1$s。</string>
+    <string name="group_perm_edit">权限</string>
+    <string name="group_perm_brightness">亮度 / 背光</string>
+    <string name="group_perm_cu">发送 .CU 文件</string>
+    <string name="group_perm_rotation">旋转画面</string>
+    <string name="group_perm_pause">暂停 / 继续</string>
+    <string name="group_perm_hint_none">灰色按钮表示对方不允许。</string>
+    <string name="group_perm_save">保存</string>
+    <string name="group_mb_fmt">%1$dMB</string>
+    <string name="avatar_placeholder">🙂</string>
+    <string name="avatar_pick_title">选择头像</string>
+    <string name="avatar_clear">清除头像</string>
+    <string name="net_agent_disabled">对方已关闭远控。</string>
+    <string name="net_blob_too_big">文件超过对方设备容量。</string>
+    <string name="blob_quota_full">云端存档已满，请先删旧存档。</string>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         B1 设备页重构（三栏 / S1~S6 / 连接仲裁）
+         文案唯一来源：_audit/UI_COPY_设备页重构_V1.md（zh/en 必须成对）
+         ══════════════════════════════════════════════════════════════ -->
+
+    <!-- §1 三栏 Tab -->
+    <string name="device_tab_paired">已配对</string>
+    <string name="device_tab_discovered">已发现</string>
+    <string name="device_tab_group">组管理</string>
+
+    <!-- §2 已配对条目状态（S1~S6） -->
+    <string name="device_state_s1_not_found">未在范围内</string>
+    <string name="device_state_s2_available">可连接</string>
+    <string name="device_state_s3_connected">已连接</string>
+    <string name="device_state_s4_group_managed">组管理中 · 被远控</string>
+    <string name="device_state_s5_group_offline">离线 · 组管理中</string>
+    <string name="device_state_s6_remote_executing">正在被远控占用</string>
+    <string name="device_last_connected_fmt">上次连接：%s</string>
+
+    <!-- §3 操作按钮 -->
+    <string name="action_connect">连接</string>
+    <string name="action_disconnect">断开连接</string>
+    <string name="action_delete_device">删除设备</string>
+    <string name="action_switch_device">切换设备</string>
+    <string name="action_join_group">加入组</string>
+    <string name="action_leave_group">退出组</string>
+    <string name="action_rename_group">重命名组</string>
+    <string name="action_delete_group">删除组</string>
+    <string name="action_allow_member_leave">允许被控用户自行解除组管理</string>
+
+    <!-- §4 对话框 / 提示 -->
+    <string name="dialog_delete_device_title">删除设备</string>
+    <string name="dialog_delete_device_msg">删除后会断开并清除配对记录。设备将重新进入配对模式。</string>
+    <string name="dialog_switch_blocked_title">正在传输中</string>
+    <string name="dialog_switch_blocked_msg">正在传输文件，暂时不能切换。</string>
+    <string name="dialog_remote_occupied_msg">设备正被远控，无法本地控制。</string>
+    <string name="dialog_leave_group_denied">该组不允许成员自行退出。</string>
+
+    <!-- §5 原因 / 错误（不带日志） -->
+    <string name="reason_transferring">正在传输文件，请稍后再试。</string>
+    <string name="reason_not_taken_over">已连接其他设备，请先断开。</string>
+    <string name="reason_remote_executing">正在执行远程控制指令，请稍后再试。</string>
+    <string name="reason_ble_error">蓝牙连接异常，请稍后重试。</string>
+    <string name="reason_not_paired">设备未配对，请先在「已发现」中连接。</string>
+    <string name="reason_network">网络不可用，请检查网络后重试。</string>
+
+    <!-- §6 空态 / 引导 -->
+    <string name="paired_empty_hint">暂无已配对设备，去「已发现」添加。</string>
+    <string name="discovered_empty_hint">附近没有处于配对模式的设备。</string>
+    <string name="group_empty_hint">还没有组。创建一个组后即可远程管理设备。</string>
+    <string name="discovered_pairing_hint">以下设备处于配对模式，点击即可连接并添加。</string>
+    <string name="toast_pairing_mode">设备已进入配对模式</string>
+
+    <!-- ═══════════ 配对模型 V2（V7.0.0：BLE 绑定认领 / 5 连击重配） ═══════════ -->
+    <!-- 唯一来源：_audit/DESIGN_配对模型_V2_实现.md §3.4（中文 <=20 字/句；长句按句号拆开） -->
+    <string name="pairing_device_hint">设备处于配对模式，连接即可绑定本机。</string>
+    <string name="pairing_bond_failed">绑定失败，请重试。</string>
+    <string name="device_rejected_pairing">设备已被其他手机绑定。请在设备上连按 5 次按键重新配对。</string>
+    <string name="pairing_repair_hint">如需重新配对，请在设备上连按 5 次按键。</string>
+    <string name="pairing_forget_ok">已删除设备，设备将重新进入配对模式。</string>
+    <string name="pairing_forget_local_only">已删除本机记录。请连按设备按键 5 次重新配对。</string>
+    <string name="pairing_forget_failed">删除失败，请在设备上连按 5 次按键。</string>
+
+    <!-- §7 组管理（批量远程组管理；二级菜单 B1b） -->
+    <string name="batch_remote_group_title">批量远程组管理</string>
+    <string name="batch_remote_group_disabled_hint">仅在你正在控制某个组时可用。</string>
+    <string name="group_control_active_fmt">正在控制：%s</string>
+    <string name="group_member_leave_denied_toast">该成员不能自行退出。</string>
+
+    <!-- B1b：远控执行期横幅（S6 的全局说明） -->
+    <string name="remote_executing_banner">正在执行远程控制…</string>
+    <string name="remote_waiting_banner">远程指令将在传输后执行。</string>
+
+    <!-- ═══════════ B2b：开发者模式（P0-A 技术信息隔离） ═══════════ -->
+    <!-- 入口：版本号 7 连击；默认关闭，关闭时下列明细一律不可见（UI_COPY 规范 §3） -->
+    <string name="dev_mode_on">开发者模式已开启</string>
+    <string name="dev_mode_off">开发者模式已关闭</string>
+
+    <!-- 普通模式结论：文件/生成/导入/发送（技术明细只在开发者模式显示） -->
+    <string name="cu_generate_ok">生成成功。</string>
+    <string name="cu_generate_failed">生成失败，请重试。</string>
+    <string name="cu_import_ok">导入成功。</string>
+    <string name="cu_import_bad_format">文件格式不正确，请重新生成。</string>
+    <string name="cu_import_damaged">文件已损坏，请重新生成。</string>
+    <string name="cu_import_failed">导入失败，请重试。</string>
+    <string name="cu_export_failed">导出失败，请重试。</string>
+    <string name="update_download_failed">下载失败，请重试。</string>
+    <string name="cu_read_failed">文件读取失败，请重试。</string>
+    <string name="send_not_ready">暂时无法发送，请重试。</string>
+    <string name="transfer_failed">传输失败，请重试。</string>
+    <string name="cu_over_capacity">超出设备容量，请换小档或减少内容。</string>
+    <string name="image_process_failed">图片处理失败，请换一张。</string>
+    <string name="gif_delay_default">未能读取动画时长，将按默认速度播放。</string>
+    <string name="video_added">视频已加入。</string>
+
+    <!-- 预览页普通结论：技术明细（大小/头字段/帧结构/校验原因）在开发者模式内 -->
+    <string name="preview_file_ok">文件可用。</string>
+    <string name="preview_file_bad">文件已损坏。</string>
+
+    <!-- 组远控失败：普通模式只给结论，原始 error_text / 错误码只在开发者模式显示 -->
+    <string name="remote_fail_offline">设备离线，请稍后重试。</string>
+    <string name="remote_fail_busy">设备正忙，请稍后重试。</string>
+    <string name="remote_fail_low_battery">设备电量低，暂时无法执行。</string>
+    <string name="remote_fail_storage">设备存储异常，请重试。</string>
+    <string name="remote_fail_transfer">传输失败，请重试。</string>
+    <string name="remote_fail_check">文件校验失败，请重新发送。</string>
+    <string name="remote_fail_no_space">设备空间不足。</string>
+    <string name="remote_fail_expired">指令已过期，请重新发送。</string>
+    <string name="remote_fail_agent_off">对方已关闭远控。</string>
+    <string name="remote_fail_too_large">文件太大，设备存不下。</string>
+    <string name="remote_fail_generic">执行失败，请重试。</string>
+
+    <!-- ═══════════ B2c：普通/开发者两套话术 + 失败码映射（P0-B/P0-C） ═══════════ -->
+    <string name="battery_format_short">电量: %1$d%%</string>
+    <string name="temp_normal">温度正常</string>
+    <string name="temp_unavailable_short">温度暂不可用</string>
+    <string name="text_speed_short_fmt">速度 %1$d 像素/秒</string>
+    <string name="text_typing_delay_short_fmt">每字 %1$s 秒，共 %2$d 字。</string>
+    <string name="text_preview_hint_short_fmt">第 %1$d/%2$d 帧</string>
+    <string name="text_estimate_page_short_fmt">单页停留 %1$s，约可放 %2$d 字。</string>
+    <string name="text_estimate_scroll_short_fmt">滚动 %1$d 帧，一趟约 %2$s。</string>
+    <string name="text_note_fps_lowered_short">本档最多 %1$d 帧，帧率已降低。</string>
+    <string name="text_note_byte_limited_short">文字较多，帧率已自动降低。</string>
+    <string name="text_note_v3_limited_short">本档放不下，帧率已自动降低。</string>
+    <string name="text_note_typing_short">文字太多，逐字模式放不下。</string>
+    <string name="text_note_overflow_short">放不下，请减少行数或字号。</string>
+    <string name="text_note_single_pass_short">未开无缝循环，循环处会空屏。</string>
+    <string name="text_note_auto_v3_short">已自动选择最佳格式。</string>
+    <string name="text_note_auto_420_short">已自动选择兼容格式。</string>
+    <string name="text_advice_typing_switch_short">请删减文字，或换 32M 档。</string>
+    <string name="text_advice_typing_top_short">请删减文字。</string>
+    <string name="text_advice_upgrade_32m_short">换 32M 档可放更多。</string>
+    <string name="speed_note_dropping_short">已到显示上限，部分帧已丢弃。</string>
+    <string name="speed_note_info_short">GIF %1$d 帧。按 %2$.2fX 播放。</string>
+    <!-- B2e：这行后面还会拼「，播放约…」「，预计约…」（video_estimate_playback/time 自带前导逗号）
+         ⇒ 句尾不留句号，否则会出现"帧。，播放约"这种双标点 -->
+    <string name="video_estimate_short">视频 %1$s，显示约 %2$d 帧</string>
+    <string name="video_slot_cap_short">视频太长，请提高倍速或裁短。</string>
+    <string name="video_over_capacity_short">超出档位容量，请裁短或换 32M 档。</string>
+    <!-- B2f：导入即测 / 自动裁短（用户决策 2026-10-21）——普通模式只说结论，技术数字在 dev_ -->
+    <string name="video_estimate_probing">正在实测视频容量（头段+中段）…</string>
+    <string name="video_estimate_conservative_fmt">未实测，按保守值估约 %1$d 帧</string>
+    <string name="video_probe_retry">正在重新实测视频…</string>
+    <string name="video_trimmed_fmt">已裁到 %1$d 秒</string>
+    <string name="video_auto_speed_fmt">已设为 %1$s</string>
+    <string name="video_auto_already_fits">当前设置已可生成。</string>
+    <string name="video_auto_no_frames">视频太短，无法生成。</string>
+    <string name="speed_estimate_failed">预估暂不可用。</string>
+    <string name="preview_speed_notice_dropping_short">已到显示上限，部分帧被丢弃。</string>
+    <string name="preview_speed_notice_kept_short">未到显示上限，全部显示。</string>
+    <string name="preview_frame_row_short">第 %1$d 帧</string>
+    <string name="blob_uploading_short">正在上传 %1$d%%</string>
+    <string name="device_event_unknown_short">设备状态异常，请重试。</string>
+    <string name="group_approve_message_short_fmt">「%1$s」请求控制你的设备。</string>
+    <string name="req_group_join_msg_short">有设备请求加入你的组。\n批准后对方可被远程控制。</string>
+    <string name="group_perm_title_short">设备权限</string>
+    <string name="group_member_device_fmt">设备 …%1$04d</string>
+    <string name="group_approve_message_dev_fmt">「%1$s」请求向您的设备（SN %2$d）下发 .CU 文件与控制设备。</string>
+    <string name="req_group_join_msg_dev_fmt">设备 SN %1$d 的机主要求加入你的组。批准后对方可被远程控制。</string>
+    <string name="group_perm_title_dev_fmt">SN %1$d：允许被控制的操作</string>
+    <string name="device_event_unknown_dev">收到未知设备事件（码 %1$d）</string>
+    <string name="net_unavailable">连不上服务器，本地功能不受影响。</string>
+    <string name="net_http_error">服务器暂时不可用，请稍后重试。</string>
+    <string name="net_error_generic">操作失败，请稍后重试。</string>
+    <string name="net_bad_param">输入有误，请检查后重试。</string>
+    <string name="net_mail_failed">邮件发送失败，请稍后重试。</string>
+    <string name="net_bad_credentials">用户名或密码错误。</string>
+    <string name="net_username_taken">用户名已被占用。</string>
+    <string name="net_email_taken">邮箱已被使用。</string>
+    <string name="net_bad_auth_code">验证码错误。</string>
+    <string name="net_auth_code_expired">验证码已过期。</string>
+    <string name="net_auth_code_cooldown">操作过于频繁，请稍后重试。</string>
+    <string name="net_device_taken">设备已被绑定，请联系原账号。</string>
+    <string name="net_no_permission">没有权限，请确认账号。</string>
+    <string name="net_sn_unknown">设备未登记，请核对编号。</string>
+    <string name="net_capacity_wrong">设备容量不符，请联系客服。</string>
+    <string name="net_sn_not_owned">设备不属于你的账号。</string>
+    <string name="net_already_in_group">已在组里，无需重复加入。</string>
+    <string name="net_device_in_group">设备已在其他组。</string>
+    <string name="net_req_expired">请求已过期，请重新发送。</string>
+    <string name="net_mask_denied">对方不允许该操作。</string>
+    <string name="net_group_gone">组已不存在。</string>
+    <string name="net_group_full">组已满，最多 16 台。</string>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         B2d（2026-10-20，P2 收口）：图片/生成页 Kotlin 直写文案资源化。
+         口径：普通模式 = 结论 + 动作（中 ≤20 字/句）；技术明细一律 `dev_` 前缀，
+         只有开发者模式显示（`dev_` 在 `_rel/check_copy.py` 里自动豁免长度/技术词）。
+         ══════════════════════════════════════════════════════════════════ -->
+    <string name="queue_import_readonly_image">导入模式下不能添加图片，请先清空。</string>
+    <string name="queue_import_readonly_gif">导入模式下不能添加 GIF，请先清空。</string>
+    <string name="queue_import_readonly_text">导入模式下不能添加文字，请先清空。</string>
+    <string name="queue_import_readonly_video">导入模式下不能添加视频，请先清空。</string>
+    <string name="queue_import_readonly_item">导入的文件为只读，不能单独删除。</string>
+    <string name="queue_cleared_timed">已清空动画与视频。</string>
+    <string name="queue_cleared_text">已清空文字素材。</string>
+    <string name="queue_gif_added">已清空队列并添加 GIF。</string>
+    <string name="queue_video_added">已清空队列并添加视频。</string>
+    <string name="queue_text_added">已加入队列。到「图片」页生成并发送。</string>
+    <string name="queue_cleared">队列已清空。</string>
+    <string name="queue_empty">队列为空，请先添加素材。</string>
+    <string name="queue_imported_ready">已导入文件，可直接发送。</string>
+    <string name="queue_name_text_page">文字（单页）</string>
+    <string name="queue_name_text_scroll">文字（滚动）</string>
+    <string name="queue_name_imported">已导入的文件</string>
+    <string name="send_need_file">请先生成或导入文件。</string>
+    <string name="send_file_missing">文件不存在，请重新生成。</string>
+    <string name="send_no_capacity">请重新连接设备后再发送。</string>
+    <string name="export_no_file">没有可导出的文件。</string>
+    <string name="export_ok">导出成功。</string>
+    <string name="transfer_ready">擦除完成，准备传输。</string>
+    <string name="device_tail_fmt">设备 …%1$04d</string>
+    <string name="unit_ms">毫秒</string>
+    <!-- 反馈预览（普通模式）：只列用户看得懂的四项，不显示 JSON/字节数 -->
+    <string name="feedback_preview_category_fmt">分类：%1$s</string>
+    <string name="feedback_preview_text_fmt">描述：%1$s</string>
+    <string name="feedback_preview_contact_fmt">联系方式：%1$s</string>
+    <string name="feedback_preview_attach_fmt">附带：%1$s</string>
+    <string name="feedback_attach_none">无</string>
+
+    <!-- 开发者模式原文（技术明细，普通模式不可见；`dev_` 前缀 = 白名单标记） -->
+    <string name="dev_media_video">视频</string>
+    <string name="dev_smaller_tier">更小的档位</string>
+    <string name="dev_speed_estimate_failed_fmt">预估显示失败：%1$s: %2$s</string>
+    <string name="dev_image_process_failed_fmt">处理图片失败: %1$s（%2$s: %3$s）</string>
+    <string name="dev_image_process_error_fmt">处理图片时出错: %1$s: %2$s</string>
+    <string name="dev_gif_delay_default_fmt">未能读取 GIF 逐帧时长，将按默认 %1$dms/帧处理</string>
+    <string name="dev_video_added_fmt">视频已加入: %1$s %2$d×%3$d · %4$.1fs</string>
+    <!-- B2f：导入实测 / 自动裁短的技术明细（只有开发者模式显示） -->
+    <string name="dev_video_estimate_conservative_fmt">未实测（按每帧 %3$sKB 保守估算）→ 显示 %1$d 帧，本档最多 %2$d 帧</string>
+    <string name="dev_video_trimmed_fmt">已裁短: 本档最多 %1$d 帧（每帧 %2$dB，%3$s），源 %4$d 帧；保留 %5$dms（原 %6$dms），倍速 1.0X</string>
+    <string name="dev_video_auto_speed_fmt">只需设 1.0X: 本档最多 %1$d 帧（每帧 %2$dB），源 %3$d 帧</string>
+    <string name="dev_video_auto_no_frames_fmt">无法裁剪: 源帧 %1$d，上限 %2$d 帧</string>
+    <string name="dev_video_probe_retry_fmt">导入实测没有成功，先重新实测容量（头段+中段，真实生成通路编码）；成功后再裁剪</string>
+    <string name="dev_probe_source_measured">实测</string>
+    <string name="dev_probe_source_conservative">保守估算</string>
+    <string name="dev_over_capacity_fmt">当前按 %1$s 档生成，但本设备只装得下 %2$s —— 生成后无法发送</string>
+    <string name="dev_over_capacity_hint_fmt">当前按 %1$s 档生成，本设备只装得下 %2$s 档；请切到 %3$s 档重新生成，或减少帧数/提高倍速</string>
+    <string name="dev_over_capacity_hint">请减少帧数或提高播放倍速后重新生成</string>
+    <string name="dev_file_too_big_fmt">文件过大 (%1$.2fMB)，当前设备用户区仅 %2$.1fMB；%3$s</string>
+    <string name="dev_gen_ok_fmt">%1$s 档生成成功: 源 %2$d 帧（显示 %7$d）→ %3$d 条记录（合并 %6$d 帧）, %4$.1fs, %5$.2fMB</string>
+    <string name="dev_gen_failed_fmt">生成失败: %1$s</string>
+    <string name="dev_gen_error_text_spec">文字项缺少规格</string>
+    <string name="dev_gen_error_mixed_media">不允许同时包含多种素材（图片/GIF/视频/文字），请分开生成</string>
+    <string name="dev_cu_validate_failed_fmt">.cu 结构校验失败: %1$s</string>
+    <string name="dev_cu_bad_format_short_fmt">文件格式错误 (小于 %1$d 字节)</string>
+    <string name="dev_cu_bad_format_magic_fmt">文件格式错误（magic 0x%1$08X，期望 0x%2$08X）</string>
+    <string name="dev_cu_import_detail_failed_fmt">导入失败: 结构校验不通过 (%1$s)</string>
+    <string name="dev_cu_import_ok_fmt">.cu 已导入并校验通过: %1$d 条记录 (FULL %2$d / DELTA %3$d), %4$.1fs, %5$.2fMB</string>
+    <string name="dev_cu_import_failed_fmt">导入失败: %1$s</string>
+    <string name="dev_cu_export_write_failed">导出失败: 无法写入目标文件</string>
+    <string name="dev_cu_export_failed_fmt">导出失败: %1$s</string>
+    <string name="dev_preview_open_failed">无法打开所选文件</string>
+
+    <!-- 眼镜 P0（DESIGN_眼镜集成_V2 §13）：用户可见短提示，中 ≤20 字；技术明细一律 dev_ -->
+    <string name="glasses_connected">眼镜已连接</string>
+    <string name="glasses_disconnected">眼镜已断开</string>
+    <string name="glasses_paused">眼镜暂时不可用</string>
+    <string name="glasses_resumed">眼镜已恢复</string>
+    <string name="glasses_need_bluetooth">需要蓝牙权限</string>
+    <string name="glasses_bt_off">请打开蓝牙</string>
+    <string name="glasses_need_auth">请先授权眼镜</string>
+    <string name="glasses_auth_canceled">已取消授权</string>
+    <string name="glasses_ai_missing">未安装 AI App</string>
+    <string name="glasses_ai_outdated">请更新 AI App</string>
+    <string name="glasses_ai_not_connected">请先在 AI App 连接眼镜</string>
+    <string name="glasses_connect_failed">眼镜连接失败，请重试</string>
+    <string name="glasses_link_lost">连接已断开，请重新授权</string>
+    <string name="glasses_not_ready">眼镜还没准备好，请稍后</string>
+    <string name="glasses_busy">正在忙，请稍后</string>
+    <string name="glasses_no_response">眼镜无响应，请重试</string>
+    <string name="glasses_error_generic">眼镜连接异常，请重试</string>
+    <string name="glasses_photo_saved">已拍到照片</string>
+    <string name="glasses_photo_failed">拍照失败，请重试</string>
+    <string name="glasses_photo_timeout">拍照超时，请重试</string>
+
+    <!-- 眼镜 P1 六屏（V2 §5/§13；每行 ≤20 字、无技术词） -->
+    <string name="glasses_title_status">设备状态</string>
+    <string name="glasses_title_devices">设备列表</string>
+    <string name="glasses_title_switch">切换设备</string>
+    <string name="glasses_title_camera">拍照</string>
+    <string name="glasses_title_notice">提示</string>
+    <string name="glasses_title_no_device">未连接</string>
+    <string name="glasses_title_connecting">正在连接</string>
+
+    <string name="glasses_subtitle_press">请稍候</string>
+    <string name="glasses_subtitle_no_device">请在手机端连接设备</string>
+    <string name="glasses_subtitle_status">%1$s · 第 %2$d 台</string>
+    <string name="glasses_subtitle_current_device">当前 %1$s</string>
+    <string name="glasses_subtitle_current_pos">当前 %1$d/%2$d：%3$s</string>
+
+    <string name="glasses_state_playing">播放中</string>
+    <string name="glasses_state_paused">已暂停</string>
+    <string name="glasses_state_standby">待机</string>
+    <string name="glasses_state_unknown">状态未知</string>
+
+    <string name="glasses_line_not_connected">未连接</string>
+    <string name="glasses_line_conn_battery">已连接 · 电量 %1$d%%</string>
+    <string name="glasses_line_brightness">亮度 %1$d%%</string>
+    <string name="glasses_line_brightness_temp">亮度 %1$d%% · 温度 %2$.1f°C</string>
+    <string name="glasses_line_mode">模式 %1$s</string>
+    <string name="glasses_line_queue">队列 %1$d 项</string>
+    <string name="glasses_line_queue_mode">队列 %1$d 项 · 模式 %2$s</string>
+    <string name="glasses_line_queue_can_shoot">队列 %1$d 项 · 还可拍 %2$d 张</string>
+    <string name="glasses_line_queue_full">队列已满，请先清理</string>
+    <string name="glasses_line_queue_blocked">队列已有其它素材</string>
+    <string name="glasses_line_single_hold">单张常亮</string>
+    <string name="glasses_line_auto_gen_on">拍完自动生成</string>
+    <string name="glasses_line_auto_gen_off">拍完只入队</string>
+    <string name="glasses_line_page">第 %1$d/%2$d 页 · 共 %3$d 台</string>
+    <string name="glasses_line_device">%1$d %2$s</string>
+    <string name="glasses_line_device_selected">&gt; %1$d %2$s</string>
+    <string name="glasses_line_device_battery">%1$s · 电量 %2$d%%</string>
+    <string name="glasses_line_no_paired">还没有已配对设备</string>
+    <string name="glasses_line_shot">已拍第 %1$d 张</string>
+    <string name="glasses_line_shot_count">已拍 %1$d 张</string>
+    <string name="glasses_line_no_shot">还没有拍照</string>
+    <string name="glasses_line_pair_count">已配对 %1$d 台</string>
+    <string name="glasses_line_last_device">最近 %1$s</string>
+    <string name="glasses_line_go_device">请到 APP 设备页连接</string>
+    <string name="glasses_line_no_notice">暂无提示</string>
+
+    <!-- 眼镜 Home（状态屏元素化分区 + 单一文件状态行；四态同一时间只出现一条） -->
+    <string name="glasses_section_device">【设备】</string>
+    <string name="glasses_section_file">【文件状态】</string>
+    <string name="glasses_section_queue">【队列】</string>
+    <string name="glasses_file_status_none">未生成</string>
+    <string name="glasses_file_status_generating">正在生成</string>
+    <string name="glasses_file_status_generated">已生成</string>
+    <string name="glasses_file_status_sent">已发送至CUSO4设备</string>
+
+    <string name="glasses_mode_single">单张</string>
+    <string name="glasses_mode_multi">多张</string>
+    <!-- P3e：拍照屏明确显示当前模式；单张模式的“最近照片”行替代无意义的队列行 -->
+    <string name="glasses_mode_label_single">单张模式</string>
+    <string name="glasses_mode_label_multi">多张模式</string>
+    <string name="glasses_line_recent_photo">最近照片：已保存</string>
+    <string name="glasses_line_recent_photo_none">最近照片：暂无</string>
+
+    <string name="glasses_footer_connecting">请稍候</string>
+
+    <string name="glasses_notice_low_battery">电量太低，请先充电</string>
+    <string name="glasses_notice_generated_ready">已生成，可分发</string>
+    <string name="glasses_notice_auto_sending">已生成，正在自动发送</string>
+    <string name="glasses_notice_auto_sent">已自动发送</string>
+    <string name="glasses_notice_no_file">还没有生成好的文件</string>
+    <string name="glasses_notice_generating_wait">正在生成，稍后拍</string>
+    <string name="glasses_notice_transferring_wait">正在传输，稍后拍</string>
+    <string name="glasses_notice_queue_other">请先清空队列素材</string>
+    <string name="glasses_notice_queue_full">队列已满，请先清理</string>
+    <string name="glasses_notice_added_queue">已加入队列（第 %1$d 项）</string>
+    <string name="glasses_notice_need_app">请打开 APP 后再拍照</string>
+    <string name="glasses_notice_switching">正在切换设备</string>
+    <string name="glasses_notice_switch_off">眼镜切换已关闭</string>
+    <string name="glasses_notice_switch_failed">切换失败，请重试</string>
+    <string name="glasses_notice_already_current">已是当前设备</string>
+    <string name="glasses_notice_pause_sent">已发送暂停</string>
+    <string name="glasses_notice_resume_sent">已发送继续</string>
+    <string name="glasses_notice_mode_single">已切换单张模式</string>
+    <string name="glasses_notice_mode_multi">已切换多张模式</string>
+    <string name="glasses_notice_not_connected">未连接设备，请先在手机连接</string>
+    <string name="glasses_notice_action_failed">操作失败，请重试</string>
+
+    <!-- 眼镜 P3：两模式 / 单张直生 / 语音分发（≤20 字、无技术词） -->
+    <string name="glasses_notice_photo_kept">已拍照，说生成</string>
+    <string name="glasses_notice_photo_generating">已拍照，正在生成</string>
+    <string name="glasses_notice_generate_failed">生成失败，请重试</string>
+    <string name="glasses_notice_transfer_busy">正在传输，请稍后</string>
+    <string name="glasses_notice_remote_busy">正在远程控制，请稍后</string>
+    <string name="glasses_notice_sending_wait">正在发送，请稍后</string>
+    <string name="glasses_notice_send_failed">发送失败，请重试</string>
+    <string name="glasses_notice_erase_failed">设备擦除失败，请重试</string>
+    <string name="glasses_notice_file_broken">文件已损坏，请重新生成</string>
+    <string name="glasses_notice_file_too_big">文件太大，请减张数</string>
+
+    <!-- 手机控制页“眼镜”卡片（V2 §13.2；P2 提供连接状态/最近照片/开关） -->
+    <string name="glasses_card_title">眼镜</string>
+    <string name="glasses_btn_connect">连接眼镜</string>
+    <string name="glasses_btn_disconnect">断开眼镜</string>
+    <string name="glasses_state_idle">未连接</string>
+    <string name="glasses_state_connected">已连接</string>
+    <string name="glasses_state_authorizing">授权中…</string>
+    <string name="glasses_state_connecting">正在连接</string>
+    <string name="glasses_state_paused_ai">AI 占用中</string>
+    <string name="glasses_state_paused_bt">蓝牙已断开</string>
+    <string name="glasses_state_terminating">正在断开</string>
+    <string name="glasses_state_closed">已断开</string>
+    <string name="glasses_label_photo">最近照片 %1$d 秒</string>
+    <string name="glasses_label_photo_none">暂无照片</string>
+    <string name="glasses_switch_auto_gen">拍完自动生成</string>
+    <string name="glasses_switch_auto_send">生成后自动发送</string>
+    <string name="glasses_switch_allow_switch">允许眼镜切换设备</string>
+
+    <!-- 语音 P5b：常听 / 后台常驻 / 熄屏页 / 权限引导（zh/en 成对、≤20 字） -->
+    <string name="glasses_switch_listen">语音常听</string>
+    <string name="glasses_switch_auto_sleep">自动熄屏</string>
+    <string name="glasses_btn_sleep">眼镜息屏</string>
+    <string name="glasses_btn_notify">开启通知</string>
+    <string name="glasses_btn_battery">允许后台</string>
+    <string name="glasses_btn_oem">厂商设置说明</string>
+    <string name="glasses_hint_privacy">声音只在本机内存处理</string>
+    <string name="glasses_hint_oem">小米等机型还需允许自启动</string>
+    <string name="glasses_keepalive_off">常听已关闭</string>
+    <string name="glasses_keepalive_bg">后台可常听</string>
+    <string name="glasses_keepalive_fg">仅前台可常听</string>
+    <string name="glasses_perm_notify_on">通知已允许</string>
+    <string name="glasses_perm_notify_off">通知未允许</string>
+    <string name="glasses_perm_battery_on">后台已允许</string>
+    <string name="glasses_perm_battery_off">后台未允许</string>
+    <string name="glasses_perm_line_fmt">%1$s · %2$s</string>
+    <string name="glasses_voice_stat_fmt">唤醒 %1$d 次 · 识别 %2$d 条</string>
+    <string name="glasses_notice_listen_on">已开启常听</string>
+    <string name="glasses_notice_listen_off">已关闭常听</string>
+    <!-- 语音三段状态（2026-10-21 用户要求：眼镜提示页+手机同一文案） -->
+    <string name="glasses_notice_recognizing">正在识别中</string>
+    <string name="glasses_notice_recognized">识别成功，已生效</string>
+    <string name="glasses_notice_recognized_pending">已识别，下一版执行</string>
+    <string name="glasses_notice_recognize_failed">识别失败，请重试</string>
+    <string name="glasses_notice_mic_unavailable">暂时听不到，请重连</string>
+    <string name="glasses_notice_bg_limited">后台常听不可用</string>
+    <string name="glasses_notice_bg_hint">建议允许后台运行</string>
+    <!-- 语音 P5c：澄清/确认/执行回显（≤20 字、无技术词；zh/en 成对） -->
+    <string name="glasses_voice_ask_brightness">亮度调到多少？</string>
+    <string name="glasses_voice_ask_device">切到第几台？</string>
+    <string name="glasses_voice_ask_rotation">旋转多少度？</string>
+    <string name="glasses_voice_ask_play_state">暂停还是继续？</string>
+    <string name="glasses_voice_ask_backlight">背光开还是关？</string>
+    <string name="glasses_voice_ask_target">要发到哪里？</string>
+    <string name="glasses_voice_ask_again">没听清，请再说</string>
+    <string name="glasses_voice_confirm_send">确认发送？说确认</string>
+    <string name="glasses_voice_cancelled">已取消</string>
+    <string name="glasses_voice_done_brightness_fmt">亮度%1$d已生效</string>
+    <string name="glasses_voice_done_brightness_up">亮度已调高</string>
+    <string name="glasses_voice_done_brightness_down">亮度已调低</string>
+    <string name="glasses_voice_done_backlight_on">背光已开</string>
+    <string name="glasses_voice_done_backlight_off">背光已关</string>
+    <string name="glasses_voice_done_rotation_fmt">已旋转%1$d度</string>
+    <string name="glasses_voice_done_photo">已拍一张</string>
+    <string name="glasses_voice_done_generate">已开始生成</string>
+    <string name="glasses_voice_done_sending">正在发送到设备</string>
+    <string name="glasses_voice_done_sent">已发送到设备</string>
+    <string name="glasses_voice_done_sleep">已熄屏</string>
+    <string name="glasses_voice_done_wake">已亮屏</string>
+    <string name="glasses_voice_status_playing_fmt">电量%1$d%%，播放中</string>
+    <string name="glasses_voice_status_paused_fmt">电量%1$d%%，已暂停</string>
+    <string name="glasses_voice_status_connected">已连接</string>
+    <string name="glasses_voice_fail_busy">设备正忙，请稍后</string>
+    <string name="glasses_voice_fail_no_queue">队列里还没有照片</string>
+    <string name="glasses_voice_fail_send">发送失败，请重试</string>
+    <string name="glasses_voice_fail_not_ready">眼镜还没准备好</string>
+    <string name="glasses_voice_fail_capture">拍照失败，请重试</string>
+    <string name="glasses_voice_fail_already_running">正在执行，请稍等</string>
+    <string name="glasses_voice_done_mode_single">已切换到单张模式</string>
+    <string name="glasses_voice_done_mode_multi">已切换到多张模式</string>
+    <string name="glasses_voice_fail_no_photo">还没有照片，请先拍</string>
+    <string name="glasses_voice_fail_generate">生成失败，请重试</string>
+    <string name="glasses_voice_fail_erase">设备擦除失败，请重试</string>
+    <string name="glasses_voice_fail_file">文件已损坏，请重新生成</string>
+    <string name="glasses_voice_fail_size">文件太大，请减张数</string>
+    <string name="glasses_voice_channel_name">眼镜常听</string>
+    <string name="glasses_voice_channel_desc">常听服务运行时显示</string>
+    <string name="glasses_voice_notify_title">眼镜语音常听中</string>
+    <string name="glasses_voice_notify_text">可随时在 APP 关闭</string>
+    <string name="glasses_voice_notify_stop">关闭常听</string>
+    <string name="glasses_guide_title">后台常听需要授权</string>
+    <string name="glasses_guide_msg">允许通知与后台运行，退出后仍能唤醒</string>
+    <string name="glasses_guide_ok">去允许</string>
+    <string name="glasses_guide_later">稍后</string>
+
+    <!-- 眼镜 P0 开发者模式明细（`dev_` 前缀 = 门禁豁免长度/技术词） -->
+    <string name="dev_glasses_phase_fmt">阶段 %1$s</string>
+    <string name="dev_glasses_error_fmt">错误码 %1$s</string>
+    <string name="dev_glasses_close_fmt">关闭原因 %1$s</string>
+    <string name="dev_glasses_view_fmt">屏幕数据 %1$s</string>
+    <string name="dev_glasses_probe_fmt">低层探测 %1$s</string>
+    <string name="dev_glasses_photo_fmt">照片 %1$s</string>
+    <string name="immersive_mode_title">沉浸对话模式（单页文字免黑屏）</string>
+    <string name="queue_unified_delay">统一延迟</string>
+    <string name="add_image_short">图片</string>
+    <string name="add_gif_short">GIF</string>
+    <string name="add_video_short">视频</string>
+    <string name="advanced_settings_show">高级设置 ▾</string>
+    <string name="advanced_settings_hide">收起 ▴</string>
+    <string name="queue_info_title">说明</string>
+    <string name="signal_boost_title">信号增强</string>
+    <string name="signal_boost_desc">开启后信号更强、更稳定。会增加功耗并缩短续航。</string>
+    <string name="signal_boost_confirm_message">开启后可优化信号质量与稳定性。会一定程度缩短续航。</string>
+    <string name="signal_boost_confirm_ok">开启</string>
+    <string name="signal_boost_restarting">设备正在重启以应用配置。请稍候重新连接。</string>
+
+    <!-- A5: Kotlin 提示文案外置（check_copy KOTLIN 门禁） -->
+    <string name="queue_unified_delay_message">毫秒，将应用到 %1$d 张图片</string>
+    <string name="immersive_toast_on">沉浸对话模式已开启</string>
+    <string name="immersive_toast_off">沉浸对话模式已关闭</string>
+    <string name="immersive_dialog_title">沉浸对话模式</string>
+    <string name="immersive_require_message">开启条件：\n· 文字页选择「单页」模式\n· 关闭「逐字出现」\n\n满足后即可开启。连续发送单页文字时屏幕不黑、不显示进度条。</string>
+    <string name="immersive_require_message_ping">开启条件：\n· 文字页选择「单页」模式\n· 关闭「逐字出现」\n\n满足后即可开启。连续发送单页文字时屏幕不黑、不显示进度条。\n乒乓区仅在使用期间占用尾部 1MB。\n关闭、断链或复位即回收。</string>
+    <string name="text_send_now">一键发送</string>
+    <string name="send_device_busy">设备忙碌。正在擦除或传输，请稍候再发。</string>
+    <string name="immersive_record_only_fmt">沉浸对话模式仅支持单页文字。当前 %1$d 条。</string>
+    <string name="immersive_too_large">内容超过沉浸模式上限。请改用普通发送。</string>
+    <string name="common_got_it">知道了</string>
+
+    <!-- E1b-1：眼镜扩展增量包 -->
+    <string name="ext_state_not_ready">扩展包暂不可用</string>
+    <string name="ext_state_not_installed">扩展包未安装</string>
+    <string name="ext_state_installed">已安装，未启用</string>
+    <string name="ext_state_connected">扩展已连接</string>
+    <string name="ext_state_enabled">扩展包已启用</string>
+    <string name="ext_state_update">可更新到 %1$s</string>
+    <string name="ext_state_checking">正在检查扩展包</string>
+    <string name="ext_state_installing">正在安装扩展包</string>
+    <string name="ext_state_failed">扩展包操作失败</string>
+    <string name="ext_btn_install">安装扩展包</string>
+    <string name="ext_btn_update">更新扩展包</string>
+    <string name="ext_btn_enable">启用扩展</string>
+    <string name="ext_btn_open">打开扩展</string>
+    <string name="ext_btn_installing">安装中</string>
+    <string name="ext_btn_checking">检查中</string>
+    <string name="ext_uninstall_hint">长按可卸载扩展包</string>
+
+    <!-- E2-C3：扩展包完整状态机 -->
+    <string name="ext_state_downloading_fmt">正在下载 %1$d%%</string>
+    <string name="ext_state_wait_install">等待系统安装</string>
+    <string name="ext_state_enabling">正在启用扩展</string>
+    <string name="ext_state_uninstalling">正在卸载扩展</string>
+    <string name="ext_btn_downloading">下载中</string>
+    <string name="ext_btn_wait_install">等待安装</string>
+    <string name="ext_btn_enabling">启用中</string>
+    <string name="ext_btn_uninstalling">卸载中</string>
+</resources>

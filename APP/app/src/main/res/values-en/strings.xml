@@ -1,0 +1,1066 @@
+<resources>
+    <string name="app_name">CUSO4_LINKER</string>
+    <string name="brightness">Brightness</string>
+    <string name="backlight_switch">Backlight Switch</string>
+    <string name="rotation_control">Rotation</string>
+    <string name="play_control">Playback</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="device_info">Device Info</string>
+    <string name="device_status">Device Status</string>
+    <string name="get_battery">Get Battery</string>
+    <string name="battery_label">Battery: --</string>
+    <string name="refresh_status">Refresh Status</string>
+    <string name="fw_version_label">Firmware: --</string>
+    <string name="log_label">Log</string>
+    <string name="not_connected">Disconnected</string>
+    <string name="connected">Connected</string>
+    <string name="connecting">Connecting…</string>
+    <!-- REQ §15: the control tab only acts on the active device; device selection lives on the Devices tab -->
+    <string name="control_current_device">Current device</string>
+    <string name="control_no_device">No device connected</string>
+    <string name="control_go_device">Go to Devices</string>
+    <string name="connect_failed_mtu">Connection failed; restart and retry.</string>
+    <string name="device_none">Device: None</string>
+    <string name="scanned_count">Scanned: %d device(s)</string>
+    <string name="scan_device">Scan</string>
+    <string name="scanning">Scanning</string>
+    <string name="stop_scan">Stop Scan</string>
+    <string name="queue_count">Queue: %d item(s)</string>
+    <string name="add_image">Add Image</string>
+    <string name="add_gif">Add GIF</string>
+    <!-- MP4 shares the same "timed material" path as GIF (ceiling / frame drop / ladder / search) -->
+    <string name="add_video">Add video</string>
+    <string name="clear_all">Clear</string>
+    <string name="generate_cu">Gen .cu</string>
+    <string name="send_cu">Send .cu</string>
+    <string name="import_cu">Import .cu</string>
+    <string name="export_cu">Export .cu</string>
+    <string name="ready">Ready</string>
+    <string name="cancel">Cancel</string>
+    <string name="erasing">Erasing storage, please wait…</string>
+    <string name="connect_btn">Connect</string>
+    <string name="disconnect_btn">Disconnect</string>
+    <string name="delay_label">Dwell:</string>
+    <string name="delete_btn">X</string>
+    <string name="not_connected_msg">Device not connected. Connect it first.</string>
+    <string name="need_permissions">Allow Bluetooth and location access.</string>
+    <string name="waiting_erase_ack">Clearing old files…</string>
+    <string name="transfer_complete">Transfer complete!</string>
+    <string name="transferring">Transferring…</string>
+    <string name="transfer_progress">Transferring: %d%%</string>
+    <!-- Generation progress: see CuFileGenerator.Progress (the number of search passes is unknown
+         up front, hence the geometric share; monotone by construction) -->
+    <string name="generate_progress">Generating: %d%%</string>
+    <string name="erase_done_transferring">Erase done, transferring…</string>
+    <string name="imported_no_preview">.CU file imported, preview unavailable</string>
+    <string name="preview_failed">Can\'t read this image. Try another.</string>
+    <string name="close">Close</string>
+    <string name="battery_format">Battery: %1$d%% (%2$dmV)</string>
+    <string name="battery_unknown">Battery: --</string>
+    <string name="battery_querying">Querying battery…</string>
+    <string name="device_name_format">Device: %s</string>
+    <string name="fw_version_format">Firmware: %s</string>
+    <string name="fw_version_unknown">Refresh device status first.</string>
+    <string name="preview_title">Preview #%1$d (%2$s)</string>
+    <string name="language_toggle">中文</string>
+    <string name="language_switched">Language changed; restart to apply.</string>
+    <string name="export_filename">CUSO4_export_%d.cu</string>
+    <string name="error_stats">Error Statistics</string>
+    <string name="expand">Expand</string>
+    <string name="collapse">Collapse</string>
+    <string name="stats_title">Playback Statistics</string>
+    <string name="stats_query">Query Playback Stats</string>
+    <string name="stats_placeholder">Playback stats: --</string>
+    <string name="stats_period_fmt">Frame period: last %1$dms / avg %2$dms</string>
+    <string name="stats_records_fmt">Records played: %1$d, rows skipped: %2$d</string>
+    <string name="stats_io_fmt">I/O: read %1$dKB / write %2$dKB</string>
+    <string name="charging">⚡ Charging</string>
+    <string name="charge_done">✅ Charged</string>
+    <string name="no_battery">🔋 No Battery</string>
+    <string name="temp_format">Temp: %.1f°C</string>
+    <!-- R5-E17: 0x25 temp sentinel 0x8000 / sensor invalid ⇒ unavailable, never -3276.8°C -->
+    <string name="temp_unavailable">Temp: unavailable (sensor error)</string>
+    <string name="err_crc16">CRC16: %d</string>
+    <string name="err_flash_write">FlashWrite: %d</string>
+    <string name="err_flash_verify">IntegrityFail: %d</string>
+    <string name="err_ble_notify">BLENotify: %d</string>
+    <string name="err_ota_crc32">OTACRC32: %d</string>
+    <string name="err_anim_load">AnimLoad: %d</string>
+    <string name="err_file_size">FileSize: %d</string>
+    <string name="err_seq_gaps">SeqGaps: %d</string>
+    <string name="err_hard_faults">HardFault: %d</string>
+    <string name="theme_label">Theme: %s</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_changed">Theme: %s</string>
+    <string name="update_check">Update</string>
+    <string name="check_software_update">Check App Update</string>
+    <string name="check_firmware_update">Check Firmware Update</string>
+    <string name="already_latest">Already up to date</string>
+    <string name="update_check_failed">Check failed. Try again later.</string>
+    <string name="ota_hex_parse_failed">Firmware package invalid. Re-download.</string>
+    <string name="update_available">New version available</string>
+    <string name="update_downloading">Downloading %d%%</string>
+    <string name="update_confirm">%1$s (now %2$s)\nDownload and install?</string>
+    <string name="update_fw_confirm">Firmware %1$s (now %2$s)\nConnect and charge before upgrading.</string>
+    <string name="update_need_connect_fw">Connect the device before upgrading.</string>
+    <string name="update_need_battery_fw">Upgrade needs charging and ≥ %1$d%%.</string>
+    <string name="update_download_btn">Download</string>
+    <string name="update_upgrade_btn">Upgrade</string>
+    <string name="check_failed">Check failed</string>
+    <string name="fw_update_starting">Starting firmware upgrade…</string>
+    <string name="clear_cache">Clear Cache</string>
+    <string name="cache_cleared_detail">Cleared %1$s (was %2$s total)</string>
+    <!-- Device reset (firmware V4.29.0 CMD=0x37/0x38): same as pressing the reset key -->
+    <string name="device_reset">Reset Device</string>
+    <string name="device_reset_confirm_title">Reset Device</string>
+    <string name="device_reset_confirm_message">Restart the device now?\nIt will reset and boot immediately. Playback restarts from the beginning. It is refused during transfer or erase.</string>
+    <string name="device_reset_confirm_ok">Reset</string>
+    <string name="device_reset_sent">Reset command sent</string>
+    <string name="device_reset_ack">Device is restarting. The link will drop. Reconnect shortly.</string>
+    <string name="export_cu_extension">Filename must end with .cu</string>
+
+    <!-- main screen tab titles (MainActivity) -->
+    <string name="tab_device">Device</string>
+    <string name="tab_queue">Queue</string>
+    <string name="tab_control">Control</string>
+    <string name="tab_preview">Preview</string>
+
+    <!-- v3.1: generation tier / playback speed / new format -->
+    <string name="gen_tier_label">Target:</string>
+    <string name="gen_tier_text_note">Text tier is set on the Text tab.</string>
+    <string name="tier_8m">8M</string>
+    <string name="tier_32m">32M</string>
+    <string name="budget_placeholder">—</string>
+    <string name="gif_speed_label">Speed:</string>
+    <string name="item_speed_label">Speed:</string>
+    <!-- Video item: trim window in seconds; empty = whole clip -->
+    <string name="item_trim_label">Trim:</string>
+    <string name="item_trim_dash">–</string>
+    <string name="item_trim_unit">s</string>
+    <!-- Video estimate line: duration · resolution@fps -> shown frames (dropped) · representation · decode work -->
+    <string name="video_estimate">Video %1$s · %2$d×%3$d@%4$dFPS → %5$d frames (%6$d dropped) · %7$s · ~%8$d frame decodes</string>
+    <string name="video_estimate_failed">Can\'t read this video. Try another.</string>
+    <string name="video_estimate_reading">Reading video info…</string>
+    <string name="video_preview_reading">Preparing the preview…</string>
+    <!-- V4.9.19: parsing the .cu on the preview tab (whole-file work; can take a moment) -->
+    <string name="preview_loading">Parsing .cu…</string>
+    <string name="video_codec_compressed">compressed (~%1$sKB/frame)</string>
+    <string name="video_codec_raw565">565 raw</string>
+    <string name="video_codec_delta">565 delta</string>
+    <string name="video_codec_raw420">4:2:0 raw</string>
+    <string name="speed_default">1.0X</string>
+    <string name="speed_value_format">%1$.1fX</string>
+    <string name="speed_gif_only">Speed applies to GIF only (images mode)</string>
+    <!-- Reaching the display ceiling drops frames instead of slowing the animation down.
+         The ceiling is 20FPS (50ms/frame) for every mode (GIF and images alike; param set 2026-10-21),
+         so the caller computes the FPS from the actual ceiling -->
+    <string name="speed_note_dropping">Display ceiling reached (%1$d ms/frame ≈ %2$d FPS): %3$d source frames → %4$d shown (%5$d dropped). Lower the speed to keep every frame</string>
+    <string name="speed_note_info">GIF has %1$d frames, %2$.1fs total; playing at %3$.2fX (no frames dropped)</string>
+    <string name="gen_drop_note"> → showing %1$d frames (%2$d dropped, %3$d ms/frame ceiling)</string>
+    <string name="gen_suffix_plain_565"> · GIF 565/delta</string>
+    <string name="gen_suffix_420_raw"> · uncompressed 4:2:0</string>
+    <string name="gen_suffix_block_v3"> · V3 block compression (kind=4)</string>
+
+    <!-- Image mode: whether kind=4 (compression) is allowed. Every number below is computed in code
+         (CuFileGenerator.imageCapacity → GenTier.maxRecordsOf / capacitySlots); never hardcode counts. -->
+    <string name="image_compress_label">Allow image compression</string>
+    <!-- B2b: normal mode gets a conclusion; full ladder/encoding detail only in Developer mode -->
+    <string name="image_capacity_short">Capacity depends on the tier.</string>
+    <string name="budget_normal_fmt">%1$s tier capacity %2$sMB</string>
+    <string name="image_ladder_note">Images use ladder kind=1→2→3 (the switch only decides whether kind=4 is allowed). Max images when every image differs: without compression 8M %1$d / 32M %2$d; with compression 8M %3$d / 32M %4$d (565 full-frame tier: %5$d / %6$d; identical images merge, so more fit)</string>
+
+    <string name="tier_auto_switched">Switched to %1$s for this device.</string>
+    <string name="need_regenerate_hint">Settings changed; regenerate the file.</string>
+
+    <!-- control tab state text; state_unknown is also the design-time placeholder of tvPlayState -->
+    <string name="state_unknown">State: --</string>
+    <string name="state_playing">Playing</string>
+    <string name="state_paused">Paused</string>
+    <string name="state_charging">Device charging</string>
+    <string name="state_charge_done">Device charged</string>
+    <string name="state_low_battery">Device battery low, shutting down soon</string>
+    <!-- V4.1.0: CMD=0x31 event hints (only when caps bit4 is set) -->
+    <string name="event_paused">Device paused</string>
+    <string name="event_resumed">Device resumed</string>
+    <string name="device_charging">Device started charging</string>
+    <string name="device_charge_done">Device fully charged</string>
+    <string name="device_low_battery">Device battery low, shutting down soon</string>
+    <string name="device_stopped">Device stopped playing</string>
+    <string name="device_plug_out_with_pct">Charger unplugged, battery %1$d%%</string>
+
+    <!-- SN + storage quadruple verification (0x32/0x33)
+         Hint-only strings: mismatch / offline never blocks anything -->
+    <string name="verify_pass">Passed</string>
+    <string name="verify_attention">SN and storage mismatch, please note</string>
+    <!-- B2b: normal users only get a "needs confirmation" conclusion, not the verify mechanism -->
+    <string name="device_info_unverified">Device info unverified.</string>
+    <string name="verify_offline">Online verification failed</string>
+    <!-- Shown when the server is not deployed yet (client base URL blank; see WarrantyApi.verify), unlike a real network
+         failure: no server is not the user's network problem, so this one never raises a toast -->
+    <string name="verify_skipped">Not verified (server unavailable)</string>
+    <string name="verify_pending">Not verified</string>
+    <!-- Status-line only: server deployed but the request failed; the toast uses verify_offline -->
+    <string name="verify_net_failed">Not verified (network failed)</string>
+    <!-- Status line format: SN shows 0 when verification fails, storage always shows the measured value -->
+    <string name="device_sn_fmt">SN: %1$d</string>
+    <string name="device_flash_fmt">Storage: %1$.1fMB</string>
+    <string name="verify_state_fmt">Verify: %1$s</string>
+
+    <!-- preview tab (PreviewFragment): source / playback / info / validation / frame list -->
+    <string name="preview_source_title">Source</string>
+    <string name="preview_load_latest">Load latest</string>
+    <string name="preview_open_file">Open file</string>
+    <string name="preview_no_source">No file loaded</string>
+    <string name="preview_empty_hint">Generate on Images, or open a file.</string>
+    <string name="preview_no_generated">No generated file yet; generate one.</string>
+    <string name="preview_load_failed">Can\'t open this file. Try another.</string>
+    <string name="preview_play">Play</string>
+    <string name="preview_pause">Pause</string>
+    <string name="preview_restart">Restart</string>
+    <string name="preview_prev_frame">Prev</string>
+    <string name="preview_next_frame">Next</string>
+    <string name="preview_speed_label">Speed</string>
+    <string name="preview_speed_notice_dropping">Display ceiling reached (%1$d ms/frame ≈ %2$d FPS): %3$d records → %4$d shown (%5$d dropped)</string>
+    <string name="preview_speed_notice_kept">Below the display ceiling (%1$d ms/frame ≈ %2$d FPS): all %3$d records are shown, nothing dropped</string>
+    <string name="preview_loop">Loop</string>
+    <string name="preview_rotation_label">Screen rotation</string>
+    <string name="preview_brightness_label">Brightness</string>
+    <string name="preview_frame_format">Frame %1$d/%2$d · %3$dms</string>
+    <string name="preview_info_profile">Encoding profile: %1$s</string>
+    <string name="preview_time_format">%1$s / %2$s</string>
+    <string name="preview_info_title">File info</string>
+    <string name="preview_info_records">%1$d records (FULL %2$d / DELTA %3$d / 4:2:0 %4$d / V3 %5$d)</string>
+    <string name="preview_info_duration">Duration %1$s (avg %2$.1f FPS)</string>
+    <string name="preview_info_size">File %1$s</string>
+    <!-- Compression ratio denominator = uncompressed 4:2:0 equivalent (CuDecoder.Info.rawFrameBytes) -->
+    <string name="preview_info_ratio">Compression %1$.1f%% (%2$s / %3$s raw)</string>
+    <string name="preview_info_tier">Tier usage %1$s / %2$s</string>
+    <!-- Worst block-row decode ops (kind=4): what the firmware computes from mask + n_ac before
+         decoding a frame, checked against the 60,000 row budget. Derived from the bitstream itself
+         by the decoder (CuDecoder.Info.maxRowOps), not a number reported by the generator. -->
+    <string name="preview_info_row_ops">Worst block row %1$d ops / budget %2$d</string>
+    <!-- kind=4 but the bitstream does not parse (maxRowOps = 0): show a dash instead of a
+         misleading 0; the structure-check line below states whether the file is valid -->
+    <string name="preview_info_row_ops_unavailable">Worst block row – (bitstream unreadable)</string>
+    <string name="preview_validation_ok">Structure check passed</string>
+    <string name="preview_validation_fail">Structure check failed: %1$s</string>
+    <string name="preview_validation_warn">Notice: %1$s</string>
+    <!-- Header profile missing / inconsistent with the records = terminal failure: regenerate is the
+         only fix, so the UI shows exactly this line (same wording as CuDecoder.MSG_VERIFY_FAILED;
+         the specific criterion goes to the log / Fail.detail only) -->
+    <string name="verify_failed_regenerate">Verification failed. Please regenerate the file.</string>
+    <string name="preview_frames_title">Frames (tap to jump)</string>
+    <string name="preview_frame_row">#%1$d · %2$dms · %3$s</string>
+    <string name="preview_kind_full">FULL</string>
+    <string name="preview_kind_delta">DELTA</string>
+    <string name="preview_kind_420">4:2:0</string>
+    <string name="preview_kind_v3">V3 compressed</string>
+    <string name="preview_over_budget">over tier budget</string>
+    <string name="gen_notification_channel">Generation progress</string>
+    <string name="gen_notification_title">Generating .cu</string>
+    <string name="gen_notification_text">Generating… you can leave this page</string>
+    <string name="gen_notification_video">Generating video .cu</string>
+    <string name="gen_notification_gif">Generating animation .cu</string>
+    <string name="gen_notification_images">Generating image .cu</string>
+    <string name="cancel_generation">Cancel</string>
+    <string name="gen_cancelled">Generation cancelled</string>
+    <string name="video_estimate_time">, about %1$s</string>
+    <!-- V4.9.18: playback duration on the device (sum of per-slot delays, fully predictable) -->
+    <string name="video_estimate_playback">, plays %1$s</string>
+    <string name="video_suggest_apply">Auto-adjust</string>
+    <string name="video_suggest_generated">Adjusted: %1$s</string>
+    <!-- V4.9.17: background-generation power gate (asked once, before generating) -->
+    <string name="battery_title">Allow background generation</string>
+    <string name="battery_message">Generation may stop when locked.\n\nAllow background running.</string>
+    <string name="battery_open">Open settings and generate</string>
+    <string name="battery_later">Generate anyway</string>
+    <string name="battery_open_failed">Can\'t open settings; allow background.</string>
+    <!-- ═══════════ Text sending (V4.10.0) ═══════════ -->
+    <string name="tab_text">Text</string>
+    <string name="gen_notification_text_cu">Generating text .cu</string>
+    <string name="text_hint_input">Type the text to show (Enter = new line)</string>
+    <string name="text_label_mode">Mode</string>
+    <string name="text_label_tier">Target</string>
+    <string name="text_mode_page">Single page</string>
+    <string name="text_mode_scroll">Scroll</string>
+    <string name="text_label_direction">Direction</string>
+    <string name="text_dir_left">Left</string>
+    <string name="text_dir_right">Right</string>
+    <string name="text_dir_up">Up</string>
+    <string name="text_dir_down">Down</string>
+    <string name="text_font_size_fmt">Size %1$d</string>
+    <string name="text_auto_fit">Auto fit</string>
+    <string name="text_speed_fmt">Speed %1$d px/s (%2$d px per frame · text mode tops out at %3$d FPS; device ceiling 20 FPS)</string>
+    <string name="text_seamless">Seamless loop</string>
+    <string name="text_typing">Typing effect</string>
+    <string name="text_typing_delay_hint">Delay per character (seconds)</string>
+    <string name="text_typing_delay_unit">s</string>
+    <string name="text_typing_delay_info">%1$d ms per character (%2$d characters ≈ %3$s); typing follows the image (.cu) behaviour: one frame stays this long</string>
+    <string name="text_typing_delay_bad">Enter %1$s-%2$s seconds (decimals ok).</string>
+    <string name="text_label_color">Text</string>
+    <string name="text_label_bg">Background</string>
+    <string name="text_label_font">Font</string>
+    <string name="text_font_sans">Sans</string>
+    <string name="text_font_serif">Serif</string>
+    <string name="text_font_mono">Mono</string>
+    <string name="text_preview_desc">Text preview</string>
+    <string name="text_preview_play">Resume</string>
+    <string name="text_preview_pause">Pause</string>
+    <string name="text_preview_hint_fmt">Frame %1$d/%2$d · %3$dms each (%4$s FPS)</string>
+    <string name="text_preview_capped">(first %1$d frames only)</string>
+    <string name="text_preview_updating">Updating preview…</string>
+    <string name="text_estimate_page_fmt">Single page: %1$d frame(s) · stay %2$s · about %3$d characters fit</string>
+    <string name="text_estimate_scroll_fmt">Scroll: %1$d frames · %2$d px/frame · %3$s FPS (%4$dms each) · one pass %5$s · about %6$s</string>
+    <string name="text_note_fps_lowered">This tier allows %1$d frames ⇒ the rate drops to %2$s FPS (%3$d ms per frame) to keep the selected speed%4$s</string>
+    <string name="text_note_byte_limited">This tier allows %1$d frames (raw 4:2:0 at 86KB per frame fills the storage) ⇒ the rate drops to %2$s FPS (%3$d ms per frame) to keep the selected speed; the %4$d-record cap assumes 4KB per compressed frame, which text cannot reach</string>
+    <string name="text_note_v3_limited">Measured cap for this tier: %1$d frames (even the coarsest V3 step still needs about %2$sKB per frame) ⇒ the rate drops to %3$s FPS (%4$d ms per frame) to keep the selected speed%5$s</string>
+    <string name="text_note_typing_limited">Typing mode does not fit: this tier measured at most %2$d frames (about %3$sKB each), but %1$d frames (one per character) are needed ⇒ %4$s</string>
+    <string name="text_note_single_pass">Seamless loop off: there will be a blank gap at the loop point</string>
+    <string name="text_note_overflow">Does not fit: %1$d lines = %2$d px, screen is only %3$dpx</string>
+    <string name="text_note_empty">Type some text first</string>
+    <string name="text_note_too_long">Scroll limit: %1$d chars; text cut.</string>
+    <string name="text_added">Added; generate it on Images.</string>
+    <string name="budget_text_fmt">Text: %1$s tier holds about %2$d frames (V3 compressed, estimated at the measured %3$sKB/frame floor + 5%% margin; the text tab measures your content)</string>
+    <string name="text_add_to_queue">Add to queue</string>
+    <string name="text_bold_short">B</string>
+    <string name="text_italic_short">I</string>
+    <string name="text_preset_save">Save preset</string>
+    <string name="text_preset_hint">Tap Save preset; long-press to delete.</string>
+    <string name="text_preset_count">%1$d presets saved (tap to fill).</string>
+    <string name="text_preset_saved">Saved as preset</string>
+    <string name="text_preset_deleted">Preset deleted</string>
+    <string name="text_preset_need_text">Type some text first.</string>
+    <string name="text_note_auto_v3">Format chosen automatically: V3 compressed (kind=4, most frames)</string>
+    <string name="text_note_auto_420">Format chosen automatically: raw 4:2:0 (kind=3, current firmware can display it)</string>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         Server / account (V4.11.0)
+         Wording rules (DESIGN_账号与组管理_V1.md §12): always distinguish
+         "server not configured / network unavailable / server error (code) / session expired"
+         ══════════════════════════════════════════════════════════════════ -->
+    <string name="net_not_configured">Server not configured</string>
+    <string name="net_network_unavailable">No network. Check and try again.</string>
+    <string name="net_timeout">Connection timed out. Try again.</string>
+    <string name="net_server_error">Server error. Try again later.</string>
+    <string name="net_maintenance">Server maintenance. Try again later.</string>
+    <string name="net_rate_limited">Too many requests. Try again later.</string>
+    <string name="net_rate_limited_fmt">Too many requests. Try again in %1$d s.</string>
+    <string name="net_login_expired">Session expired. Sign in again.</string>
+    <string name="net_data_unreadable">Unexpected server response. Try again.</string>
+    <string name="net_client_too_old">Version too old. Please update.</string>
+    <string name="account_title_login">Sign in / Register</string>
+    <string name="account_title_profile">Account</string>
+    <string name="account_tab_register">Register</string>
+    <string name="account_field_id">Username or email</string>
+    <string name="account_field_password">Password</string>
+    <string name="account_field_password2">Repeat password</string>
+    <string name="account_field_username">Username</string>
+    <string name="account_field_email">Email</string>
+    <string name="account_field_code">Email code (6 digits)</string>
+    <string name="account_field_new_password">New password</string>
+    <string name="account_field_new_email">New email</string>
+    <string name="account_field_nickname">Nickname (optional)</string>
+    <string name="account_btn_login">Sign in</string>
+    <string name="account_btn_register">Register and sign in</string>
+    <string name="account_btn_send_code">Send code</string>
+    <string name="account_btn_resend_fmt">Resend in %1$d s</string>
+    <string name="account_btn_forgot">Forgot password</string>
+    <string name="account_btn_save">Save</string>
+    <string name="account_btn_logout">Sign out</string>
+    <string name="account_btn_later">Later</string>
+    <string name="account_link_to_register">Sign up</string>
+    <string name="account_link_to_login">Sign in</string>
+    <string name="account_link_to_reset">Reset by email</string>
+    <string name="account_busy">Working…</string>
+    <string name="account_err_username">3-20 letters, digits or Chinese.</string>
+    <string name="account_err_password">8-64 chars, letters and digits.</string>
+    <string name="account_err_password2">The two passwords do not match</string>
+    <string name="account_err_email">Invalid email address</string>
+    <string name="account_err_code">The code is 6 digits</string>
+    <string name="account_err_nickname">Nickname: up to 20 characters</string>
+    <string name="account_err_login_id">Enter your username or email</string>
+    <string name="account_login_ok">Signed in</string>
+    <string name="account_register_ok">Registered and signed in</string>
+    <string name="account_logout_ok">Signed out</string>
+    <string name="account_code_sent">Code sent - check your inbox</string>
+    <string name="account_nickname_saved">Nickname saved</string>
+    <string name="account_password_changed">Password changed; others must re-login.</string>
+    <string name="account_email_changed">Email changed</string>
+    <string name="account_reset_done">Password reset; use the new one.</string>
+    <string name="profile_section_account">Profile</string>
+    <string name="profile_section_security">Security</string>
+    <string name="profile_section_devices">My devices</string>
+    <string name="profile_section_help">Help and feedback</string>
+    <string name="profile_notice_title">Server notice</string>
+    <string name="profile_username_immutable">Username can\'t be changed.</string>
+    <string name="profile_logout_confirm">Sign out? Local data is kept.</string>
+    <string name="profile_feedback">Help and feedback</string>
+    <string name="profile_expires_fmt">Session valid until %1$s</string>
+    <string name="profile_created_fmt">Registered %1$s</string>
+    <string name="feedback_title">Help and feedback</string>
+    <string name="feedback_section_category">Category</string>
+    <string name="feedback_cat_bug">Problem</string>
+    <string name="feedback_cat_suggestion">Suggestion</string>
+    <string name="feedback_cat_other">Other</string>
+    <string name="feedback_section_text">Details</string>
+    <string name="feedback_text_hint">Describe the issue or feature you want.</string>
+    <string name="feedback_text_counter_fmt">%1$d/%2$d</string>
+    <string name="feedback_section_contact">Contact (optional)</string>
+    <string name="feedback_contact_hint">Email or other contact so we can reply</string>
+    <string name="feedback_section_attach">Attachments (none by default)</string>
+    <string name="feedback_attach_log">Recent app log</string>
+    <string name="feedback_attach_diag">Diagnostics (version / system / network)</string>
+    <string name="feedback_attach_device">Device info (ID / firmware / tier)</string>
+    <string name="feedback_attach_hint">Only checked items are sent. You can preview first.</string>
+    <string name="feedback_btn_preview">Preview</string>
+    <string name="feedback_btn_send">Send</string>
+    <string name="feedback_preview_title">What will be sent</string>
+    <string name="feedback_preview_hint">Nothing is sent until you tap Send. Tapping Cancel sends nothing.</string>
+    <string name="feedback_sent_fmt">Submitted, ticket %1$s</string>
+    <string name="feedback_retain_fmt">The server keeps it for %1$d days</string>
+    <string name="feedback_err_text_empty">Please describe the issue first</string>
+    <string name="feedback_err_text_long">Details: up to 8000 characters</string>
+    <string name="feedback_busy">Submitting…</string>
+    <string name="feedback_preparing">Preparing preview…</string>
+    <string name="agent_notification_channel">Remote control</string>
+    <string name="agent_notification_title">Remote control allowed</string>
+    <string name="agent_notification_text_fmt">「%1$s」can control my device right now</string>
+    <string name="agent_notification_text_idle">On - waiting for the group controller</string>
+    <string name="agent_notification_pause">Pause</string>
+    <string name="group_title">Group</string>
+    <string name="group_role_controller">I am the controller</string>
+    <string name="group_role_member">My device is in someone\'s group</string>
+    <string name="group_role_none">Not in any group yet</string>
+    <string name="group_search_hint">Enter the other device ID (8 digits).</string>
+    <string name="group_search_btn">Search</string>
+    <string name="group_request_btn">Request to join</string>
+    <string name="group_leave_btn">Leave group</string>
+    <string name="group_leave_confirm">Leave the group? Remote access ends.</string>
+    <string name="group_delete_confirm">All devices will leave the group.</string>
+    <string name="group_deleted">Group deleted</string>
+    <string name="group_member_online">Online</string>
+    <string name="group_member_offline">Offline</string>
+    <string name="group_member_paused">Paused</string>
+    <string name="group_member_playing">Playing</string>
+    <string name="group_perm_prefix">They may: </string>
+    <string name="group_approve_title">Join request</string>
+    <string name="group_approve_allow">Allow</string>
+    <string name="group_approve_deny">Deny</string>
+    <string name="group_selected_fmt">%1$d selected</string>
+    <string name="group_brightness">Brightness</string>
+    <string name="group_rotation_fmt">Rotate %1$d°</string>
+    <string name="group_pause">Pause</string>
+    <string name="group_resume">Resume</string>
+    <string name="group_send_cu_local">Send local file</string>
+    <string name="group_send_cu_generated">Send generated</string>
+    <string name="group_progress_fmt">%1$d/%2$d executed</string>
+    <string name="group_result_ok">ok</string>
+    <string name="group_result_fail_fmt">%1$s</string>
+    <string name="group_no_group">No group yet; one is created on join.</string>
+    <string name="group_search_result_fmt">Owner: %1$s</string>
+    <string name="group_join_sent">Request sent; waiting for approval.</string>
+    <string name="group_joined">Joined the group</string>
+    <string name="group_left">Left the group</string>
+    <string name="group_agent_switch">Allow remote control</string>
+    <string name="group_agent_hint">Group members can control this device.</string>
+    <string name="group_need_login">Sign in to use group features</string>
+    <string name="devices_claim_btn">Bind this device</string>
+    <string name="devices_claim_ok">Bound to your account</string>
+    <string name="devices_unbind_btn">Unbind</string>
+    <string name="devices_unbind_confirm">This device leaves your account. Group use stops.</string>
+    <string name="devices_empty">No devices yet; connect one first.</string>
+    <string name="devices_bound_at_fmt">Bound %1$s</string>
+    <string name="devices_proof_weak">Device ownership confirmed.</string>
+    <string name="devices_need_connect">Connect the device before binding.</string>
+    <string name="devices_claimed_elsewhere">Device is bound to another account. Ask that account to unbind.</string>
+    <string name="devices_owner_bound_fmt">Device %1$d is now bound to your account</string>
+    <string name="devices_owner_released_fmt">Device %1$d was unbound</string>
+    <string name="devices_owner_moved_fmt">Ownership of device %1$d changed</string>
+    <string name="devices_owner_member_joined_fmt">Device %1$d joined a group</string>
+    <string name="devices_owner_member_left_fmt">Device %1$d left its group</string>
+    <string name="devices_owner_group_dissolved_fmt">The group of device %1$d was dissolved</string>
+    <string name="devices_owner_changed_title">Device ownership changed</string>
+    <string name="req_fw_update_title">Firmware update</string>
+    <string name="req_app_update_title">App update</string>
+    <string name="req_update_later">Later</string>
+    <string name="blob_uploading_fmt">Uploading %1$d%% (%2$s)</string>
+    <string name="blob_upload_done">Upload complete, dispatching</string>
+    <string name="blob_download_expired">File expired; ask the sender to resend.</string>
+    <string name="blob_too_big_fmt">File is too large for the device.</string>
+    <string name="blob_need_login">Sign in to send .CU files</string>
+    <string name="blob_local_space">Not enough phone storage.</string>
+    <string name="common_confirm">OK</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="blob_upload_cancelled">Upload cancelled</string>
+    <string name="update_hash_failed">Update package expired. Download again.</string>
+    <string name="update_notes_fmt">%1$s\n\nWhat\'s new:\n%2$s</string>
+    <string name="text_advice_upgrade_32m">; 32M tier: up to %1$d frames.</string>
+    <string name="text_advice_typing_top">Shorten the text.</string>
+    <string name="text_advice_typing_switch">Shorten text or use 32M tier.</string>
+    <string name="feedback_err_collect_failed">Couldn\'t collect diagnostics; retry.</string>
+    <string name="feedback_err_send_failed">Submit failed. Try again later.</string>
+    <string name="session_verifying">Verifying your sign-in…</string>
+    <string name="session_verify_offline">Sign-in check failed; retry online.</string>
+    <string name="net_account_disabled">Account disabled; contact admin.</string>
+    <string name="update_hash_failed_fw">Firmware package expired. Re-download.</string>
+    <string name="req_group_join_title">Someone asks to join your group</string>
+    <string name="req_approve">Approve</string>
+    <string name="req_deny">Decline</string>
+    <string name="req_answer_ok">Answered</string>
+    <string name="req_update_msg_fmt">Version %1$s is available.</string>
+    <string name="req_update_go">Upgrade</string>
+    <string name="agent_auto_started">Joined; remote control is now on.</string>
+    <string name="blob_send_title">Send .CU file</string>
+    <string name="blob_send_confirm_fmt">Send %1$s to %2$d devices?</string>
+    <string name="blob_send_go">Upload and send</string>
+    <string name="blob_no_generated">No file yet; generate one first.</string>
+    <string name="blob_no_source">No .CU file to send</string>
+    <string name="blob_upload_failed">Upload failed. Try again.</string>
+    <string name="group_pick_device_first">Select the target device(s) first</string>
+    <string name="net_account_locked">Too many tries; retry in 10 minutes.</string>
+    <string name="net_email_unverified">Email not verified; contact admin.</string>
+    <string name="group_perm_saved">Permissions updated</string>
+    <string name="req_update_never">Don\'t ask again</string>
+    <string name="blob_over_cap_fmt">File exceeds the %1$s limit.</string>
+    <string name="group_perm_edit">Perms</string>
+    <string name="group_perm_brightness">Brightness / backlight</string>
+    <string name="group_perm_cu">Send .CU file</string>
+    <string name="group_perm_rotation">Rotate</string>
+    <string name="group_perm_pause">Pause / resume</string>
+    <string name="group_perm_hint_none">Grey buttons are not permitted.</string>
+    <string name="group_perm_save">Save</string>
+    <string name="group_mb_fmt">%1$dMB</string>
+    <string name="avatar_placeholder">🙂</string>
+    <string name="avatar_pick_title">Pick an avatar</string>
+    <string name="avatar_clear">Clear avatar</string>
+    <string name="net_agent_disabled">Remote control is off.</string>
+    <string name="net_blob_too_big">Too big for the other device.</string>
+    <string name="blob_quota_full">Cloud full; delete an old archive.</string>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         B1 device page refactor (3 tabs / S1~S6 / connection arbitration)
+         Source of truth: _audit/UI_COPY_设备页重构_V1.md (zh/en must pair)
+         ══════════════════════════════════════════════════════════════ -->
+
+    <!-- §1 tabs -->
+    <string name="device_tab_paired">Paired</string>
+    <string name="device_tab_discovered">Discovered</string>
+    <string name="device_tab_group">Group</string>
+
+    <!-- §2 paired item states (S1~S6) -->
+    <string name="device_state_s1_not_found">Out of range</string>
+    <string name="device_state_s2_available">Ready to connect</string>
+    <string name="device_state_s3_connected">Connected</string>
+    <string name="device_state_s4_group_managed">In group · remotely controlled</string>
+    <string name="device_state_s5_group_offline">Offline · in group</string>
+    <string name="device_state_s6_remote_executing">Occupied by remote control</string>
+    <string name="device_last_connected_fmt">Last connected: %s</string>
+
+    <!-- §3 actions -->
+    <string name="action_connect">Connect</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="action_delete_device">Remove device</string>
+    <string name="action_switch_device">Switch device</string>
+    <string name="action_join_group">Join group</string>
+    <string name="action_leave_group">Leave group</string>
+    <string name="action_rename_group">Rename group</string>
+    <string name="action_delete_group">Delete group</string>
+    <string name="action_allow_member_leave">Allow members to leave</string>
+
+    <!-- §4 dialogs / prompts -->
+    <string name="dialog_delete_device_title">Remove device</string>
+    <string name="dialog_delete_device_msg">Disconnects and clears pairing. Device re-enters pairing mode.</string>
+    <string name="dialog_switch_blocked_title">Transfer in progress</string>
+    <string name="dialog_switch_blocked_msg">Transfer in progress; can\'t switch now.</string>
+    <string name="dialog_remote_occupied_msg">Device is busy with remote control.</string>
+    <string name="dialog_leave_group_denied">Members can\'t leave this group.</string>
+
+    <!-- §5 reasons / errors (no logs) -->
+    <string name="reason_transferring">A transfer is in progress. Try again later.</string>
+    <string name="reason_not_taken_over">Another device is connected. Disconnect it.</string>
+    <string name="reason_remote_executing">A remote command is running. Try again later.</string>
+    <string name="reason_ble_error">Bluetooth connection error. Try again later.</string>
+    <string name="reason_not_paired">Device is not paired. Connect it from Discovered first.</string>
+    <string name="reason_network">No network. Check your connection and try again.</string>
+
+    <!-- §6 empty states / guidance -->
+    <string name="paired_empty_hint">No paired devices. Add one from Discovered.</string>
+    <string name="discovered_empty_hint">No devices in pairing mode nearby.</string>
+    <string name="group_empty_hint">No group yet. Create one to manage devices remotely.</string>
+    <string name="discovered_pairing_hint">Devices in pairing mode. Tap to pair and add.</string>
+    <string name="toast_pairing_mode">Device is in pairing mode</string>
+
+    <!-- ═══════════ Pairing model V2 (V7.0.0: BLE bond claim / 5-tap re-pair) ═══════════ -->
+    <!-- Source of truth: _audit/DESIGN_配对模型_V2_实现.md §3.4 (<=40 chars/sentence) -->
+    <string name="pairing_device_hint">In pairing mode. Tap to bind this phone.</string>
+    <string name="pairing_bond_failed">Binding failed. Try again.</string>
+    <string name="device_rejected_pairing">Bound to another phone. Press the key 5 times to re-pair.</string>
+    <string name="pairing_repair_hint">To pair again, press the key 5 times.</string>
+    <string name="pairing_forget_ok">Device removed. It will re-enter pairing mode.</string>
+    <string name="pairing_forget_local_only">Phone record removed. Press the key 5 times.</string>
+    <string name="pairing_forget_failed">Remove failed. Press the key 5 times.</string>
+
+    <!-- §7 group management (batch remote group control; submenu is B1b) -->
+    <string name="batch_remote_group_title">Batch remote group control</string>
+    <string name="batch_remote_group_disabled_hint">Only while you control a group.</string>
+    <string name="group_control_active_fmt">Controlling: %s</string>
+    <string name="group_member_leave_denied_toast">This member can\'t leave.</string>
+
+    <!-- B1b: banner while a remote command is executing (S6) -->
+    <string name="remote_executing_banner">Remote control in progress…</string>
+    <string name="remote_waiting_banner">Remote command starts after transfer.</string>
+
+    <!-- ═══════════ B2b: Developer mode (P0-A technical-info isolation) ═══════════ -->
+    <string name="dev_mode_on">Developer mode on</string>
+    <string name="dev_mode_off">Developer mode off</string>
+
+    <!-- Normal-mode conclusions: file/generation/import/send details stay in Developer mode -->
+    <string name="cu_generate_ok">Generation complete.</string>
+    <string name="cu_generate_failed">Generation failed. Try again.</string>
+    <string name="cu_import_ok">Imported.</string>
+    <string name="cu_import_bad_format">Wrong file format. Regenerate it.</string>
+    <string name="cu_import_damaged">File is damaged. Regenerate it.</string>
+    <string name="cu_import_failed">Import failed. Try again.</string>
+    <string name="cu_export_failed">Export failed. Try again.</string>
+    <string name="update_download_failed">Download failed. Try again.</string>
+    <string name="cu_read_failed">Can\'t read the file. Try again.</string>
+    <string name="send_not_ready">Can\'t send now. Try again.</string>
+    <string name="transfer_failed">Transfer failed. Try again.</string>
+    <string name="cu_over_capacity">Over capacity. Use a smaller tier.</string>
+    <string name="image_process_failed">Can\'t process this image. Try another.</string>
+    <string name="gif_delay_default">Animation timing unavailable. Using default speed.</string>
+    <string name="video_added">Video added.</string>
+
+    <!-- Preview normal conclusion; details (size/header/frames/validation) stay in Developer mode -->
+    <string name="preview_file_ok">File looks good.</string>
+    <string name="preview_file_bad">File is damaged.</string>
+
+    <!-- Group remote failure: conclusion only; raw error_text/code stay in Developer mode -->
+    <string name="remote_fail_offline">Device offline. Try again later.</string>
+    <string name="remote_fail_busy">Device is busy. Try again later.</string>
+    <string name="remote_fail_low_battery">Battery too low to run.</string>
+    <string name="remote_fail_storage">Device storage error. Try again.</string>
+    <string name="remote_fail_transfer">Transfer failed. Try again.</string>
+    <string name="remote_fail_check">File check failed. Send it again.</string>
+    <string name="remote_fail_no_space">Not enough device space.</string>
+    <string name="remote_fail_expired">Command expired. Send it again.</string>
+    <string name="remote_fail_agent_off">Remote control is off.</string>
+    <string name="remote_fail_too_large">File too large for the device.</string>
+    <string name="remote_fail_generic">Couldn\'t run it. Try again.</string>
+
+    <!-- ═══════════ B2c：普通/开发者两套话术 + 失败码映射（P0-B/P0-C） ═══════════ -->
+    <string name="battery_format_short">Battery: %1$d%%</string>
+    <string name="temp_normal">Temperature normal</string>
+    <string name="temp_unavailable_short">Temperature unavailable</string>
+    <string name="text_speed_short_fmt">Speed %1$d pixels/s</string>
+    <string name="text_typing_delay_short_fmt">About %1$s s per char, %2$d chars.</string>
+    <string name="text_preview_hint_short_fmt">Frame %1$d/%2$d</string>
+    <string name="text_estimate_page_short_fmt">Page: %1$s, about %2$d chars.</string>
+    <string name="text_estimate_scroll_short_fmt">Scroll: %1$d frames, %2$s per pass.</string>
+    <string name="text_note_fps_lowered_short">Limit %1$d frames; rate lowered.</string>
+    <string name="text_note_byte_limited_short">Too much text; frame rate reduced.</string>
+    <string name="text_note_v3_limited_short">Tier full; frame rate reduced.</string>
+    <string name="text_note_typing_short">Too much text for typing mode.</string>
+    <string name="text_note_overflow_short">Doesn\'t fit; reduce lines or font.</string>
+    <string name="text_note_single_pass_short">Loop off; expect a blank gap.</string>
+    <string name="text_note_auto_v3_short">Best format selected.</string>
+    <string name="text_note_auto_420_short">Compatible format selected.</string>
+    <string name="text_advice_typing_switch_short">Shorten text or use 32M tier.</string>
+    <string name="text_advice_typing_top_short">Shorten the text.</string>
+    <string name="text_advice_upgrade_32m_short">Use the 32M tier for more.</string>
+    <string name="speed_note_dropping_short">Display limit; some frames dropped.</string>
+    <string name="speed_note_info_short">GIF: %1$d frames at %2$.2fX.</string>
+    <!-- B2e: ", plays …" / ", about …" hints (video_estimate_playback/time) carry their own
+         leading comma ⇒ no trailing period here, or we'd render "frames., plays" -->
+    <string name="video_estimate_short">Video %1$s: about %2$d frames</string>
+    <string name="video_slot_cap_short">Video too long; speed up or trim.</string>
+    <string name="video_over_capacity_short">Over tier capacity; trim or use 32M.</string>
+    <!-- B2f: import-time probe / auto-trim (user decision 2026-10-21) -->
+    <string name="video_estimate_probing">Probing video capacity (head + middle)…</string>
+    <string name="video_estimate_conservative_fmt">No probe; about %1$d frames (estimate)</string>
+    <string name="video_probe_retry">Re-probing video…</string>
+    <string name="video_trimmed_fmt">Trimmed to %1$ds</string>
+    <string name="video_auto_speed_fmt">Set to %1$s</string>
+    <string name="video_auto_already_fits">Fits already; no change.</string>
+    <string name="video_auto_no_frames">Video too short to generate.</string>
+    <string name="speed_estimate_failed">Estimate unavailable.</string>
+    <string name="preview_speed_notice_dropping_short">Display limit reached; frames dropped.</string>
+    <string name="preview_speed_notice_kept_short">Below display limit; all shown.</string>
+    <string name="preview_frame_row_short">Frame %1$d</string>
+    <string name="blob_uploading_short">Uploading %1$d%%</string>
+    <string name="device_event_unknown_short">Device status error. Try again.</string>
+    <string name="group_approve_message_short_fmt">「%1$s」wants to control your device.</string>
+    <string name="req_group_join_msg_short">A device asks to join your group.\nIf approved, it can be controlled.</string>
+    <string name="group_perm_title_short">Device permissions</string>
+    <string name="group_member_device_fmt">Device …%1$04d</string>
+    <string name="group_approve_message_dev_fmt">「%1$s」asks to send .CU files to and control your device (SN %2$d).</string>
+    <string name="req_group_join_msg_dev_fmt">The owner of device SN %1$d asks to join your group. If approved, their device can be controlled remotely.</string>
+    <string name="group_perm_title_dev_fmt">SN %1$d: allowed operations</string>
+    <string name="device_event_unknown_dev">Unknown device event (code %1$d).</string>
+    <string name="net_unavailable">Server unreachable; local features work.</string>
+    <string name="net_http_error">Server unavailable. Try again later.</string>
+    <string name="net_error_generic">Something went wrong. Try again.</string>
+    <string name="net_bad_param">Invalid input. Check and retry.</string>
+    <string name="net_mail_failed">Email failed; try again later.</string>
+    <string name="net_bad_credentials">Wrong username or password.</string>
+    <string name="net_username_taken">Username taken.</string>
+    <string name="net_email_taken">Email already used.</string>
+    <string name="net_bad_auth_code">Wrong verification code.</string>
+    <string name="net_auth_code_expired">Verification code expired.</string>
+    <string name="net_auth_code_cooldown">Too frequent; try again later.</string>
+    <string name="net_device_taken">Device already bound; contact the owner.</string>
+    <string name="net_no_permission">No permission; check the account.</string>
+    <string name="net_sn_unknown">Device not found; check the ID.</string>
+    <string name="net_capacity_wrong">Capacity mismatch; contact support.</string>
+    <string name="net_sn_not_owned">Device isn\'t in your account.</string>
+    <string name="net_already_in_group">Already in the group.</string>
+    <string name="net_device_in_group">Device is in another group.</string>
+    <string name="net_req_expired">Request expired; send again.</string>
+    <string name="net_mask_denied">Not allowed by the owner.</string>
+    <string name="net_group_gone">Group no longer exists.</string>
+    <string name="net_group_full">Group is full (max 16).</string>
+
+    <!-- ══ B2d (2026-10-20, P2): image/generate page literals moved to resources.
+         Normal mode = conclusion + action (<= 40 chars/sentence); `dev_` = developer-mode only,
+         exempt from the length/tech-word gate in `_rel/check_copy.py`. ══ -->
+    <string name="queue_import_readonly_image">Import mode is read-only for images. Clear it first.</string>
+    <string name="queue_import_readonly_gif">Import mode is read-only for GIFs. Clear it first.</string>
+    <string name="queue_import_readonly_text">Import mode is read-only for text. Clear it first.</string>
+    <string name="queue_import_readonly_video">Import mode is read-only for video. Clear it first.</string>
+    <string name="queue_import_readonly_item">Imported files are read-only. Can\'t delete one item.</string>
+    <string name="queue_cleared_timed">Cleared animation and video.</string>
+    <string name="queue_cleared_text">Cleared the text item.</string>
+    <string name="queue_gif_added">Queue cleared; GIF added.</string>
+    <string name="queue_video_added">Queue cleared; video added.</string>
+    <string name="queue_text_added">Added to the queue. Generate and send it on the Images tab.</string>
+    <string name="queue_cleared">Queue cleared.</string>
+    <string name="queue_empty">Queue is empty. Add something first.</string>
+    <string name="queue_imported_ready">File imported; you can send it now.</string>
+    <string name="queue_name_text_page">Text (single page)</string>
+    <string name="queue_name_text_scroll">Text (scrolling)</string>
+    <string name="queue_name_imported">Imported file</string>
+    <string name="send_need_file">Generate or import a file first.</string>
+    <string name="send_file_missing">File not found. Generate it again.</string>
+    <string name="send_no_capacity">Reconnect the device, then send.</string>
+    <string name="export_no_file">No file to export.</string>
+    <string name="export_ok">Exported.</string>
+    <string name="transfer_ready">Device ready; starting transfer.</string>
+    <string name="device_tail_fmt">Device …%1$04d</string>
+    <string name="unit_ms">ms</string>
+    <string name="feedback_preview_category_fmt">Category: %1$s</string>
+    <string name="feedback_preview_text_fmt">Description: %1$s</string>
+    <string name="feedback_preview_contact_fmt">Contact: %1$s</string>
+    <string name="feedback_preview_attach_fmt">Attached: %1$s</string>
+    <string name="feedback_attach_none">None</string>
+
+    <string name="dev_media_video">video</string>
+    <string name="dev_smaller_tier">a smaller tier</string>
+    <string name="dev_speed_estimate_failed_fmt">Estimate display failed: %1$s: %2$s</string>
+    <string name="dev_image_process_failed_fmt">Image failed: %1$s (%2$s: %3$s)</string>
+    <string name="dev_image_process_error_fmt">Image error: %1$s: %2$s</string>
+    <string name="dev_gif_delay_default_fmt">Couldn\'t read GIF timing; using default %1$dms/frame</string>
+    <string name="dev_video_added_fmt">Video added: %1$s %2$d×%3$d · %4$.1fs</string>
+    <string name="dev_video_estimate_conservative_fmt">No probe (conservative %3$sKB/frame) → shows %1$d frames; tier max %2$d</string>
+    <string name="dev_video_trimmed_fmt">Trimmed: tier max %1$d frames (%2$dB/frame, %3$s), source %4$d; kept %5$dms of %6$dms, speed 1.0X</string>
+    <string name="dev_video_auto_speed_fmt">Only 1.0X needed: tier max %1$d frames (%2$dB/frame), source %3$d</string>
+    <string name="dev_video_auto_no_frames_fmt">Can\'t trim: %1$d source frames, limit %2$d</string>
+    <string name="dev_video_probe_retry_fmt">Import probe failed; re-probing capacity (head + middle, real generation path) before trimming</string>
+    <string name="dev_probe_source_measured">measured</string>
+    <string name="dev_probe_source_conservative">conservative</string>
+    <string name="dev_over_capacity_fmt">Generating at %1$s but the device only fits %2$s — can\'t send it</string>
+    <string name="dev_over_capacity_hint_fmt">Generated at %1$s; device fits %2$s. Regenerate at %3$s, or use fewer frames / higher speed</string>
+    <string name="dev_over_capacity_hint">Use fewer frames or a higher speed, then regenerate</string>
+    <string name="dev_file_too_big_fmt">File too large (%1$.2fMB); device user area is %2$.1fMB; %3$s</string>
+    <string name="dev_gen_ok_fmt">%1$s generated: %2$d source frames (shown %7$d) → %3$d records (merged %6$d frames), %4$.1fs, %5$.2fMB</string>
+    <string name="dev_gen_failed_fmt">Generation failed: %1$s</string>
+    <string name="dev_gen_error_text_spec">Text item has no spec</string>
+    <string name="dev_gen_error_mixed_media">Mixed media isn\'t allowed; generate one kind at a time</string>
+    <string name="dev_cu_validate_failed_fmt">.cu check failed: %1$s</string>
+    <string name="dev_cu_bad_format_short_fmt">Wrong format (under %1$d bytes)</string>
+    <string name="dev_cu_bad_format_magic_fmt">Wrong format (magic 0x%1$08X, expected 0x%2$08X)</string>
+    <string name="dev_cu_import_detail_failed_fmt">Import failed: check failed (%1$s)</string>
+    <string name="dev_cu_import_ok_fmt">.cu imported and verified: %1$d records (FULL %2$d / DELTA %3$d), %4$.1fs, %5$.2fMB</string>
+    <string name="dev_cu_import_failed_fmt">Import failed: %1$s</string>
+    <string name="dev_cu_export_write_failed">Export failed: can\'t write the target file</string>
+    <string name="dev_cu_export_failed_fmt">Export failed: %1$s</string>
+    <string name="dev_preview_open_failed">Can\'t open the chosen file</string>
+
+    <!-- Glasses P0 (DESIGN_眼镜集成_V2 §13): short user copy, en ≤40 chars; dev_ keys are the technical details -->
+    <string name="glasses_connected">Glasses connected</string>
+    <string name="glasses_disconnected">Glasses disconnected</string>
+    <string name="glasses_paused">Glasses unavailable</string>
+    <string name="glasses_resumed">Glasses resumed</string>
+    <string name="glasses_need_bluetooth">Bluetooth permission needed</string>
+    <string name="glasses_bt_off">Turn on Bluetooth</string>
+    <string name="glasses_need_auth">Authorize glasses first</string>
+    <string name="glasses_auth_canceled">Authorization canceled</string>
+    <string name="glasses_ai_missing">AI App not installed</string>
+    <string name="glasses_ai_outdated">Update the AI App</string>
+    <string name="glasses_ai_not_connected">Connect glasses in AI App</string>
+    <string name="glasses_connect_failed">Glasses connection failed. Retry</string>
+    <string name="glasses_link_lost">Connection lost. Authorize again</string>
+    <string name="glasses_not_ready">Glasses not ready. Try later</string>
+    <string name="glasses_busy">Busy. Try later</string>
+    <string name="glasses_no_response">Glasses not responding. Retry</string>
+    <string name="glasses_error_generic">Glasses connection error. Retry</string>
+    <string name="glasses_photo_saved">Photo taken</string>
+    <string name="glasses_photo_failed">Photo failed. Try again</string>
+    <string name="glasses_photo_timeout">Photo timed out. Try again</string>
+
+    <!-- Glasses P1 six screens (V2 §5/§13; <=20 CJK / 40 EN chars per line, no tech words) -->
+    <string name="glasses_title_status">Device status</string>
+    <string name="glasses_title_devices">Devices</string>
+    <string name="glasses_title_switch">Switch device</string>
+    <string name="glasses_title_camera">Camera</string>
+    <string name="glasses_title_notice">Notice</string>
+    <string name="glasses_title_no_device">Not connected</string>
+    <string name="glasses_title_connecting">Connecting</string>
+
+    <string name="glasses_subtitle_press">Please wait</string>
+    <string name="glasses_subtitle_no_device">Connect on your phone</string>
+    <string name="glasses_subtitle_status">%1$s · #%2$d</string>
+    <string name="glasses_subtitle_current_device">Current %1$s</string>
+    <string name="glasses_subtitle_current_pos">Current %1$d/%2$d: %3$s</string>
+
+    <string name="glasses_state_playing">Playing</string>
+    <string name="glasses_state_paused">Paused</string>
+    <string name="glasses_state_standby">Standby</string>
+    <string name="glasses_state_unknown">Status unknown</string>
+
+    <string name="glasses_line_not_connected">Not connected</string>
+    <string name="glasses_line_conn_battery">Connected · %1$d%%</string>
+    <string name="glasses_line_brightness">Brightness %1$d%%</string>
+    <string name="glasses_line_brightness_temp">Bright %1$d%% · %2$.1f°C</string>
+    <string name="glasses_line_mode">Mode %1$s</string>
+    <string name="glasses_line_queue">%1$d in queue</string>
+    <string name="glasses_line_queue_mode">%1$d in queue · %2$s</string>
+    <string name="glasses_line_queue_can_shoot">%1$d in queue · %2$d more</string>
+    <string name="glasses_line_queue_full">Queue is full. Clear it first</string>
+    <string name="glasses_line_queue_blocked">Queue has other material</string>
+    <string name="glasses_line_single_hold">Always on</string>
+    <string name="glasses_line_auto_gen_on">Auto generate</string>
+    <string name="glasses_line_auto_gen_off">Queue only</string>
+    <string name="glasses_line_page">Page %1$d/%2$d · %3$d</string>
+    <string name="glasses_line_device">%1$d %2$s</string>
+    <string name="glasses_line_device_selected">&gt; %1$d %2$s</string>
+    <string name="glasses_line_device_battery">%1$s · %2$d%%</string>
+    <string name="glasses_line_no_paired">No paired devices yet</string>
+    <string name="glasses_line_shot">Photo %1$d</string>
+    <string name="glasses_line_shot_count">%1$d photos</string>
+    <string name="glasses_line_no_shot">No photos yet</string>
+    <string name="glasses_line_pair_count">%1$d paired</string>
+    <string name="glasses_line_last_device">Last %1$s</string>
+    <string name="glasses_line_go_device">Connect on the Devices tab</string>
+    <string name="glasses_line_no_notice">No notices</string>
+
+    <!-- Glasses Home (status-screen sections + single file-status line; only one of four shown) -->
+    <string name="glasses_section_device">[Device]</string>
+    <string name="glasses_section_file">[File status]</string>
+    <string name="glasses_section_queue">[Queue]</string>
+    <string name="glasses_file_status_none">Not generated</string>
+    <string name="glasses_file_status_generating">Generating</string>
+    <string name="glasses_file_status_generated">Generated</string>
+    <string name="glasses_file_status_sent">Sent to CUSO4 device</string>
+
+    <string name="glasses_mode_single">Single</string>
+    <string name="glasses_mode_multi">List</string>
+    <string name="glasses_mode_label_single">Single mode</string>
+    <string name="glasses_mode_label_multi">Multi mode</string>
+    <string name="glasses_line_recent_photo">Latest photo: saved</string>
+    <string name="glasses_line_recent_photo_none">Latest photo: none</string>
+
+    <string name="glasses_footer_connecting">Please wait</string>
+
+    <string name="glasses_notice_low_battery">Battery too low. Charge first</string>
+    <string name="glasses_notice_generated_ready">Ready to send</string>
+    <string name="glasses_notice_auto_sending">Generated. Auto sending</string>
+    <string name="glasses_notice_auto_sent">Sent automatically</string>
+    <string name="glasses_notice_no_file">Nothing generated yet</string>
+    <string name="glasses_notice_generating_wait">Generating. Try later</string>
+    <string name="glasses_notice_transferring_wait">Transferring. Try later</string>
+    <string name="glasses_notice_queue_other">Clear other material first</string>
+    <string name="glasses_notice_queue_full">Queue is full. Clear it first</string>
+    <string name="glasses_notice_added_queue">Added as item %1$d</string>
+    <string name="glasses_notice_need_app">Open the app to shoot</string>
+    <string name="glasses_notice_switching">Switching device</string>
+    <string name="glasses_notice_switch_off">Glasses switch is off</string>
+    <string name="glasses_notice_switch_failed">Switch failed. Try again</string>
+    <string name="glasses_notice_already_current">Already current device</string>
+    <string name="glasses_notice_pause_sent">Pause sent</string>
+    <string name="glasses_notice_resume_sent">Resume sent</string>
+    <string name="glasses_notice_mode_single">Single photo mode</string>
+    <string name="glasses_notice_mode_multi">Photo list mode</string>
+    <string name="glasses_notice_not_connected">No device. Connect on phone</string>
+    <string name="glasses_notice_action_failed">Action failed. Try again</string>
+
+    <!-- Glasses P3: two modes / single generate / voice dispatch -->
+    <string name="glasses_notice_photo_kept">Photo saved. Say generate</string>
+    <string name="glasses_notice_photo_generating">Photo taken. Generating</string>
+    <string name="glasses_notice_generate_failed">Generate failed. Try again</string>
+    <string name="glasses_notice_transfer_busy">Transferring. Try later</string>
+    <string name="glasses_notice_remote_busy">Remote control active</string>
+    <string name="glasses_notice_sending_wait">Sending. Try later</string>
+    <string name="glasses_notice_send_failed">Send failed. Try again</string>
+    <string name="glasses_notice_erase_failed">Erase failed. Try again</string>
+    <string name="glasses_notice_file_broken">File broken. Regenerate</string>
+    <string name="glasses_notice_file_too_big">File too big. Fewer photos</string>
+
+    <!-- Glasses card on the phone control page (V2 §13.2; P2: state/recent photo/switches) -->
+    <string name="glasses_card_title">Glasses</string>
+    <string name="glasses_btn_connect">Connect</string>
+    <string name="glasses_btn_disconnect">Disconnect</string>
+    <string name="glasses_state_idle">Not connected</string>
+    <string name="glasses_state_connected">Connected</string>
+    <string name="glasses_state_authorizing">Authorizing</string>
+    <string name="glasses_state_connecting">Connecting</string>
+    <string name="glasses_state_paused_ai">AI in use</string>
+    <string name="glasses_state_paused_bt">Bluetooth off</string>
+    <string name="glasses_state_terminating">Disconnecting</string>
+    <string name="glasses_state_closed">Disconnected</string>
+    <string name="glasses_label_photo">Latest photo %1$d sec</string>
+    <string name="glasses_label_photo_none">No photos yet</string>
+    <string name="glasses_switch_auto_gen">Auto generate after shot</string>
+    <string name="glasses_switch_auto_send">Auto send after generate</string>
+    <string name="glasses_switch_allow_switch">Allow glasses switch</string>
+
+    <!-- Voice P5b: always-listening / background / sleep screen / permission guide -->
+    <string name="glasses_switch_listen">Always listening</string>
+    <string name="glasses_switch_auto_sleep">Auto sleep screen</string>
+    <string name="glasses_btn_sleep">Sleep glasses</string>
+    <string name="glasses_btn_notify">Allow notifications</string>
+    <string name="glasses_btn_battery">Allow background</string>
+    <string name="glasses_btn_oem">Vendor settings</string>
+    <string name="glasses_hint_privacy">Audio is processed in memory only</string>
+    <string name="glasses_hint_oem">On MIUI etc. also allow autostart</string>
+    <string name="glasses_keepalive_off">Listening off</string>
+    <string name="glasses_keepalive_bg">Background ready</string>
+    <string name="glasses_keepalive_fg">Foreground only</string>
+    <string name="glasses_perm_notify_on">Notifications on</string>
+    <string name="glasses_perm_notify_off">Notifications off</string>
+    <string name="glasses_perm_battery_on">Background on</string>
+    <string name="glasses_perm_battery_off">Background off</string>
+    <string name="glasses_perm_line_fmt">%1$s · %2$s</string>
+    <string name="glasses_voice_stat_fmt">%1$d wakes · %2$d heard</string>
+    <string name="glasses_notice_listen_on">Listening on</string>
+    <string name="glasses_notice_listen_off">Listening off</string>
+    <!-- Voice status feedback (glasses notice page + phone toast share the same text) -->
+    <string name="glasses_notice_recognizing">Recognizing</string>
+    <string name="glasses_notice_recognized">Recognized and done</string>
+    <string name="glasses_notice_recognized_pending">Recognized, runs next build</string>
+    <string name="glasses_notice_recognize_failed">Not recognized, try again</string>
+    <string name="glasses_notice_mic_unavailable">No audio, please reconnect</string>
+    <string name="glasses_notice_bg_limited">Background listening unavailable</string>
+    <string name="glasses_notice_bg_hint">Please allow background running</string>
+    <!-- Voice P5c: clarification / confirmation / result echo (paired with zh) -->
+    <string name="glasses_voice_ask_brightness">Brightness to what?</string>
+    <string name="glasses_voice_ask_device">Which device?</string>
+    <string name="glasses_voice_ask_rotation">Rotate how many degrees?</string>
+    <string name="glasses_voice_ask_play_state">Pause or resume?</string>
+    <string name="glasses_voice_ask_backlight">Backlight on or off?</string>
+    <string name="glasses_voice_ask_target">Send to where?</string>
+    <string name="glasses_voice_ask_again">Didn\'t catch that. Say again</string>
+    <string name="glasses_voice_confirm_send">Send now? Say confirm</string>
+    <string name="glasses_voice_cancelled">Cancelled</string>
+    <string name="glasses_voice_done_brightness_fmt">Brightness %1$d applied</string>
+    <string name="glasses_voice_done_brightness_up">Brightness up</string>
+    <string name="glasses_voice_done_brightness_down">Brightness down</string>
+    <string name="glasses_voice_done_backlight_on">Backlight on</string>
+    <string name="glasses_voice_done_backlight_off">Backlight off</string>
+    <string name="glasses_voice_done_rotation_fmt">Rotated %1$d degrees</string>
+    <string name="glasses_voice_done_photo">Photo taken</string>
+    <string name="glasses_voice_done_generate">Generating</string>
+    <string name="glasses_voice_done_sending">Sending to device</string>
+    <string name="glasses_voice_done_sent">Sent to device</string>
+    <string name="glasses_voice_done_sleep">Screen off</string>
+    <string name="glasses_voice_done_wake">Screen on</string>
+    <string name="glasses_voice_status_playing_fmt">Battery %1$d%%, playing</string>
+    <string name="glasses_voice_status_paused_fmt">Battery %1$d%%, paused</string>
+    <string name="glasses_voice_status_connected">Connected</string>
+    <string name="glasses_voice_fail_busy">Device busy. Try later</string>
+    <string name="glasses_voice_fail_no_queue">No photo in queue</string>
+    <string name="glasses_voice_fail_send">Send failed. Try again</string>
+    <string name="glasses_voice_fail_not_ready">Glasses not ready</string>
+    <string name="glasses_voice_fail_capture">Photo failed. Try again</string>
+    <string name="glasses_voice_fail_already_running">Busy. Please wait</string>
+    <string name="glasses_voice_done_mode_single">Switched to single mode</string>
+    <string name="glasses_voice_done_mode_multi">Switched to multi mode</string>
+    <string name="glasses_voice_fail_no_photo">No photo yet</string>
+    <string name="glasses_voice_fail_generate">Generate failed. Try again</string>
+    <string name="glasses_voice_fail_erase">Erase failed. Try again</string>
+    <string name="glasses_voice_fail_file">File broken. Regenerate</string>
+    <string name="glasses_voice_fail_size">File too big. Fewer photos</string>
+    <string name="glasses_voice_channel_name">Glasses listening</string>
+    <string name="glasses_voice_channel_desc">Shown while listening</string>
+    <string name="glasses_voice_notify_title">Glasses voice listening</string>
+    <string name="glasses_voice_notify_text">Turn off in the app anytime</string>
+    <string name="glasses_voice_notify_stop">Stop listening</string>
+    <string name="glasses_guide_title">Background listening needs access</string>
+    <string name="glasses_guide_msg">Allow notifications and background</string>
+    <string name="glasses_guide_ok">Allow</string>
+    <string name="glasses_guide_later">Later</string>
+
+    <!-- Glasses P0 developer details (`dev_` prefix is exempt from length/tech-word checks) -->
+    <string name="dev_glasses_phase_fmt">Phase %1$s</string>
+    <string name="dev_glasses_error_fmt">Error %1$s</string>
+    <string name="dev_glasses_close_fmt">Close %1$s</string>
+    <string name="dev_glasses_view_fmt">View %1$s</string>
+    <string name="dev_glasses_probe_fmt">Probe %1$s</string>
+    <string name="dev_glasses_photo_fmt">Photo %1$s</string>
+    <string name="immersive_mode_title">Immersive dialogue mode (no blackout)</string>
+    <string name="queue_unified_delay">Unified delay</string>
+    <string name="add_image_short">Image</string>
+    <string name="add_gif_short">GIF</string>
+    <string name="add_video_short">Video</string>
+    <string name="advanced_settings_show">Advanced ▾</string>
+    <string name="advanced_settings_hide">Hide ▴</string>
+    <string name="queue_info_title">Details</string>
+    <string name="signal_boost_title">Signal Boost</string>
+    <string name="signal_boost_desc">Boosts signal strength and stability. Uses more power, shortens battery life.</string>
+    <string name="signal_boost_confirm_message">Improves signal quality and stability. Battery life may drop slightly.</string>
+    <string name="signal_boost_confirm_ok">Enable</string>
+    <string name="signal_boost_restarting">Device restarts to apply the setting. Please reconnect shortly.</string>
+
+    <!-- A5: Kotlin 提示文案外置（check_copy KOTLIN 门禁） -->
+    <string name="queue_unified_delay_message">Milliseconds; applies to %1$d images</string>
+    <string name="immersive_toast_on">Immersive mode on</string>
+    <string name="immersive_toast_off">Immersive mode off</string>
+    <string name="immersive_dialog_title">Immersive dialogue mode</string>
+    <string name="immersive_require_message">How to enable:\n• Choose Single page in Text tab\n• Turn off Typewriter\n\nThen text plays without blackout. No progress bar is shown.</string>
+    <string name="immersive_require_message_ping">How to enable:\n• Choose Single page in Text tab\n• Turn off Typewriter\n\nThen text plays without blackout. No progress bar is shown.\nPing-pong area uses 1MB tail during use.\nReleased on disable or reset.</string>
+    <string name="text_send_now">Send now</string>
+    <string name="send_device_busy">Device busy now. Please try again later.</string>
+    <string name="immersive_record_only_fmt">Immersive mode needs a single-page text. Current %1$d records.</string>
+    <string name="immersive_too_large">Content exceeds immersive limit. Use normal send instead.</string>
+    <string name="common_got_it">Got it</string>
+
+    <!-- E1b-1：眼镜扩展增量包 -->
+    <string name="ext_state_not_ready">Extension unavailable</string>
+    <string name="ext_state_not_installed">Extension not installed</string>
+    <string name="ext_state_installed">Installed, not enabled</string>
+    <string name="ext_state_connected">Extension connected</string>
+    <string name="ext_state_enabled">Extension enabled</string>
+    <string name="ext_state_update">Update to %1$s</string>
+    <string name="ext_state_checking">Checking extension</string>
+    <string name="ext_state_installing">Installing extension</string>
+    <string name="ext_state_failed">Extension action failed</string>
+    <string name="ext_btn_install">Install extension</string>
+    <string name="ext_btn_update">Update extension</string>
+    <string name="ext_btn_enable">Enable extension</string>
+    <string name="ext_btn_open">Open extension</string>
+    <string name="ext_btn_installing">Installing</string>
+    <string name="ext_btn_checking">Checking</string>
+    <string name="ext_uninstall_hint">Long press to uninstall</string>
+
+    <!-- E2-C3：扩展包完整状态机 -->
+    <string name="ext_state_downloading_fmt">Downloading %1$d%%</string>
+    <string name="ext_state_wait_install">Waiting for install</string>
+    <string name="ext_state_enabling">Enabling extension</string>
+    <string name="ext_state_uninstalling">Uninstalling extension</string>
+    <string name="ext_btn_downloading">Downloading</string>
+    <string name="ext_btn_wait_install">Waiting</string>
+    <string name="ext_btn_enabling">Enabling</string>
+    <string name="ext_btn_uninstalling">Uninstalling</string>
+</resources>

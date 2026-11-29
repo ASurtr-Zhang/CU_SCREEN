@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 帧列表的一行: 帧号 / 该帧时长 / 记录类型 (FULL 或 DELTA) -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tvFrameRow"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:fontFamily="monospace"
+    android:paddingHorizontal="8dp"
+    android:paddingVertical="7dp"
+    android:textColor="?attr/colorOnSurface"
+    android:textSize="12sp" />

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      眼镜扩展 APK（E1a 空壳）。Manifest 口径见
+      `_audit/DESIGN_眼镜扩展APK_V1.md` §4.1/§11.1：
+        · 只有 ext 一个 FGS：ExtService，exported=false，foregroundServiceType=connectedDevice；
+        · 一个占位 Activity：ExtGatewayActivity，供 host 安装后显式拉起（E1b 再接服务启停）；
+        · <queries> 只声明 CXR-L 需要的三个 Rokid 包可见性；
+        · 不申请 RECORD_AUDIO / CAMERA / INTERNET / REQUEST_INSTALL_PACKAGES。
+      E1a 不声明任何新字符串资源（空壳无 UI）；E1b 迁入文案时按 values/values-en 成对新增。
+    -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- 真机发现：connectedDevice 需要运行时蓝牙权限（ext 未申请）→ 改用 dataSync。 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- E1b：host 的 ExtHostService 用该 normal 权限保护；host 在 E1b 定义，ext 先声明意图。 -->
+    <uses-permission android:name="com.fllab.cuso4_linker.permission.BIND_EXT_HOST" />
+
+    <!-- CXR-L 的 isRokidAppInstalled/checkRokidAppCompatibility 需要查询这三个包。 -->
+    <queries>
+        <package android:name="com.rokid.sprite.aiapp" />
+        <package android:name="com.rokid.sprite.global.aiapp" />
+        <package android:name="com.rokid.uxr" />
+        <!-- E1b-2：扩展需要启动/回到宿主（通知点击、握手后跳转） -->
+        <package android:name="com.fllab.cuso4_linker" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:label="CUSO4 眼镜扩展"
+        android:supportsRtl="true">
+
+        <!--
+          E1a 占位：只声明、不启动。E1b 在 onCreate 里 startForeground（connectedDevice）、
+          绑定 host 并 attach(IGlassesExt.Stub)；E1a 的 onStartCommand 立即 stopSelf，
+          避免误启动留下无通知的前台服务。
+        -->
+        <service
+            android:name=".ExtService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"
+            android:stopWithTask="false" />
+
+        <!--
+          从 APP 拉起扩展的入口（安装完成后的 ACTION_ENABLE 跳转目标）。
+          E1a 只 finish 自己，不做业务；E1b 在这里转发 startForegroundService(ExtService)
+          或跳转 ExtSetupActivity（授权/权限/模型）。
+        -->
+        <activity
+            android:name=".ExtGatewayActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="com.fllab.cuso4_ext.action.ENABLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
