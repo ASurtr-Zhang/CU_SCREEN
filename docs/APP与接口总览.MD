@@ -4,7 +4,7 @@
 > 它向下通过 BLE 控制 CH586M，向上通过 HTTPS 接服务器/账号/组/远程指令，横向通过 AIDL 与眼镜扩展交互；本文按“启动与分层 → Android 平台接口 → 设备接口 → 服务器接口 → 被控/扩展接口”说明整体。
 > 代码路径来自当前开源仓库；代码块为节选，完整实现以“文件:行号”为准。
 
-当前 APP：`applicationId = com.fllab.cuso4_linker`，版本 7.0.11 / versionCode 373（`APP/version.properties`）。
+当前 APP：`applicationId = com.fllab.cuso4_linker`，版本 7.1.0 / versionCode 375（`APP/version.properties`）。
 
 ---
 
@@ -16,7 +16,7 @@
 |---|---|---|
 | `:app` | Android application | 主界面、生成、预览、BLE、服务器、前台服务、远程被控 |
 | `:contract` | Android library | 与眼镜扩展共享的 AIDL/Parcelable/常量，最小契约 |
-| `:glasses-ext` | Android application | 眼镜扩展增量 APK（E1a 空壳；独立 applicationId/版本线） |
+| `:glasses-ext` | Android application | 眼镜扩展增量 APK（1.1.7；独立 applicationId/版本线；E2 迁移中） |
 | `:glasses-host-bridge` | Android library | 宿主侧桥接口占位，不依赖 `:app` |
 
 `settings.gradle.kts` 的模块声明与 `app/build.gradle.kts` 的 `implementation(project(":contract"))` 是模块依赖的唯一边界；`contract` 不反向依赖 `app`。
@@ -322,6 +322,8 @@ app.fileTransferManager.startOtaTransfer(binFile.absolutePath, verShort)
 | 崩溃 | `installCrashLogger` 写 `cacheDir/last_crash.txt`；启动时恢复 |
 | 缓存 | `CUSO4Application.sweepCache()`/`cleanupOnStartup()`；保护队列引用、最新生成文件、导出文件 |
 | 开发者模式 | 版本号 7 连击切换；普通 UI 不显示 SN/容量/错误码/日志 |
+| 编码线程 | 控制页开发者卡片：默认多线程，可切单线程；并行只影响逐块 DCT/AC 能量，单/多线程产物逐字节一致 |
+| 视频实测/生成互斥 | 点生成时先取消导入实测并等待 MediaMetadataRetriever 释放，再启动生成；重复点击只算一次 |
 
 ---
 

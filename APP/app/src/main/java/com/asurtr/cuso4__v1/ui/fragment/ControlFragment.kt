@@ -30,6 +30,7 @@ import com.asurtr.cuso4__v1.ui.activity.LoginActivity
 import com.asurtr.cuso4__v1.ui.activity.ProfileActivity
 import com.asurtr.cuso4__v1.ui.control.ControlAvailability
 import com.asurtr.cuso4__v1.ui.glasses.GlassesCardBinder
+import com.asurtr.cuso4__v1.util.CuEncoderThreadSettings
 import com.asurtr.cuso4__v1.util.DeveloperMode
 import com.asurtr.cuso4__v1.util.ImageProcessor
 import com.asurtr.cuso4__v1.util.IntelHex
@@ -92,6 +93,7 @@ class ControlFragment : Fragment() {
 
     private var errorExpanded = false
     private var ignoreSwitchChange = false
+    private var ignoreEncoderSwitchChange = false
 
     /** 已经弹过的校验提示 token: 同一次连接里同一种结论只弹一次 */
     private var lastNoticeToken = 0L
@@ -123,6 +125,7 @@ class ControlFragment : Fragment() {
 
         setupRealtimeControls()
         setupMiscControls()
+        setupEncoderThreads()
         setupDeveloperMode()
         setupObservers()
         setupVerifyObservers()
@@ -391,6 +394,24 @@ class ControlFragment : Fragment() {
     }
 
     /**
+     * 开发者设置：编码单/多线程切换。普通模式不显示该卡，且
+     * [CuEncoderThreadSettings] 会把实际编码强制为多线程。
+     */
+    private fun setupEncoderThreads() {
+        binding.switchEncoderMultiThread.setOnCheckedChangeListener { _, checked ->
+            if (ignoreEncoderSwitchChange) return@setOnCheckedChangeListener
+            if (!DeveloperMode.isEnabled()) {
+                ignoreEncoderSwitchChange = true
+                binding.switchEncoderMultiThread.isChecked = true
+                ignoreEncoderSwitchChange = false
+                return@setOnCheckedChangeListener
+            }
+            CuEncoderThreadSettings.setRequestedMultiThread(checked)
+            PreferenceHelper(requireContext()).setEncoderMultiThread(checked)
+        }
+    }
+
+    /**
      * 技术信息隔离（P0-A）：四张卡（SN/存储/校验、错误统计、播放统计、日志）只在开发者模式显示。
      *
      * 关闭时把卡片 `GONE` 并**清空技术文本**，不是把 SN 置 0 或留下占位符；重新打开时用
@@ -402,6 +423,11 @@ class ControlFragment : Fragment() {
             binding.cardErrorStats.isVisible = enabled
             binding.cardStats.isVisible = enabled
             binding.cardLog.isVisible = enabled
+            binding.cardEncoderThreads.isVisible = enabled
+            ignoreEncoderSwitchChange = true
+            binding.switchEncoderMultiThread.isChecked =
+                if (enabled) CuEncoderThreadSettings.isRequestedMultiThread() else true
+            ignoreEncoderSwitchChange = false
             // B2c：电量 mV / 温度原始值 / 固件版本号属于技术信息，只在开发者模式可见
             renderBattery()
             renderTemperature()

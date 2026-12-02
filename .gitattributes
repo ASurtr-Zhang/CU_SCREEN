@@ -1,0 +1,22 @@
+# Keep the repository text-normalized: the app has byte-exact text assets and
+# tests that read Kotlin sources as text. A CRLF checkout changes asset sizes
+# and makes "\n" assertions fail, so force LF and treat model assets as binary.
+* text=auto eol=lf
+
+# Byte-exact voice/model assets (sizes are asserted in VoiceModelsTest).
+app/src/main/assets/** -text
+app/src/androidTest/assets/** -text
+
+# Binary artifacts that must never be normalized.
+*.bin -text
+*.jks -text
+*.keystore -text
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.webp -text
+*.gif -text
+*.zip -text
+*.aar -text
+*.onnx -text
+*.wav -text

@@ -1,0 +1,26 @@
+# Build / IDE / local artifacts (source + documented build templates stay tracked).
+.idea/
+.vscode/
+*.iml
+
+APP/.gradle/
+APP/build/
+APP/app/build/
+APP/contract/build/
+APP/glasses-ext/build/
+APP/glasses-host-bridge/build/
+
+固件/obj/*
+!固件/obj/.gitkeep
+固件/obj_boot/*
+!固件/obj_boot/.gitkeep
+
+*.apk
+*.hex
+*.bin
+*.o
+*.elf
+*.map
+*.lst
+*.siz
+*.log

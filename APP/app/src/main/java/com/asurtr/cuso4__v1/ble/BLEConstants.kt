@@ -506,6 +506,8 @@ const val CMD_SIGNAL_BOOST_REPLY: Byte = 0x3F
      * 普通用户界面不得出现 SN/容量/校验/错误码/日志/文件信息等调试内容（UI_COPY 规范 §3）。
      */
     const val PREF_DEVELOPER_MODE = "developer_mode"
+    /** 开发者设置：编码是否多线程；默认 true。 */
+    const val PREF_ENCODER_MULTI_THREAD = "encoder_multi_thread"
 
     /** 生成档位 (GenTier.code: 1=8M, 2=32M) */
     const val PREF_GEN_TIER = "gen_tier"

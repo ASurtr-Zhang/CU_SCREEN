@@ -2,6 +2,8 @@ package com.asurtr.cuso4__v1.util
 
 import com.asurtr.cuso4__v1.ble.BLEConstants.CU_COMPRESSED_MAX_AC_LEVEL
 import com.asurtr.cuso4__v1.ble.BLEConstants
+import java.util.concurrent.Executors
+import java.util.concurrent.Future
 
 /**
  * V3（`kind=4`）单帧块编解码器：位流见 DESIGN 文档 §4，算法级规格见 §5.8。
@@ -164,11 +166,26 @@ object CuBlockGeometry {
  * P 帧微调收益明确（动画类 MAE −8~12%、块网格度 −6.6~−35%），而 I 帧微调实测收益为零
  * （卡通上从未被采纳; 其它素材 MAE 差 ≤0.4%、粗档体积反而 +2.4%）却要吃掉 ~13% 编码时间。
  */
+private val CU_BLOCK_DEFAULT_WORKERS: Int =
+    Runtime.getRuntime().availableProcessors().coerceIn(1, 8)
+
+/** 单帧 DCT/能量计算的工作线程池；输出与单线程完全一致。 */
+private val CU_BLOCK_EXECUTOR = Executors.newFixedThreadPool(CU_BLOCK_DEFAULT_WORKERS) { r ->
+    Thread(r, "cu-block-encoder").apply { isDaemon = true }
+}
+
 class CuBlockEncoder(
     private val pFrameMaxAbsDiff: Int = 4,
     private val pFrameMeanAbsDiff: Int = 1,
     private val refineMinCost: Long = 32L,
+    /** 0/1 = 单线程；>1 = 指定并行度；默认按开发者设置（默认多线程）。 */
+    private val parallelism: Int = if (CuEncoderThreadSettings.isMultiThreadEnabled())
+        CU_BLOCK_DEFAULT_WORKERS else 1,
 ) {
+    private val workerCount: Int = when {
+        parallelism <= 1 -> 1
+        else -> parallelism.coerceAtMost(CU_BLOCK_DEFAULT_WORKERS)
+    }
 
     /** 每块量化步长缓存：按 (档位, 是否亮度) 惰性构造，避免每块重算 64 项。 */
     private val stepCacheLuma = Array(CuV3Quant.TIER_COUNT) { IntArray(64) }
@@ -288,16 +305,37 @@ class CuBlockEncoder(
         refreshSteps(tierQ)
 
         // 1) 逐块正变换 + AC 能量 E = Σ_{u∈AC} |C[u]|（zigzag 序前 63 个 AC）。
+        //    每块的 extract/forward 互相独立，按块区间并行；写回固定下标 ⇒ 输出确定。
         val coeffs = Array(CuBlockGeometry.BLOCK_COUNT) { IntArray(64) }
         val energies = LongArray(CuBlockGeometry.BLOCK_COUNT)
-        val pixels = IntArray(64)
-        for (k in 0 until CuBlockGeometry.BLOCK_COUNT) {
-            extract(y, cb, cr, k, pixels)
-            val c = coeffs[k]
-            CuDct.forward(pixels, c)
-            var e = 0L
-            for (i in 1 until 64) e += abs(c[CuV3Quant.ZIGZAG[i]])
-            energies[k] = e
+        if (workerCount <= 1 || CuBlockGeometry.BLOCK_COUNT < 64) {
+            val pixels = IntArray(64)
+            for (k in 0 until CuBlockGeometry.BLOCK_COUNT) {
+                extract(y, cb, cr, k, pixels)
+                val c = coeffs[k]
+                CuDct.forward(pixels, c)
+                var e = 0L
+                for (i in 1 until 64) e += abs(c[CuV3Quant.ZIGZAG[i]])
+                energies[k] = e
+            }
+        } else {
+            val futures = ArrayList<Future<*>>(workerCount)
+            for (w in 0 until workerCount) {
+                val start = CuBlockGeometry.BLOCK_COUNT * w / workerCount
+                val end = CuBlockGeometry.BLOCK_COUNT * (w + 1) / workerCount
+                futures.add(CU_BLOCK_EXECUTOR.submit {
+                    val pixels = IntArray(64)
+                    for (k in start until end) {
+                        extract(y, cb, cr, k, pixels)
+                        val c = coeffs[k]
+                        CuDct.forward(pixels, c)
+                        var e = 0L
+                        for (i in 1 until 64) e += abs(c[CuV3Quant.ZIGZAG[i]])
+                        energies[k] = e
+                    }
+                })
+            }
+            for (future in futures) future.get()
         }
 
         // 2) 帧内分位分 4 档（tier0 最细给能量最小者）；同能量按块号升序 ⇒ 结果确定。

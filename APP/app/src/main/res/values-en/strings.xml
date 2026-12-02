@@ -13,6 +13,9 @@
     <string name="refresh_status">Refresh Status</string>
     <string name="fw_version_label">Firmware: --</string>
     <string name="log_label">Log</string>
+    <string name="encoder_threads_title">Encoding threads</string>
+    <string name="encoder_threads_switch">Multithread</string>
+    <string name="encoder_threads_desc">Off: single thread; output matches.</string>
     <string name="not_connected">Disconnected</string>
     <string name="connected">Connected</string>
     <string name="connecting">Connecting…</string>

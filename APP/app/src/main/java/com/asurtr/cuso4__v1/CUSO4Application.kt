@@ -34,6 +34,7 @@ import com.asurtr.cuso4__v1.ui.activity.FeedbackActivity
 import com.asurtr.cuso4__v1.util.BleDeviceGateway
 import com.asurtr.cuso4__v1.util.CachePolicy
 import com.asurtr.cuso4__v1.util.CuDownloader
+import com.asurtr.cuso4__v1.util.CuEncoderThreadSettings
 import com.asurtr.cuso4__v1.util.CuRelayDownloader
 import com.asurtr.cuso4__v1.util.DeveloperMode
 import com.asurtr.cuso4__v1.util.DeviceGateway
@@ -339,6 +340,7 @@ class CUSO4Application : Application() {
         preferenceHelper = PreferenceHelper(this)
         // B2b：开发者模式（默认关闭，版本号 7 连击切换）；全局可观察状态在进程启动时载入
         DeveloperMode.init(this)
+        CuEncoderThreadSettings.init(PreferenceHelper(this).isEncoderMultiThread())
 
         // ── B0 连接仲裁：所有 BLE 使用者共用一条链路（UI 接线留 B1） ──
         connectionArbiter = ConnectionArbiter(

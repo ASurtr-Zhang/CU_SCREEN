@@ -134,6 +134,14 @@ class PreferenceHelper(context: Context) {
         prefs.edit().putBoolean(BLEConstants.PREF_DEVELOPER_MODE, enabled).apply()
     }
 
+    /** 开发者设置：编码多线程；默认 true。非开发者模式运行时会被强制为多线程。 */
+    fun isEncoderMultiThread(): Boolean =
+        prefs.getBoolean(BLEConstants.PREF_ENCODER_MULTI_THREAD, true)
+
+    fun setEncoderMultiThread(enabled: Boolean) {
+        prefs.edit().putBoolean(BLEConstants.PREF_ENCODER_MULTI_THREAD, enabled).apply()
+    }
+
     // ══════════════════════════════════════════════════════════════════════
     // 文字页 (V4.10.1): 规格与"用户自定义预设"
     // ══════════════════════════════════════════════════════════════════════

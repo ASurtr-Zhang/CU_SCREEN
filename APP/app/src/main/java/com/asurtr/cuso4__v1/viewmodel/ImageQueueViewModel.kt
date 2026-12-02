@@ -296,6 +296,12 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
     /** 在跑的实测任务（换素材/清空时取消；实测本身可取消，见 [CuFileGenerator.measureVideoFloorBytes]） */
     private var videoProbeJob: Job? = null
 
+    /** 用户点生成后，等待实测任务释放媒体资源；非 null 时忽略重复点击。 */
+    private var videoProbeStopJob: Job? = null
+
+    /** 本次素材已点生成：后续异步 info 读取完成的实测不再启动（避免与生成抢媒体资源）。 */
+    private var videoProbeSuppressed = false
+
     /**
      * 视频帧缓存（缩略图 / 预览帧）：key = `"uri|size"`。
      *
@@ -1343,6 +1349,7 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
      */
     fun addVideo(uri: Uri) {
         cancelGeneration("换视频素材")
+        videoProbeSuppressed = false
         if (_isImportedMode.value == true) {
             _message.value = str(R.string.queue_import_readonly_video)
             return
@@ -1547,6 +1554,8 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
     private fun resetVideoCaches() {
         videoProbeJob?.cancel()
         videoProbeJob = null
+        videoProbeStopJob?.cancel()
+        videoProbeStopJob = null
         videoMeasuring = false
         videoTable = null
         videoTableTierBytes = 0L
@@ -1573,6 +1582,11 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
      */
     private fun startVideoProbe(info: VideoSource.VideoInfo, uri: Uri) {
         videoProbeJob?.cancel()
+        if (videoProbeSuppressed) {
+            videoMeasuring = false
+            refreshSpeedNote()
+            return
+        }
         videoMeasuring = true
         refreshSpeedNote()
         val app = getApplication<Application>()
@@ -1652,7 +1666,35 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
         generateCuFile()
     }
 
+    /**
+     * 用户点“生成”时，如果导入视频的实测还在跑：先取消实测、等它释放
+     * MediaMetadataRetriever，再启动生成。实测期间直接生成会与取帧器抢占媒体资源而失败。
+     * 重复点击只算一次。
+     */
     fun generateCuFile() {
+        videoProbeSuppressed = true
+        val probe = videoProbeJob
+        if (probe != null && probe.isActive) {
+            if (videoProbeStopJob != null) return
+            videoProbeJob = null
+            videoMeasuring = false
+            refreshSpeedNote()
+            probe.cancel()
+            videoProbeStopJob = viewModelScope.launch {
+                try {
+                    probe.join()
+                } finally {
+                    videoProbeStopJob = null
+                }
+                generateCuFileNow()
+            }
+            return
+        }
+        videoProbeJob = null
+        generateCuFileNow()
+    }
+
+    private fun generateCuFileNow() {
         val queueItems = _queue.value ?: run { _message.value = str(R.string.queue_empty); return }
         if (queueItems.isEmpty()) {
             _message.value = str(R.string.queue_empty)
@@ -1797,6 +1839,7 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
         result: CuFileGenerator.CuGenerationResult,
         tier: GenTier
     ) {
+        videoProbeSuppressed = false
         val context = getApplication<Application>()
         // ★ V5.0.1：结果必须写回 `_generationResult` —— 导出/发送按钮只看它
         //   （`btnExportCu.isEnabled` / `sendCuFile`）。P4 把生成搬到 GenerationController 后
