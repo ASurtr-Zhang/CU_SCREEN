@@ -84,6 +84,15 @@ class StubGlassesHost(
         override fun onSessionStateChanged(state: com.fllab.cuso4.contract.SessionState?) = Unit
         override fun onPhotoReady(result: com.fllab.cuso4.contract.PhotoResult?) = Unit
         override fun onVoiceIntentResult(result: com.fllab.cuso4.contract.CommandResult?) = Unit
+        override fun onVoiceEvent(
+            kind: Int,
+            text: String?,
+            decodeMs: Long,
+            kwsHits: Int,
+            commands: Int,
+            ready: Boolean,
+            error: String?,
+        ) = Unit
     }
 
     override fun getProtocolInfo(): ProtocolInfo = protocolInfo

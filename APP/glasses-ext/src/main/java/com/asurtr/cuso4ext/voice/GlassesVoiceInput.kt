@@ -1,9 +1,9 @@
-package com.asurtr.cuso4__v1.glasses.voice
+package com.asurtr.cuso4ext.voice
 
 import android.content.Context
-import com.asurtr.cuso4__v1.glasses.GlassesVoicePort
-import com.asurtr.cuso4__v1.glasses.GlassesVoiceStatus
-import com.asurtr.cuso4__v1.glasses.VoiceCommandFailure
+import com.asurtr.cuso4ext.glasses.GlassesVoicePort
+import com.asurtr.cuso4ext.glasses.GlassesVoiceStatus
+import com.asurtr.cuso4ext.glasses.VoiceCommandFailure
 import java.io.Closeable
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors

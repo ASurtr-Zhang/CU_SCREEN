@@ -8,6 +8,7 @@ package com.fllab.cuso4.contract;
 import com.fllab.cuso4.contract.CommandResult;
 import com.fllab.cuso4.contract.DeviceFacts;
 import com.fllab.cuso4.contract.Notice;
+import com.fllab.cuso4.contract.PhotoResult;
 import com.fllab.cuso4.contract.TransferState;
 
 interface IGlassesHostCallback {
@@ -23,4 +24,7 @@ interface IGlassesHostCallback {
 
     /** host 事件（发送/失败/低电/无文件等）→ ext 映射本地文案。 */
     oneway void onNotice(in Notice notice);
+
+    /** 照片已经落盘/入队/单张生成完成的结果（E2；按 captureId 关联）。 */
+    oneway void onPhotoResult(in PhotoResult result);
 }

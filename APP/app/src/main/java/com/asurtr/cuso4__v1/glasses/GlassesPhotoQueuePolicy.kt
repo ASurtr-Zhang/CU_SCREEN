@@ -61,7 +61,7 @@ object GlassesPhotoQueuePolicy {
      *
      * 单张 `.cu` 只有一帧；这个值决定播放器多久后切下一份素材，**不是**拍照/生成间隔。
      */
-    const val SINGLE_PHOTO_STAY_MS = CuFileGenerator.MAX_IMAGE_DELAY_MS
+    const val SINGLE_PHOTO_STAY_MS = 1_000L
 
     /** 当前生效的队列满策略（只读给诊断/屏文案用）。 */
     val FULL_POLICY: GlassesQueueFullPolicy = GlassesQueueFullPolicy.REJECT

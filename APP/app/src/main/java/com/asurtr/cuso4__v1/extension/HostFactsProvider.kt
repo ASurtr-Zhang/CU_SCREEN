@@ -4,6 +4,7 @@ import android.os.IBinder
 import com.asurtr.cuso4__v1.CUSO4Application
 import com.asurtr.cuso4__v1.glasses.CuSource
 import com.asurtr.cuso4__v1.glasses.GlassesDeviceFacts
+import com.asurtr.cuso4__v1.service.GenerationController
 import com.fllab.cuso4.contract.Contract
 import com.fllab.cuso4.contract.CuMeta
 import com.fllab.cuso4.contract.DeviceFacts
@@ -71,6 +72,18 @@ class HostFactsProvider(private val app: CUSO4Application) {
 
     fun build(): DeviceFacts {
         val summary = GlassesDeviceFacts.summary
+        val ble = app.bleClient
+        val connected = ble.isConnected()
+        val genState = GenerationController.state.value
+        val txState = app.fileTransferManager.transferState.value
+        val txPercent = ((app.fileTransferManager.transferProgress.value ?: 0f) * 100f)
+            .toInt().coerceIn(0, 100)
+        val transferring = txState == com.asurtr.cuso4__v1.ble.FileTransferManager.TransferState.SENDING_HEADER ||
+            txState == com.asurtr.cuso4__v1.ble.FileTransferManager.TransferState.SENDING_DATA ||
+            txState == com.asurtr.cuso4__v1.ble.FileTransferManager.TransferState.WAITING_ERASE_ACK ||
+            txState == com.asurtr.cuso4__v1.ble.FileTransferManager.TransferState.WAITING_ERASE_DONE
+        val sent = txState == com.asurtr.cuso4__v1.ble.FileTransferManager.TransferState.COMPLETED &&
+            app.fileTransferManager.dataMode == com.asurtr.cuso4__v1.ble.FileTransferManager.DataMode.NORMAL
         val port = app.glassesQueuePort
         val latestRef = runCatching { app.glassesLatestCu.snapshot() }.getOrNull()
         val latest = latestRef?.let {
@@ -86,15 +99,16 @@ class HostFactsProvider(private val app: CUSO4Application) {
             )
         }
         val input = FactsInput(
-            connected = summary.connected,
-            currentName = summary.currentName,
-            currentMac = summary.currentMac,
+            connected = connected,
+            currentName = if (connected) ble.connectedDeviceName.value else null,
+            currentMac = if (connected) ble.getLastConnectedMac() else null,
             batteryPercent = ExtHostState.batteryPercent,
             charging = ExtHostState.charging,
             lowBattery = ExtHostState.lowBattery,
             temperatureC = ExtHostState.temperatureC,
             playState = ExtHostState.playState,
-            brightnessPercent = ExtHostState.brightnessPercent,
+            brightnessPercent = ExtHostState.brightnessPercent.takeIf { it >= 0 }
+                ?: app.preferenceHelper.getBrightness(),
             queueSize = runCatching { port?.queueSize() ?: 0 }.getOrDefault(0),
             queueCapacity = runCatching { port?.capacity() ?: 0 }.getOrDefault(0),
             queueBlocked = runCatching { port?.hasBlockingMaterial() ?: false }.getOrDefault(false),
@@ -111,6 +125,11 @@ class HostFactsProvider(private val app: CUSO4Application) {
                 )
             },
             groupManagedCount = 0,
+            generating = genState?.running == true,
+            generatePercent = genState?.percent ?: 0,
+            transferring = transferring,
+            transferPercent = txPercent,
+            sent = sent,
         )
         seq++
         return HostFactsBuilder.build(input, seq, System.currentTimeMillis())

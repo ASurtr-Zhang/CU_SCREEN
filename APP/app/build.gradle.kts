@@ -107,11 +107,7 @@ dependencies {
     // （class major 52），现有 Java 11 target 可直接消费，不升级 AGP/Gradle/Kotlin 栈。
     implementation("com.rokid.cxr:client-l:1.1.2")
 
-    // 语音 P5a：Sherpa-onnx v1.13.8 Android AAR（JitPack 再发布官方 release 二进制）。
-    // - 内含 Kotlin API（com.k2fsa.sherpa.onnx）+ 4 ABI 的 JNI/onnxruntime so；
-    // - @aar 关闭传递依赖，避免把桌面 JVM/native 包带进 APK；
-    // - 需要 JitPack 仓库（settings.gradle.kts）。
-    implementation("com.github.k2-fsa.sherpa-onnx:sherpa-onnx:v1.13.8@aar")
+    // E2：语音引擎/模型已迁 :glasses-ext，宿主不再打包 Sherpa。
 
     // V4.11.0: android.jar 里的 org.json 是抛 Stub! 的桩, net/ 包的握手/信封测试需要真的解析器
 }

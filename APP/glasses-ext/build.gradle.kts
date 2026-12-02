@@ -22,8 +22,8 @@ android {
         targetSdk = 36
 
         // 独立版本线：从 1 / 1.0.0 起，不复用 host 的 git count/semver。
-        versionCode = 9
-        versionName = "1.1.7"
+        versionCode = 10
+        versionName = "2.0.0"
 
         // ext 版本线独立于宿主；握手（E1b-2）用 versionCode 判最低版本。
         buildConfigField("int", "EXT_VERSION_CODE", versionCode.toString())
@@ -34,14 +34,7 @@ android {
             abiFilters += "arm64-v8a"
         }
     }
-
-    // E2-D2: 语音模型资产暂按**引用**打包 (宿主 app/src/main/assets/voice),
-    // 不复制文件、不撑大 git; E2-D3 切换后改为 ext 自有 assets 并删除宿主副本。
-    sourceSets {
-        getByName("main") {
-            assets.srcDir(rootProject.file("app/src/main/assets/voice"))
-        }
-    }
+    // E2：语音模型资产归 ext 所有（src/main/assets/voice），宿主不再打包。
 
     buildFeatures {
         // E1b：ext 侧握手/诊断需要 BuildConfig.EXT_*（版本/包名）——宿主下载后按它校验版本。

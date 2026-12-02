@@ -496,7 +496,8 @@ class ControlFragment : Fragment() {
             val st = manager.status.value ?: return@setOnClickListener
             when (ExtActionPolicy.actionOf(st)) {
                 ExtAction.INSTALL, ExtAction.UPDATE -> manager.installOrUpdate()
-                ExtAction.ENABLE, ExtAction.OPEN -> manager.enable()
+                ExtAction.ENABLE -> manager.enable()
+                ExtAction.OPEN -> manager.open()
                 else -> Unit
             }
         }

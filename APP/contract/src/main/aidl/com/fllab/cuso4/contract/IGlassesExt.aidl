@@ -7,12 +7,24 @@ package com.fllab.cuso4.contract;
 import com.fllab.cuso4.contract.GlassesSettings;
 import com.fllab.cuso4.contract.Notice;
 import com.fllab.cuso4.contract.SessionConfig;
+import com.fllab.cuso4.contract.SessionState;
 import com.fllab.cuso4.contract.TransferState;
 
 interface IGlassesExt {
 
     /** 同步：看门狗；返回 ext 协议版本（0 = 未就绪/桩），超时 2 s。 */
     int ping();
+
+    /** 同步：当前会话快照；attach/冷启动后 host 拉一次，超时 1 s。 */
+    SessionState getSessionState();
+
+    /** E2：CXR 音频字节转发给 ext 语音引擎（不落盘、不写日志）。 */
+    oneway void onAudio(in byte[] bytes);
+
+    /** E2：ext 语音引擎启停与总开关。 */
+    oneway void startVoice();
+    oneway void stopVoice();
+    oneway void setVoiceEnabled(boolean enabled);
 
     /**
      * oneway：建立 CXR 会话；无授权 token 时只上报 AUTH_REQUIRED，

@@ -18,7 +18,7 @@ import com.asurtr.cuso4__v1.CUSO4Application
 import com.asurtr.cuso4__v1.R
 import com.asurtr.cuso4__v1.glasses.voice.AppVoiceCommandHost
 import com.asurtr.cuso4__v1.glasses.voice.DeviceRef
-import com.asurtr.cuso4__v1.glasses.voice.GlassesVoiceInput
+import com.asurtr.cuso4__v1.extension.ExtGlassesVoicePort
 import com.asurtr.cuso4__v1.glasses.voice.VoiceActionResult
 import com.asurtr.cuso4__v1.glasses.voice.VoiceCommandCenter
 import com.asurtr.cuso4__v1.glasses.voice.VoiceIntent
@@ -979,6 +979,7 @@ class GlassesSessionController internal constructor(
         val facts = snapshotFacts()
         val single = captureMode() == GlassesCaptureMode.SINGLE
         val port = queuePort()
+        val other = port?.let { runCatching { it.hasBlockingMaterial() }.getOrDefault(true) } ?: false
         return GlassesPhotoGate(
             connected = facts.connected,
             // P3c：只有**眼镜单张直生**会替换/删除正在裁切的源图 ⇒ 它跑着时拒绝拍照。
@@ -986,16 +987,13 @@ class GlassesSessionController internal constructor(
             singleGenerating = GenerationController.isRunning() &&
                 GenerationController.activeOwner() == GenerationController.Owner.GLASSES_SINGLE,
             transferring = facts.transferring,
-            // P3：单张模式**不依赖**图片页队列（K7：单张直生不绑 Activity）
-            portAvailable = single || port != null,
-            queueSize = if (single) 0 else port?.let { runCatching { it.queueSize() }.getOrDefault(0) } ?: 0,
-            capacity = if (single) 1 else port?.let { runCatching { it.capacity() }.getOrDefault(0) } ?: 0,
-            otherMaterial = if (single) {
-                false
-            } else {
-                port?.let { runCatching { it.hasBlockingMaterial() }.getOrDefault(true) } ?: false
-            },
+            portAvailable = port != null,
+            queueSize = port?.let { runCatching { it.queueSize() }.getOrDefault(0) } ?: 0,
+            capacity = port?.let { runCatching { it.capacity() }.getOrDefault(0) } ?: 0,
+            otherMaterial = other,
             capturing = photos.isBusy(),
+            // 单张：任何情况下先清空；多张：遇到 GIF/视频/文字/导入也先清空，纯图片保留。
+            replaceQueue = single || other,
         )
     }
 
@@ -2247,27 +2245,30 @@ class GlassesSessionController internal constructor(
     }
 
     /**
-     * P3 单张模式：**新照片替换旧照片**（只留 1 张），不碰图片队列。
-     *
-     * P3c：autoGen 开 ⇒ 替换后**立刻**生成（owner=`GLASSES_SINGLE`）；若已有生成在跑，
-     * 只记一条 pending（源图槽已经是最新一张），等当前生成结束再跑。
-     * autoGen 关 ⇒ 只保留照片，等语音“生成”/手动入口。
+     * 单张模式：**先清空图片队列，再把这张照片入队**（照片始终进图片页）。
+     * 清空包括用户自己加的图片/GIF/视频/文字/导入素材。
      */
     private fun handleSinglePhoto(photo: GlassesPhoto) {
         val old = singlePhoto.replace(photo.file)
         diag.log(
             "PHOTO",
-            "single kept only latest file=${photo.file.name} replaced=${old?.name ?: "-"}",
+            "single kept latest file=${photo.file.name} replaced=${old?.name ?: "-"}",
         )
-        finishVoicePhoto(true)
-        val action = requestAutoGen(GlassesAutoGenKind.SINGLE)
-        // 只有真的受理了（singleRunId）或排进了 pending 才说“正在生成”；极端拒绝时保持“说生成”
-        val generating = action != GlassesAutoGenAction.Off &&
-            (singleRunId != 0 || autoGenPending.hasPending)
-        notice(
-            if (generating) R.string.glasses_notice_photo_generating
-            else R.string.glasses_notice_photo_kept
-        )
+        val port = queuePort()
+        if (port == null) {
+            diag.log("PHOTO", "queue port missing; photo kept on disk only")
+            lastVoiceCapturePrompt = VoicePrompt.FAIL_NOT_READY
+            notice(R.string.glasses_notice_need_app, "queue port missing")
+            finishVoicePhoto(false)
+            scheduleProbe("after_photo")
+            return
+        }
+        diag.log("PHOTO", "single append with clear (queue replaced by this photo)")
+        port.appendPhoto(
+            photo.file,
+            GlassesPhotoQueuePolicy.SINGLE_PHOTO_STAY_MS,
+            clearQueue = true,
+        ) { outcome -> post { handleAppendOutcome(photo, outcome) } }
         scheduleProbe("after_photo")
     }
 
@@ -2288,8 +2289,10 @@ class GlassesSessionController internal constructor(
             return
         }
         // P3c：不传间隔；用端口默认的“这一张停留 1 s”（播放停留，不是拍照间隔）。
-        diag.log("PHOTO", "multi append (no capture interval)")
-        port.appendPhoto(photo.file) { outcome ->
+        val clear = captureMode() == GlassesCaptureMode.SINGLE ||
+            runCatching { port.hasBlockingMaterial() }.getOrDefault(false)
+        diag.log("PHOTO", "multi append clear=$clear (queue=${port.queueSize()}/${port.capacity()})")
+        port.appendPhoto(photo.file, clearQueue = clear) { outcome ->
             post { handleAppendOutcome(photo, outcome) }
         }
         scheduleProbe("after_photo")
@@ -2306,9 +2309,7 @@ class GlassesSessionController internal constructor(
                 notice(R.string.glasses_notice_added_queue, null, outcome.total)
                 writeReport("photo_queue", "index=${outcome.index} total=${outcome.total}")
                 finishVoicePhoto(true)
-                if (captureMode() == GlassesCaptureMode.MULTI) {
-                    requestAutoGen(GlassesAutoGenKind.MULTI)
-                }
+                requestAutoGen(GlassesAutoGenKind.MULTI)
             }
 
             is GlassesAppendResult.Rejected -> {
@@ -2394,7 +2395,7 @@ class GlassesSessionController internal constructor(
      */
     private fun startMultiGenerationNow(): Boolean {
         if (phase != GlassesPhase.STARTED) return false
-        if (captureMode() != GlassesCaptureMode.MULTI) return false
+        // 单张与多张现在都进图片队列；生成统一走队列，不再按 captureMode 拒绝。
         if (GenerationController.isRunning()) return false
         val port = queuePort() ?: return false
         val ok = runCatching { port.generate() }.getOrDefault(false)
@@ -2825,7 +2826,7 @@ class GlassesSessionController internal constructor(
             val diag = GlassesDiag()
             val app = appContext as? CUSO4Application
             // P5b：常听管线（KWS/ASR）在这里只构造内存对象，模型在会话 Started 后才准备。
-            val voice = GlassesVoiceInput(appContext)
+            val voice = ExtGlassesVoicePort(appContext)
             val controller = GlassesSessionController(
                 context = appContext,
                 auth = GlassesAuthPort(appContext, diag),

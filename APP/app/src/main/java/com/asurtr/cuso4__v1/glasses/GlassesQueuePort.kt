@@ -54,6 +54,7 @@ interface GlassesQueuePort {
     fun appendPhoto(
         file: File,
         delayMs: Long = DEFAULT_PHOTO_DELAY_MS,
+        clearQueue: Boolean = false,
         onResult: (GlassesAppendResult) -> Unit,
     )
 

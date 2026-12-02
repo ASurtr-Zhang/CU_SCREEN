@@ -1,9 +1,11 @@
 package com.fllab.cuso4.contract.stub
 
+import com.fllab.cuso4.contract.ContractDefaults
 import com.fllab.cuso4.contract.GlassesSettings
 import com.fllab.cuso4.contract.IGlassesExt
 import com.fllab.cuso4.contract.Notice
 import com.fllab.cuso4.contract.SessionConfig
+import com.fllab.cuso4.contract.SessionState
 import com.fllab.cuso4.contract.TransferState
 import java.util.concurrent.CopyOnWriteArrayList
 
@@ -54,6 +56,16 @@ class StubGlassesExt : IGlassesExt.Stub() {
 
     /** 桩返回 0：明确表示“协议版本未知/未实现”。 */
     override fun ping(): Int = 0
+
+    override fun getSessionState(): SessionState = ContractDefaults.emptySessionState()
+
+    override fun onAudio(bytes: ByteArray?) = Unit
+
+    override fun startVoice() = Unit
+
+    override fun stopVoice() = Unit
+
+    override fun setVoiceEnabled(enabled: Boolean) = Unit
 
     override fun startSession(config: SessionConfig?) {
         lastSessionConfig = config

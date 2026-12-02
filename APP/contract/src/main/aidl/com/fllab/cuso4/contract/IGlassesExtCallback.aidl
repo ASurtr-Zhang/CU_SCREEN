@@ -20,4 +20,11 @@ interface IGlassesExtCallback {
 
     /** ext 本地执行的语音意图结果（拍照/熄屏/亮屏）；远程命令结果走 IGlassesHostCallback。 */
     oneway void onVoiceIntentResult(in CommandResult result);
+
+    /**
+     * E2 语音事件：kind = Contract.VOICE_EVENT_*。
+     * WAKE 无 text；COMMAND 携带识别文本/耗时；FAILED 带原因码；STATUS 带计数/就绪/错误。
+     */
+    oneway void onVoiceEvent(int kind, String text, long decodeMs,
+                             int kwsHits, int commands, boolean ready, String error);
 }

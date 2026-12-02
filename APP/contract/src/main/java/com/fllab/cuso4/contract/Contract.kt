@@ -32,8 +32,8 @@ object Contract {
 
     // ── 身份与协议 ────────────────────────────────────────────────────────────
 
-    /** 当前协议版本；host/ext 必须相等。 */
-    const val PROTOCOL_VERSION: Int = 1
+    /** 当前协议版本；host/ext 必须相等。E2 会话上收后为 2。 */
+    const val PROTOCOL_VERSION: Int = 2
 
     /** ext 的 applicationId（独立签名，不与 host 共用 uid）。 */
     const val EXT_PACKAGE: String = "com.fllab.cuso4_ext"
@@ -50,14 +50,31 @@ object Contract {
     /** ext FGS 的显式 action（host 经 Gateway 启停 ext 用；E1 落地）。 */
     const val EXT_SERVICE_ACTION: String = "com.fllab.cuso4_ext.action.EXT_SERVICE"
 
+    /** E2：host 拉起 ext 的授权/权限/状态引导 Activity。 */
+    const val EXT_SETUP_ACTION: String = "com.fllab.cuso4_ext.action.SETUP"
+    const val EXTRA_SETUP_MODE: String = "setup_mode"
+    const val SETUP_MODE_AUTH: Int = 1
+    const val SETUP_MODE_PERMISSIONS: Int = 2
+    const val SETUP_MODE_STATUS: Int = 3
+
+    /** E2：COMMAND_GENERATE 的 arg0 语义。 */
+    const val GENERATE_SINGLE: Int = 0
+    const val GENERATE_MULTI: Int = 1
+
+    /** E2：IGlassesExtCallback.onVoiceEvent 的 kind。 */
+    const val VOICE_EVENT_WAKE: Int = 0
+    const val VOICE_EVENT_COMMAND: Int = 1
+    const val VOICE_EVENT_FAILED: Int = 2
+    const val VOICE_EVENT_STATUS: Int = 3
+
     /** [ProtocolInfo.role]：host 进程。 */
     const val ROLE_HOST: Int = 1
 
     /** [ProtocolInfo.role]：ext 进程。 */
     const val ROLE_EXT: Int = 2
 
-    /** host 接受的 ext 最低 versionCode（设计 §3.4）。 */
-    const val MIN_EXT_VERSION_CODE: Int = 1
+    /** host 接受的 ext 最低 versionCode（E2 起 10 = ext 2.0.0）。 */
+    const val MIN_EXT_VERSION_CODE: Int = 10
 
     /** host 接受的 ext 最高 versionCode；0 = 不设上限。 */
     const val MAX_EXT_VERSION_CODE: Int = 0
@@ -198,6 +215,11 @@ object Contract {
     const val SESSION_PAUSED: Int = 5
     const val SESSION_TERMINATING: Int = 6
     const val SESSION_FAILED: Int = 7
+
+    /** [SessionState.pausedReason]：0 无 / 1 AI 占用 / 2 蓝牙断开。 */
+    const val PAUSED_REASON_NONE: Int = 0
+    const val PAUSED_REASON_AI_ASSIST: Int = 1
+    const val PAUSED_REASON_BT_DISCONNECTED: Int = 2
 
     /** [SessionState.blocker]：0 = 无阻塞。 */
     const val BLOCKER_NONE: Int = 0

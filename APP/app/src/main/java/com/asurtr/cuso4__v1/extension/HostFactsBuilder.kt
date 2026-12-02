@@ -46,6 +46,11 @@ data class FactsInput(
     val latestCu: FactsCu? = null,
     val rows: List<FactsDeviceRow> = emptyList(),
     val groupManagedCount: Int = 0,
+    val generating: Boolean = false,
+    val generatePercent: Int = 0,
+    val transferring: Boolean = false,
+    val transferPercent: Int = 0,
+    val sent: Boolean = false,
 )
 
 object HostFactsBuilder {
@@ -64,12 +69,12 @@ object HostFactsBuilder {
             temperatureC = input.temperatureC
             playState = input.playState
             brightnessPercent = input.brightnessPercent
-            generating = false
-            generatePercent = 0
+            generating = input.generating
+            generatePercent = input.generatePercent.coerceIn(0, 100)
             generated = input.latestCu != null
-            transferring = false
-            transferPercent = 0
-            sent = false
+            transferring = input.transferring
+            transferPercent = input.transferPercent.coerceIn(0, 100)
+            sent = input.sent
             latestFileAgeSec = if (input.latestCu == null || nowMs <= input.latestCu.updatedAtMs) {
                 Contract.UNKNOWN_VALUE
             } else {

@@ -1,6 +1,7 @@
 package com.asurtr.cuso4__v1.glasses
 
-import com.asurtr.cuso4__v1.glasses.voice.VoicePipelineState
+/** 语音管线状态（E2 后由 ext 进程上报；host 仅显示）。 */
+enum class VoicePipelineState { IDLE, LISTENING, COMMAND }
 
 /**
  * 手机卡片/诊断用的**常听只读快照**（P5b）。

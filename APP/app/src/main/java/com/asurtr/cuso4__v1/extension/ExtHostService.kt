@@ -51,6 +51,17 @@ class ExtHostService : Service() {
         override fun onSessionStateChanged(state: com.fllab.cuso4.contract.SessionState) = Unit
         override fun onPhotoReady(result: com.fllab.cuso4.contract.PhotoResult) = Unit
         override fun onVoiceIntentResult(result: com.fllab.cuso4.contract.CommandResult) = Unit
+        override fun onVoiceEvent(
+            kind: Int,
+            text: String?,
+            decodeMs: Long,
+            kwsHits: Int,
+            commands: Int,
+            ready: Boolean,
+            error: String?,
+        ) {
+            ExtVoiceBridge.onEvent(kind, text, decodeMs, kwsHits, commands, ready, error)
+        }
     }
 
     private val binder = object : IGlassesHost.Stub() {
@@ -79,6 +90,7 @@ class ExtHostService : Service() {
             }
             detachLocked()
             ext = extBinder
+            ExtVoiceBridge.attach(extBinder)
             hostCallbackRef = hostCallback
             runCatching {
                 val recipient = IBinder.DeathRecipient {
@@ -142,6 +154,7 @@ class ExtHostService : Service() {
         deathRecipient?.let { runCatching { ext?.asBinder()?.unlinkToDeath(it, 0) } }
         deathRecipient = null
         ext = null
+        ExtVoiceBridge.detach()
         hostCallbackRef = null
     }
 

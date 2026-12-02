@@ -23,9 +23,16 @@ import com.fllab.cuso4.contract.Notice
 import com.fllab.cuso4.contract.ProtocolInfo
 import com.fllab.cuso4.contract.SessionConfig
 import com.fllab.cuso4.contract.TransferState
+import com.asurtr.cuso4ext.glasses.GlassesVoicePort
+import com.asurtr.cuso4ext.glasses.GlassesVoiceStatus
+import com.asurtr.cuso4ext.glasses.VoiceCommandFailure
+import com.asurtr.cuso4ext.voice.GlassesVoiceInput
 import com.fllab.cuso4.contract.CommandRequest
 import com.fllab.cuso4.contract.CommandResult
+import com.fllab.cuso4.contract.ContractDefaults
 import com.fllab.cuso4.contract.DeviceFacts
+import com.fllab.cuso4.contract.PhotoResult
+import com.fllab.cuso4.contract.SessionState
 
 /**
  * 眼镜扩展 FGS（E1b-2）：`connectedDevice` 前台服务，反向绑定宿主 [Contract.HOST_SERVICE_ACTION]。
@@ -48,6 +55,33 @@ class ExtService : Service() {
     private var commandSmokeSent = false
     private var nextRequestId = 1000
 
+    /** E2：语音识别在 ext 进程执行；host 只转发 CXR 音频并把识别文本交回控制器。 */
+    @Volatile private var sessionActive = false
+    @Volatile private var lastSettings: GlassesSettings? = null
+    private val voice: GlassesVoiceInput by lazy { GlassesVoiceInput(this) }
+    private val voiceListener = object : GlassesVoicePort.Listener {
+        override fun onWake() = sendVoiceEvent(Contract.VOICE_EVENT_WAKE, null, 0L)
+
+        override fun onCommand(text: String, decodeMs: Long) =
+            sendVoiceEvent(Contract.VOICE_EVENT_COMMAND, text, decodeMs)
+
+        override fun onCommandFailed(failure: VoiceCommandFailure) =
+            sendVoiceEvent(Contract.VOICE_EVENT_FAILED, failure.name, 0L)
+
+        override fun onStateChanged(status: GlassesVoiceStatus) {
+            val err = status.lastError
+            sendVoiceEvent(
+                Contract.VOICE_EVENT_STATUS,
+                err,
+                status.lastDecodeMs,
+                status.kwsHits,
+                status.commands,
+                status.engineReady,
+                err,
+            )
+        }
+    }
+
     private val factsPoll = object : Runnable {
         override fun run() {
             pollFacts()
@@ -57,9 +91,48 @@ class ExtService : Service() {
 
     private val extBinder = object : IGlassesExt.Stub() {
         override fun ping(): Int = Contract.PROTOCOL_VERSION
-        override fun startSession(config: SessionConfig?) = Unit
-        override fun stopSession(reasonCode: Int) = Unit
-        override fun applySettings(settings: GlassesSettings?) = Unit
+        override fun getSessionState(): SessionState = ContractDefaults.emptySessionState()
+        override fun onAudio(bytes: ByteArray?) {
+            if (bytes != null && sessionActive) voice.onAudio(bytes)
+        }
+        override fun startVoice() {
+            sessionActive = true
+            voice.setListener(voiceListener)
+            voice.setEnabled(true)
+            voice.start()
+        }
+        override fun stopVoice() {
+            voice.stop()
+        }
+        override fun setVoiceEnabled(enabled: Boolean) {
+            voice.setEnabled(enabled)
+            if (!enabled) voice.stop()
+        }
+        override fun startSession(config: SessionConfig?) {
+            sessionActive = true
+            lastSettings = config?.settings
+            val listen = config?.settings?.listenEnabled == true
+            voice.setEnabled(listen)
+            if (listen) {
+                voice.setListener(voiceListener)
+                voice.start()
+            }
+        }
+        override fun stopSession(reasonCode: Int) {
+            sessionActive = false
+            voice.stop()
+        }
+        override fun applySettings(settings: GlassesSettings?) {
+            lastSettings = settings
+            val listen = settings?.listenEnabled == true
+            voice.setEnabled(listen)
+            if (listen && sessionActive) {
+                voice.setListener(voiceListener)
+                voice.start()
+            } else {
+                voice.stop()
+            }
+        }
         override fun showNotice(notice: Notice?) = Unit
         override fun notifyTransferState(state: TransferState?) = Unit
         override fun requestSleep() = Unit
@@ -76,6 +149,7 @@ class ExtService : Service() {
         }
         override fun onTransferStateChanged(state: TransferState?) = Unit
         override fun onNotice(notice: Notice?) = Unit
+        override fun onPhotoResult(result: PhotoResult?) = Unit
     }
 
     private val connection = object : ServiceConnection {
@@ -99,9 +173,27 @@ class ExtService : Service() {
         }
 
         override fun onServiceDisconnected(name: ComponentName?) {
+            bound = false
             host = null
             extCallback = null
             handler.removeCallbacks(factsPoll)
+            updateNotification("reconnecting")
+            scheduleRebind()
+        }
+
+        override fun onBindingDied(name: ComponentName?) {
+            bound = false
+            host = null
+            extCallback = null
+            handler.removeCallbacks(factsPoll)
+            updateNotification("reconnecting")
+            scheduleRebind()
+        }
+
+        override fun onNullBinding(name: ComponentName?) {
+            bound = false
+            host = null
+            extCallback = null
             updateNotification("reconnecting")
             scheduleRebind()
         }
@@ -121,6 +213,9 @@ class ExtService : Service() {
     override fun onBind(intent: Intent?): IBinder = extBinder
 
     override fun onDestroy() {
+        sessionActive = false
+        runCatching { voice.stop() }
+        runCatching { voice.close() }
         handler.removeCallbacks(factsPoll)
         handler.removeCallbacksAndMessages(null)
         runCatching { if (bound) unbindService(connection) }
@@ -234,6 +329,20 @@ class ExtService : Service() {
         runCatching {
             getSystemService(NotificationManager::class.java)
                 .notify(NOTIFICATION_ID, buildNotification(state))
+        }
+    }
+
+    private fun sendVoiceEvent(
+        kind: Int,
+        text: String?,
+        decodeMs: Long,
+        kwsHits: Int = 0,
+        commands: Int = 0,
+        ready: Boolean = false,
+        error: String? = null,
+    ) {
+        runCatching {
+            extCallback?.onVoiceEvent(kind, text, decodeMs, kwsHits, commands, ready, error)
         }
     }
 

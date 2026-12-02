@@ -50,6 +50,8 @@ data class GlassesPhotoGate(
     val capacity: Int,
     val otherMaterial: Boolean,
     val capturing: Boolean = false,
+    /** 本次拍照前是否会先清空队列（单张恒清；多张遇非图片素材也清）。 */
+    val replaceQueue: Boolean = false,
 )
 
 /** 门控结论。 */
@@ -80,9 +82,9 @@ object GlassesPhotoPolicy {
         gate.singleGenerating -> deny(GlassesPhotoDeny.SINGLE_GENERATING)
         gate.transferring -> deny(GlassesPhotoDeny.TRANSFERRING)
         !gate.portAvailable -> deny(GlassesPhotoDeny.NO_QUEUE)
-        gate.otherMaterial -> deny(GlassesPhotoDeny.OTHER_MATERIAL)
+        gate.otherMaterial && !gate.replaceQueue -> deny(GlassesPhotoDeny.OTHER_MATERIAL)
         gate.capacity <= 0 -> deny(GlassesPhotoDeny.NO_CAPACITY)
-        gate.queueSize >= gate.capacity -> deny(GlassesPhotoDeny.QUEUE_FULL)
+        gate.queueSize >= gate.capacity && !gate.replaceQueue -> deny(GlassesPhotoDeny.QUEUE_FULL)
         gate.capturing -> deny(GlassesPhotoDeny.BUSY)
         else -> GlassesPhotoDecision.Allow
     }

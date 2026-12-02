@@ -40,6 +40,7 @@ import com.asurtr.cuso4__v1.ble.BLEConstants.CMD_PAIRING_REPLY
 import com.asurtr.cuso4__v1.ble.BLEConstants.CMD_STATUS_REPLY
 import com.asurtr.cuso4__v1.ble.BLEConstants.CMD_STATS_REPLY
 import com.asurtr.cuso4__v1.ble.BLEConstants.CMD_STORAGE_REPLY
+import com.asurtr.cuso4__v1.extension.ExtHostState
 import com.asurtr.cuso4__v1.ble.BLEConstants.CMD_SIGNAL_BOOST_REPLY
 import com.asurtr.cuso4__v1.ble.BLEConstants.DEVICE_NAME_PREFIX
 import com.asurtr.cuso4__v1.ble.BLEConstants.PAIRING_BOND_TIMEOUT_MS
@@ -1054,8 +1055,32 @@ private const val THROUGHPUT_LOG_WINDOW_MS = 2_000L
         }
 
         when (header.cmd) {
-            CMD_BATTERY_REPLY -> _batteryReply.postValue(data)
-            CMD_STATUS_REPLY -> _statusReply.postValue(data)
+            CMD_BATTERY_REPLY -> {
+                _batteryReply.postValue(data)
+                runCatching {
+                    val reply = ProtocolHelper.parseBatteryReply(payload)
+                    ExtHostState.updateBattery(
+                        percent = reply.percentage,
+                        chargeStatus = reply.chargeStatus,
+                        tempC = reply.temperature,
+                    )
+                }
+            }
+            CMD_STATUS_REPLY -> {
+                _statusReply.postValue(data)
+                runCatching {
+                    val status = ProtocolHelper.parseStatusReply(payload)
+                    val flags = ProtocolHelper.parseStatusFlags(payload)
+                    if (status != null && flags != null) {
+                        ExtHostState.updateStatus(
+                            paused = flags.paused,
+                            chargingNow = flags.charging,
+                            lowNow = flags.lowBattery,
+                            animStatus = status.status,
+                        )
+                    }
+                }
+            }
             CMD_DEVICE_INFO_REPLY ->
                 _deviceInfo.postValue(ProtocolHelper.parseDeviceInfo(payload))
             CMD_DEVICE_RESET_REPLY -> {

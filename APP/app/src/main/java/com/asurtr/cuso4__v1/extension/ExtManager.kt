@@ -170,7 +170,13 @@ class ExtManager(private val app: CUSO4Application) {
     }
 
     /** 启用扩展：拉起 ext Gateway → 等待 attach 回灌（超时给失败提示）。 */
+    /** 启用扩展：拉起 ext Gateway → 等待 attach 回执（超时给失败提示）。 */
     fun enable() {
+        // 已经 attach 时再点“打开扩展”不能再挂 pending：否则永远等不到第二次 attach。
+        if (current.connected) {
+            open()
+            return
+        }
         prefs.edit().putBoolean(KEY_ENABLED, true).apply()
         publish(enabled = true, pendingEnable = true, errorRes = 0)
         val intent = Intent(ExtPackage.ENABLE_ACTION).apply {
@@ -183,6 +189,19 @@ class ExtManager(private val app: CUSO4Application) {
         }
         handler.removeCallbacks(enableTimeout)
         handler.postDelayed(enableTimeout, ENABLE_TIMEOUT_MS)
+    }
+
+    /** 已启用/已连接时只打开扩展入口，不重新走 pendingEnable。 */
+    fun open() {
+        handler.removeCallbacks(enableTimeout)
+        publish(pendingEnable = false, errorRes = 0)
+        val intent = Intent(ExtPackage.ENABLE_ACTION).apply {
+            setPackage(ExtPackage.PACKAGE)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        runCatching { app.startActivity(intent) }.onFailure {
+            publish(errorRes = R.string.ext_state_failed)
+        }
     }
 
     fun disable() {

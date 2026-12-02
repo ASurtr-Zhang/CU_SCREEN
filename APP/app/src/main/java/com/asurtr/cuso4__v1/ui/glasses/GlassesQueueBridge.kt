@@ -35,10 +35,11 @@ class GlassesQueueBridge(
     override fun appendPhoto(
         file: File,
         delayMs: Long,
+        clearQueue: Boolean,
         onResult: (GlassesAppendResult) -> Unit,
     ) {
         runCatching {
-            vm.appendGlassesPhoto(Uri.fromFile(file), delayMs, onResult)
+            vm.appendGlassesPhoto(Uri.fromFile(file), delayMs, clearQueue, onResult)
         }.onFailure {
             onResult(GlassesAppendResult.Rejected(GlassesAppendReject.IMAGE_FAILED))
         }

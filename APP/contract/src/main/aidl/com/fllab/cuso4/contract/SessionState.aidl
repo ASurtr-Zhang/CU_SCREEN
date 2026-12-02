@@ -21,4 +21,5 @@ parcelable SessionState {
     int captureMode;              // 0 单张 / 1 多张（回显）
     int intervalSec;              // 保留；当前恒 0（P3c 已删 5 s 间隔）
     int extVersionCode;
+    int pausedReason;             // 0 无 / 1 AI_ASSIST / 2 BT_DISCONNECTED（E2）
 }

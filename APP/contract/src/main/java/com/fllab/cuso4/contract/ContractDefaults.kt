@@ -214,6 +214,7 @@ object ContractDefaults {
         captureMode = Contract.CAPTURE_MODE_SINGLE
         intervalSec = 0
         extVersionCode = 0
+        pausedReason = Contract.PAUSED_REASON_NONE
     }
 
     /** 空传输状态。 */

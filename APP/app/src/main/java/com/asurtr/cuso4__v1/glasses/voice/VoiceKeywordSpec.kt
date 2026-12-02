@@ -37,7 +37,7 @@ object VoiceKeywordSpec {
     )
 
     /** 设计定稿唤醒词“紫铜紫铜”。 */
-    val WAKE: Keyword = fromChinese(VoiceModels.WAKE_PHRASE)
+    val WAKE: Keyword = fromChinese("紫铜紫铜")
         ?: error("wake phrase pinyin mapping is incomplete")
 
     /**

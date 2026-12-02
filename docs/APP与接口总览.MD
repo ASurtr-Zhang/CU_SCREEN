@@ -4,7 +4,7 @@
 > 它向下通过 BLE 控制 CH586M，向上通过 HTTPS 接服务器/账号/组/远程指令，横向通过 AIDL 与眼镜扩展交互；本文按“启动与分层 → Android 平台接口 → 设备接口 → 服务器接口 → 被控/扩展接口”说明整体。
 > 代码路径来自当前开源仓库；代码块为节选，完整实现以“文件:行号”为准。
 
-当前 APP：`applicationId = com.fllab.cuso4_linker`，版本 7.1.0 / versionCode 375（`APP/version.properties`）。
+当前 APP：`applicationId = com.fllab.cuso4_linker`，版本 7.2.0 / versionCode 383（`APP/version.properties`）。
 
 ---
 
@@ -16,7 +16,7 @@
 |---|---|---|
 | `:app` | Android application | 主界面、生成、预览、BLE、服务器、前台服务、远程被控 |
 | `:contract` | Android library | 与眼镜扩展共享的 AIDL/Parcelable/常量，最小契约 |
-| `:glasses-ext` | Android application | 眼镜扩展增量 APK（1.1.7；独立 applicationId/版本线；E2 迁移中） |
+| `:glasses-ext` | Android application | 眼镜扩展增量 APK（2.0.0；独立 applicationId/版本线；E2 语音/模型已上收，宿主约15.9MB） |
 | `:glasses-host-bridge` | Android library | 宿主侧桥接口占位，不依赖 `:app` |
 
 `settings.gradle.kts` 的模块声明与 `app/build.gradle.kts` 的 `implementation(project(":contract"))` 是模块依赖的唯一边界；`contract` 不反向依赖 `app`。

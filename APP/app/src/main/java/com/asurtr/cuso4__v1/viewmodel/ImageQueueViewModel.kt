@@ -1201,6 +1201,7 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
     fun appendGlassesPhoto(
         uri: Uri,
         delayMs: Long = DEFAULT_GLASSES_PHOTO_DELAY_MS,
+        clearQueue: Boolean = false,
         onResult: (GlassesAppendResult) -> Unit,
     ) {
         /** 追加前/裁切后的同一套校验；返回拒绝原因（`null` = 允许）。 */
@@ -1215,9 +1216,11 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
                 is GlassesPhotoAppendDecision.Reject -> decision.reason
             }
 
-        policyReject()?.let { reason ->
-            onResult(GlassesAppendResult.Rejected(reason))
-            return
+        if (!clearQueue) {
+            policyReject()?.let { reason ->
+                onResult(GlassesAppendResult.Rejected(reason))
+                return
+            }
         }
         _isProcessing.value = true
         viewModelScope.launch {
@@ -1229,8 +1232,12 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
                 val displayName = getDisplayName(uri)
                 when (val cropResult = ImageProcessor.cropAndCache(context, uri)) {
                     is ImageProcessor.CropResult.Ok -> {
+                        if (clearQueue) {
+                            // 单张：任何情况下先清空；多张遇到 GIF/视频/导入/文字：也先清空。
+                            clearAll()
+                        }
                         // 裁切期间可能变了队列（用户换素材/导入）⇒ 追加前再校验一次
-                        val reject = policyReject()
+                        val reject = if (clearQueue) null else policyReject()
                         if (reject != null) {
                             outcome = GlassesAppendResult.Rejected(reject)
                         } else {
