@@ -3,6 +3,8 @@ package com.asurtr.cuso4__v1.ui.fragment
 import android.app.AlertDialog
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.OpenableColumns
 import android.view.LayoutInflater
 import android.view.View
@@ -26,6 +28,7 @@ import com.asurtr.cuso4__v1.util.DeveloperMode
 import com.asurtr.cuso4__v1.util.ImageProcessor
 import com.asurtr.cuso4__v1.util.PowerGuard
 import com.asurtr.cuso4__v1.ble.ImmersiveMode
+import com.asurtr.cuso4__v1.ble.ProtocolHelper
 import com.asurtr.cuso4__v1.viewmodel.ImageQueueViewModel
 
 /**
@@ -45,6 +48,13 @@ class ImageQueueFragment : Fragment() {
      * 顺带的好处：Fragment 被 `FragmentStateAdapter` 回收重建（滑远/转屏）时队列与生成状态不再重来。
      */
     private val viewModel: ImageQueueViewModel by activityViewModels()
+
+    /** E15: COMPLETED 后读一次 0x27，确认设备真的在播放（不是空转/暂停）。 */
+    private var awaitingPlaybackCheck = false
+    private val playbackCheckHandler = Handler(Looper.getMainLooper())
+    private val playbackCheckTimeout = Runnable {
+        if (awaitingPlaybackCheck) finishPlaybackCheck(playing = false)
+    }
 
     private lateinit var adapter: ImageQueueAdapter
 
@@ -535,6 +545,15 @@ class ImageQueueFragment : Fragment() {
 
         viewModel.transferState.observe(viewLifecycleOwner) { state -> renderTransferState(state) }
 
+        // E15: 传输完成后设备可能仍空转/暂停，不能只凭 COMPLETED 说“播放中”。
+        (requireActivity().application as CUSO4Application).bleClient.statusReply
+            .observe(viewLifecycleOwner) { data ->
+                if (!awaitingPlaybackCheck) return@observe
+                val payload = ProtocolHelper.parseFrame(data)?.second ?: return@observe
+                val status = ProtocolHelper.parseStatusReply(payload) ?: return@observe
+                finishPlaybackCheck(playing = status.status == 1)
+            }
+
         viewModel.transferProgress.observe(viewLifecycleOwner) { progress ->
             binding.progressTransfer.progress = (progress * 100).toInt()
             binding.tvTransferState.text = getString(R.string.transfer_progress, (progress * 100).toInt())
@@ -552,6 +571,25 @@ class ImageQueueFragment : Fragment() {
      * 传输状态 → 进度条/擦除遮罩/取消按钮。
      * 除 IDLE 外的所有进行中状态都归到"传输中"分支, 避免新增状态时 UI 无反馈。
      */
+    private fun beginPlaybackCheck() {
+        awaitingPlaybackCheck = true
+        playbackCheckHandler.removeCallbacks(playbackCheckTimeout)
+        playbackCheckHandler.postDelayed(playbackCheckTimeout, 2_000L)
+        runCatching {
+            val app = requireActivity().application as CUSO4Application
+            app.bleClient.write(ProtocolHelper.makeQueryStatus())
+        }.onFailure { finishPlaybackCheck(playing = false) }
+    }
+
+    private fun finishPlaybackCheck(playing: Boolean) {
+        if (!awaitingPlaybackCheck) return
+        awaitingPlaybackCheck = false
+        playbackCheckHandler.removeCallbacks(playbackCheckTimeout)
+        binding.tvTransferState.text = getString(
+            if (playing) R.string.transfer_complete else R.string.transfer_complete_not_playing
+        )
+    }
+
     private fun renderTransferState(state: FileTransferManager.TransferState) {
         when (state) {
             FileTransferManager.TransferState.IDLE -> {
@@ -569,9 +607,10 @@ class ImageQueueFragment : Fragment() {
             }
             FileTransferManager.TransferState.COMPLETED -> {
                 binding.progressTransfer.visibility = View.GONE
-                binding.tvTransferState.text = getString(R.string.transfer_complete)
+                binding.tvTransferState.text = getString(R.string.transfer_complete_checking)
                 binding.overlayErase.visibility = View.GONE
                 binding.btnCancelTransfer.isEnabled = false
+                beginPlaybackCheck()
             }
             FileTransferManager.TransferState.ERROR -> {
                 binding.progressTransfer.visibility = View.GONE

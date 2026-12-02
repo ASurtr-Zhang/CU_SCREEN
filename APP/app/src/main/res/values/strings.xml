@@ -49,6 +49,8 @@
     <string name="not_connected_msg">设备未连接，请先连接。</string>
     <string name="need_permissions">请允许蓝牙和定位权限。</string>
     <string name="waiting_erase_ack">正在清除旧文件…</string>
+    <string name="transfer_complete_not_playing">传输完成，但设备未播放</string>
+    <string name="transfer_complete_checking">传输完成，正在确认播放</string>
     <string name="transfer_complete">传输完成!</string>
     <string name="transferring">传输中…</string>
     <string name="transfer_progress">传输中: %d%%</string>
@@ -687,6 +689,7 @@
     <string name="video_slot_cap_short">视频太长，请提高倍速或裁短。</string>
     <string name="video_over_capacity_short">超出档位容量，请裁短或换 32M 档。</string>
     <!-- B2f：导入即测 / 自动裁短（用户决策 2026-10-21）——普通模式只说结论，技术数字在 dev_ -->
+    <string name="video_probe_interrupted">未实测，无法自动调整</string>
     <string name="video_estimate_probing">正在实测视频容量（头段+中段）…</string>
     <string name="video_estimate_conservative_fmt">未实测，按保守值估约 %1$d 帧</string>
     <string name="video_probe_retry">正在重新实测视频…</string>

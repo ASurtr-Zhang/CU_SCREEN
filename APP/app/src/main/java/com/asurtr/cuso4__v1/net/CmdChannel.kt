@@ -16,6 +16,19 @@ import kotlinx.coroutines.delay
  *
  * 本类**不做执行**（那是 `CmdExecutor` 的事）、**不碰 UI**：它只负责"按时取件并回调"。
  */
+/**
+ * 限流退避：优先采用服务端 `retry_after_sec`（1..3600 秒），否则用调用方给的默认值。
+ * 只影响等待时长，不改变业务成功/失败语义。
+ */
+internal fun retryDelaySec(
+    failure: ApiFailure,
+    fallback: Int = CmdApi.DEFAULT_NEXT_IN_SEC,
+): Int {
+    val retry = (failure as? ApiFailure.Business)?.retryAfterSec
+    if (retry != null && retry > 0) return retry.coerceIn(1, 3600)
+    return fallback.coerceAtLeast(1)
+}
+
 class CmdChannel(
     private val client: ServerClient,
     private val clientId: String,
@@ -121,7 +134,7 @@ class CmdChannel(
             } catch (e: ApiException) {
                 // 心跳失败不打扰用户（服务器离线/无网时静默重试），但下一次要早点试
                 onError(e.failure)
-                nextHeartbeatSec = now + HEARTBEAT_RETRY_SEC
+                nextHeartbeatSec = now + retryDelaySec(e.failure, HEARTBEAT_RETRY_SEC.toInt())
             }
         }
 
@@ -141,7 +154,7 @@ class CmdChannel(
         } catch (e: ApiException) {
             onError(e.failure)
             // 失败退避：按省流量那一档等，别在断网时死循环打服务器
-            CmdApi.DEFAULT_NEXT_IN_SEC
+            retryDelaySec(e.failure)
         }
     }
 

@@ -296,6 +296,12 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
     /** 在跑的实测任务（换素材/清空时取消；实测本身可取消，见 [CuFileGenerator.measureVideoFloorBytes]） */
     private var videoProbeJob: Job? = null
 
+    /** 用户点生成打断实测: 本次生成不应应用实测门禁。 */
+    private var videoGateBypassedByInterrupt = false
+
+    /** 用户打断实测的这次生成: UI 只显示提示, 不卖卖展示实测 / 保守门禁值。 */
+    private var videoUnmeasuredRun = false
+
     /** 用户点生成后，等待实测任务释放媒体资源；非 null 时忽略重复点击。 */
     private var videoProbeStopJob: Job? = null
 
@@ -526,6 +532,12 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
             refreshBudgetText()
             return
         }
+        if (item.type == "video" && videoUnmeasuredRun) {
+            _speedNote.value = res.getString(R.string.video_probe_interrupted)
+            plannedFrames = 0
+            refreshBudgetText()
+            return
+        }
         if (item.type == "video") {
             refreshVideoEstimate(item, tier, pct)
             return
@@ -587,6 +599,10 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
      *    图片通路固定 `kind=3`（4:2:0 原样）, 不参与压缩。
      */
     private fun refreshBudgetText() {
+        if (videoUnmeasuredRun) {
+            _budgetText.value = str(R.string.video_probe_interrupted)
+            return
+        }
         val tier = _genTier.value ?: prefs.getGenTier()
         val res = getApplication<Application>().resources
         // B2b：普通模式只报"档位 + 容量"；565/4:2:0/帧数/阶梯等生成细节只在开发者模式显示
@@ -1685,6 +1701,8 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
             if (videoProbeStopJob != null) return
             videoProbeJob = null
             videoMeasuring = false
+            videoGateBypassedByInterrupt = true
+            videoUnmeasuredRun = true
             refreshSpeedNote()
             probe.cancel()
             videoProbeStopJob = viewModelScope.launch {
@@ -1692,6 +1710,9 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
                     probe.join()
                 } finally {
                     videoProbeStopJob = null
+                }
+                if (videoGateBypassedByInterrupt) {
+                    showMessage(getApplication<Application>().getString(R.string.video_probe_interrupted))
                 }
                 generateCuFileNow()
             }
@@ -1781,7 +1802,13 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
         // V4.9.17: **槽位上限必须由这里传下去** —— 与预估行/预算文案是同一个数（[slotCapFor]）,
         // 否则会出现"预估说上限 1791、生成端按 2400 判"这种两个数各说各话。
         // B2f: 视频的上限含**实测每帧字节**（videoSlotCap），且按**启动时那一项**算。
-        val maxSlots = slotCapFor(tier, queueItems.singleOrNull()).slots
+        val bypassGate = videoGateBypassedByInterrupt && isVideoOnly
+        val maxSlots = if (bypassGate) {
+            VideoTimeline.effectiveSlotCap(tier, generationMsPerFrame(queueItems.singleOrNull(), tier)).slots
+        } else {
+            slotCapFor(tier, queueItems.singleOrNull()).slots
+        }
+        videoGateBypassedByInterrupt = false
         return try {
             when {
                 isGifOnly ->
@@ -1847,6 +1874,7 @@ class ImageQueueViewModel(application: Application) : AndroidViewModel(applicati
         tier: GenTier
     ) {
         videoProbeSuppressed = false
+        videoUnmeasuredRun = false
         val context = getApplication<Application>()
         // ★ V5.0.1：结果必须写回 `_generationResult` —— 导出/发送按钮只看它
         //   （`btnExportCu.isEnabled` / `sendCuFile`）。P4 把生成搬到 GenerationController 后

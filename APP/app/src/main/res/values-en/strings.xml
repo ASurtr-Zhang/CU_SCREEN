@@ -49,6 +49,8 @@
     <string name="not_connected_msg">Device not connected. Connect it first.</string>
     <string name="need_permissions">Allow Bluetooth and location access.</string>
     <string name="waiting_erase_ack">Clearing old files…</string>
+    <string name="transfer_complete_not_playing">Transfer complete, device not playing</string>
+    <string name="transfer_complete_checking">Transfer complete, checking playback</string>
     <string name="transfer_complete">Transfer complete!</string>
     <string name="transferring">Transferring…</string>
     <string name="transfer_progress">Transferring: %d%%</string>
@@ -682,6 +684,7 @@
     <string name="video_slot_cap_short">Video too long; speed up or trim.</string>
     <string name="video_over_capacity_short">Over tier capacity; trim or use 32M.</string>
     <!-- B2f: import-time probe / auto-trim (user decision 2026-10-21) -->
+    <string name="video_probe_interrupted">Not measured; auto-adjust unavailable</string>
     <string name="video_estimate_probing">Probing video capacity (head + middle)…</string>
     <string name="video_estimate_conservative_fmt">No probe; about %1$d frames (estimate)</string>
     <string name="video_probe_retry">Re-probing video…</string>
